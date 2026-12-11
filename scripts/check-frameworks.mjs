@@ -345,6 +345,7 @@ while (!rules.over(game)) {
 const want = `Won by ${namesList(rules.winners(game).map((seat) => players[seat]))}`;
 
 // Open each built page and play it to the end by tapping.
+const origin = `http://check.test:${process.env.TORANPU_TEST_PORT ?? 8951}`;
 const types = {
   ".html": "text/html",
   ".js": "text/javascript",
@@ -362,7 +363,7 @@ for (const [engine, launcher] of [
     const tab = await context.newPage();
     const errors = [];
     tab.on("pageerror", (error) => errors.push(String(error)));
-    await tab.route("http://check.test/**", (route) => {
+    await tab.route(`${origin}/**`, (route) => {
       let file = join(out, decodeURIComponent(new URL(route.request().url()).pathname));
       if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
       if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -371,7 +372,7 @@ for (const [engine, launcher] of [
         contentType: types[extname(file)] ?? "application/octet-stream",
       });
     });
-    await tab.goto("http://check.test/");
+    await tab.goto(`${origin}/`);
     let got = "nothing";
     let tapped = 0;
     try {

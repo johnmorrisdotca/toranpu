@@ -18,20 +18,19 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm build
   demo:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --shm-size=1g
+    env:
+      TORANPU_TEST_PORT: 8951
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium webkit
-      - name: The demo, played in Chromium and WebKit at a phone's width and a desk's
-        run: pnpm test:demo
+      - name: Demo and docs in Chromium and WebKit, with screenshots and axe
+        run: pnpm test:demo --update-snapshots=none
   package:
     runs-on: ${{ matrix.os }}
     strategy:
@@ -53,6 +52,8 @@ jobs:
         run: pnpm test:cli
   frameworks:
     runs-on: ubuntu-latest
+    env:
+      TORANPU_TEST_PORT: 8951
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6

@@ -13,13 +13,15 @@ const TYPES = {
   ".css": "text/css",
   ".json": "application/json",
   ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".webp": "image/webp",
 };
 
-/** Serve `site/` to a page at http://toranpu.test/. */
-export async function serve(page) {
+/** Serve `site/` at the page's test origin without opening a listening port. */
+export async function serve(page, origin = "http://toranpu.test") {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
-  await page.route("http://toranpu.test/**", (route) => {
+  await page.route(`${origin}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });

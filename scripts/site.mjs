@@ -1,7 +1,7 @@
 // Builds the static demo for GitHub Pages into ./site: the table's page and the API reference,
 // each put together from the family's shared header and footer and this package's own body,
 // the two stylesheets, and the compiled library.
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 import { apiBody } from "./api.mjs";
 import {
@@ -42,6 +42,8 @@ rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 for (const file of readdirSync("demo").filter((name) => /\.(css|js)$/.test(name)))
   cpSync(`demo/${file}`, `site/${file}`);
+// The table, builder and docs share this copy. Keep small text above 4.5:1 against the light page.
+appendFileSync("site/family.css", "\n:root { --muted: #61655e; }\n");
 // The page another site frames: a hand of cards and nothing else, at embed/?hand=AS+KH+10D.
 mkdirSync("site/embed", { recursive: true });
 cpSync("demo/embed.html", "site/embed/index.html");

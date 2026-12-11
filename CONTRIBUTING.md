@@ -98,13 +98,22 @@ or the text from `encode`, with a line on what you expected instead.
 ### Commands and rules
 
 ```sh
-pnpm check            # lint, types and tests: the same as CI
-pnpm test:demo        # the demo in real browsers: builds it, then plays it by taps
+pnpm check            # Biome, types, Vitest coverage, the packed package and source size
+TORANPU_TEST_PORT=8951 pnpm test:demo # Playwright, screenshots and axe
 pnpm test:cli         # the command line, run as a child process
 pnpm test:package     # npm pack, install the tarball, import every entry, run the command
 pnpm test:frameworks  # React, Vue, Svelte, Angular and a plain page, built from the tarball
 pnpm site             # builds the demo and the API reference into ./site
 ```
+
+Toranpu extends the published `@johnmorrisdotca/kazoku-ui/biome.json` in `biome.json`.
+To update screenshots, use the Linux arm64 Playwright image pinned in CI and review the changed PNGs.
+
+```sh
+TORANPU_TEST_PORT=8951 pnpm test:demo e2e/site-quality.demo.mjs --project=chromium-desk --update-snapshots
+```
+
+トランプの `biome.json` は公開済みの共通設定を継承します。スクリーンショットを更新する場合は、CI と同じ Linux arm64 の Playwright イメージで比較用の PNG を再生成し、変更を確認してください。
 
 Two commands remake what is made from outside material, and are run by hand,
 once, not in CI: `node scripts/sounds-cut.mjs <Audio folder>` then

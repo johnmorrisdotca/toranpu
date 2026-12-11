@@ -1,7 +1,12 @@
 // The demo's own tests: a real browser, real taps. `pnpm test:demo` builds the demo and runs them.
+import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
+const port = Number(process.env.TORANPU_TEST_PORT ?? 8951);
+if (!Number.isInteger(port) || port < 8950 || port > 8974) {
+  throw new Error("TORANPU_TEST_PORT must be an integer from 8950 to 8974");
+}
 
 export default defineConfig({
   testDir: "e2e",
@@ -9,7 +14,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: true,
   reporter: "list",
-  use: { reducedMotion: "reduce", locale: "en-US" },
+  use: { baseURL: `http://toranpu.test:${port}`, reducedMotion: "reduce", locale: "en-US" },
   projects: [
     { name: "chromium-phone", use: { ...devices["Desktop Chrome"], ...phone } },
     { name: "chromium-desk", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },
