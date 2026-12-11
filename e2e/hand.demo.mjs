@@ -330,17 +330,29 @@ test.describe("the deck's seats, dealt again with motion", () => {
     const seats = page.locator('[data-testid="fan"]');
     await expect(seats).toHaveCount(4);
     await expect(page.locator(at("deck-gap"))).toHaveValue("150");
-    const shown = () =>
-      seats.evaluateAll((hands) =>
-        hands.map((hand) => ({
-          moving: hand.shadowRoot.querySelector('.hand[data-moving="true"]') !== null,
-          first: hand.shadowRoot.querySelector('.slot[data-at="0"] .face')?.dataset.card ?? null,
-          cards: hand.getAttribute("cards"),
-        })),
-      );
-    const before = await shown();
+    const shown = (watchShuffle = false) =>
+      seats.evaluateAll((hands, watch) => {
+        const snapshot = () =>
+          hands.map((hand) => ({
+            moving: hand.shadowRoot.querySelector('.hand[data-moving="true"]') !== null,
+            first: hand.shadowRoot.querySelector('.slot[data-at="0"] .face')?.dataset.card ?? null,
+            cards: hand.getAttribute("cards"),
+          }));
+        if (watch) {
+          // The tap can return after later seats have moved. Read the start in the click handler, before any deal timer fires.
+          document.querySelector('[data-testid="shuffle"]').addEventListener(
+            "click",
+            () => {
+              window.deckShuffleStarted = snapshot();
+            },
+            { once: true },
+          );
+        }
+        return snapshot();
+      }, watchShuffle);
+    const before = await shown(true);
     await tap(page, at("shuffle"));
-    const now = await shown();
+    const now = await page.evaluate(() => window.deckShuffleStarted);
     // The first seat is on its way; the last still shows its old cards, waiting its turn.
     expect(now[0].moving).toBe(true);
     expect(now[3].moving).toBe(false);
