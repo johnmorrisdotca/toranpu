@@ -24,7 +24,9 @@ for (const view of pages) {
     await page.goto(view.path);
     await expect(page.locator(view.ready)).not.toBeEmpty();
     if (view.name === "table") await settled(page);
-    await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" });
+    await page.addStyleTag({
+      content: "*, *::before, *::after { transition: none !important; animation: none !important; }",
+    });
 
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
