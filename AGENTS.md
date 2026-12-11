@@ -1,3 +1,5 @@
 # Agents: toranpu
 
 - **Ports.** Only 8950 to 8974 (this repo's block): 8950 demo and dev server, 8951 browser tests, 8952 pictures, 8953 and up for anything else and for worktrees. Nothing here opens a port today: the demo tests and the README pictures serve `site/` to the browser through routes. A server or Playwright run of your own names its port explicitly, inside the block, and never falls back to a tool default. Check `lsof -iTCP:<port> -sTCP:LISTEN` before taking one.
+- **Gate.** Run `pnpm check` for Biome, strict TypeScript, Vitest with V8 coverage floors, the build, the packed-package smoke test, and the source size check. The four coverage floors in `vitest.config.ts` may only rise. Run `pnpm test:demo` with `TORANPU_TEST_PORT` set to the assigned port for Playwright's browser tests, screenshots, and axe checks. Public CI runs the browser tests.
+- **検証。** `pnpm check` で Biome、TypeScript の厳格チェック、V8 カバレッジ付きの Vitest、ビルド、配布パッケージの動作確認、ソースの行数制限を検証します。`vitest.config.ts` のカバレッジ下限は引き上げることだけができます。Playwright のブラウザテスト、スクリーンショット比較、axe の検査には、`TORANPU_TEST_PORT` に割り当てられたポートを指定して `pnpm test:demo` を実行します。ブラウザテストは公開 CI でも実行します。

@@ -1063,12 +1063,18 @@ Toranpu is one of thirty-two packages, each made for the same site, each at
 
 ## Development
 
+Biome checks formatting and lint using the published family configuration. The gate builds and tests the packed package and enforces Vitest's V8 coverage floors. Playwright checks the demo and docs in CI, including screenshot comparisons and axe accessibility scans.
+
+Biome はファミリーの共通設定で整形とリントを検査します。`pnpm check` はビルド、配布パッケージの動作確認、Vitest の V8 カバレッジ下限の検証を行います。CI では Playwright がデモとドキュメントを開き、スクリーンショットの比較と axe によるアクセシビリティ検査も実行します。
+
 ```sh
 pnpm install --frozen-lockfile
-pnpm check             # lint, types and tests, including the checks on the README's tables and examples
+pnpm check             # lint, types, coverage, build, package and source size
+pnpm lint              # Biome formatting and lint checks
+pnpm test:coverage     # Vitest with its coverage floors
 pnpm test:cli          # the command line, as a child process
 pnpm test:package      # pack it as npm does, install it and import every entry
-pnpm test:demo         # the demo in real browsers
+TORANPU_TEST_PORT=8951 pnpm test:demo # Playwright browser tests, screenshots and axe
 pnpm test:frameworks   # the framework examples, built from the packed tarball and played
 pnpm test:readme       # every TypeScript and JavaScript example in this README, type-checked and run
 pnpm screenshots:readme  # retake the README's pictures into docs/images (builds the demo first)

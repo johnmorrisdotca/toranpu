@@ -359,7 +359,7 @@ mounted = builder.mount({
         : readHand(settings.cards ?? "AS KH 10D") !== null;
     if (!valid) {
       note.textContent = say("badCards");
-      return { destroy() {} };
+      return { destroy: () => undefined };
     }
     const element = globalThis.document.createElement(`toranpu-${maker}`);
     for (const [name, value] of attrs) element.setAttribute(name, value);

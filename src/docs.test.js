@@ -84,7 +84,7 @@ async function run(first, names) {
     .split("\n")
     .filter((line) => !line.startsWith("import "))
     .join("\n");
-  const AsyncFunction = (async () => {}).constructor;
+  const AsyncFunction = (async () => undefined).constructor;
   return new AsyncFunction(...Object.keys(names), body)(...Object.values(names));
 }
 /** The rows of the first table after a heading: each row's cells. */
@@ -274,11 +274,11 @@ describe("the README on card sounds", () => {
         currentTime = 0;
         sampleRate = 44100;
         destination = {};
-        createGain = () => ({ gain: { value: 1 }, connect() {} });
+        createGain = () => ({ gain: { value: 1 }, connect: () => undefined });
         createBufferSource = () => ({
           buffer: null,
           playbackRate: { value: 1 },
-          connect() {},
+          connect: () => undefined,
           start: (at) => started.push(at),
         });
         decodeAudioData = () => Promise.resolve({ duration: 0.3 });

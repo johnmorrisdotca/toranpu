@@ -283,15 +283,16 @@
     "lint": "biome check .",
     "typecheck": "tsc -p tsconfig.check.json",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:demo": "pnpm site && node scripts/docs-site.mjs build && playwright test",
     "test:cli": "pnpm build && node scripts/check-cli.mjs",
     "test:package": "pnpm build && node scripts/check-package.mjs",
     "family:readme": "node scripts/family-readme.mjs",
     "test:frameworks": "pnpm build && node scripts/check-frameworks.mjs",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:size",
+    "check": "pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm test:package && pnpm check:size",
     "site": "pnpm build && node scripts/site.mjs",
     "docs:make": "node scripts/docs.mjs",
-    "prepublishOnly": "pnpm check && pnpm build",
+    "prepublishOnly": "pnpm check",
     "sounds": "node scripts/sounds.mjs",
     "screenshots:readme": "pnpm site && node scripts/readme-pictures.mjs",
     "test:readme": "pnpm build && node scripts/check-readme-examples.mjs",
@@ -310,21 +311,24 @@
     }
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.4",
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.10",
+    "@johnmorrisdotca/kazoku-ui": "1.4.0",
     "@playwright/test": "^1.63.0",
     "@types/react": "^19.0.0",
+    "@vitest/coverage-v8": "5.0.2",
+    "esbuild": "^0.28.0",
+    "marked": "^18.0.0",
+    "pagefind": "^1.5.2",
     "react": "^19.0.0",
     "svgo": "^4.1.0",
     "typescript": "^5.9.0",
-    "vitest": "^5.0.0",
-    "pagefind": "^1.5.2",
-    "marked": "^18.0.0",
-    "esbuild": "^0.28.0"
+    "vitest": "^5.0.0"
   },
   "publishConfig": {
     "access": "public"
   },
-  "packageManager": "pnpm@10.11.0",
+  "packageManager": "pnpm@10.34.10",
   "bin": {
     "toranpu": "bin/toranpu.mjs"
   }
