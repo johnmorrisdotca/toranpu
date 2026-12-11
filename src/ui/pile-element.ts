@@ -234,14 +234,15 @@ export class ToranpuPile extends ElementBase {
     this.setAttribute("role", "img");
     this.setAttribute(
       "aria-label",
-      (this.getAttribute("label") ?? count === 0)
-        ? words.pileEmpty
-        : down || top === undefined
-          ? fillIn(words.pileFaceDown, { n: count })
-          : fillIn(words.pileFaceUp, {
-              n: count,
-              card: faceName(top, language, typeof design === "object" && design !== null ? design : undefined),
-            }),
+      this.getAttribute("label") ??
+        (count === 0
+          ? words.pileEmpty
+          : down || top === undefined
+            ? fillIn(words.pileFaceDown, { n: count })
+            : fillIn(words.pileFaceUp, {
+                n: count,
+                card: faceName(top, language, typeof design === "object" && design !== null ? design : undefined),
+              })),
     );
     // Room on every side for the most any card could be nudged or turned at the MESSIEST a pile can be, at this depth, whatever
     // the pile holds and however messy it is now: so a pile is one predictable box, the same size squared up as scattered, as

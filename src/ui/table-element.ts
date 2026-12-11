@@ -2,7 +2,8 @@ import { CARD_GAME_LIST, CARD_GAME_TABLES, type CardGameKind } from "../games/ca
 import { isCard } from "../games/cards.ts";
 import { newGame, randomSeed, rulesFor } from "../play.ts";
 import { fillIn, STRINGS } from "../strings.ts";
-import { cardText, moveText, namesList, suitSymbol } from "../words.ts";
+import { moveText, namesList, suitSymbol } from "../words.ts";
+import { faceName } from "./card-faces.ts";
 import {
   cardDrawing,
   designNamed,
@@ -383,11 +384,12 @@ export class ToranpuTable extends ElementBase {
     const mine = !over && toPlay !== null && !computers[toPlay];
     const offered = mine ? (rules.moves(game as never) as object[]) : [];
     const usable = new Set(offered.flatMap(cardsOf));
+    const namingDesign = this.#kind === "stackUp" ? STACK_UP_DESIGN : undefined;
     // At War nobody holds a hand to choose from: each pile is turned a card at a time, and is drawn as a pile above.
     const hand = (this.#kind === "war" ? [] : (game.hands?.[me] ?? []))
       .map(
         (card) =>
-          `<button type="button" class="card" part="card" data-card="${card}" aria-pressed="${this.#picked.includes(card)}"${usable.has(card) ? "" : " disabled"} aria-label="${escapeHtml(cardText(card, language))}">${face(card)}</button>`,
+          `<button type="button" class="card" part="card" data-card="${card}" aria-pressed="${this.#picked.includes(card)}"${usable.has(card) ? "" : " disabled"} aria-label="${escapeHtml(faceName(card, language, namingDesign))}">${face(card)}</button>`,
       )
       .join("");
     const same = (a: readonly string[], b: readonly string[]) =>
