@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [2.18.0] - 2026-12-15
+
 ### Added
 
 - French: the games' names, the cards, every move in words, the command line and the words of the table, hand and pile elements (`STRINGS.fr`, in `src/strings-fr.data.ts`), chosen by `language: "fr"`, `lang="fr"` on an element, `--lang fr`, or a page, a locale or an environment in any `fr` language. `Language` and the `language` of a card design's `draw` and `label` are now `"en" | "ja" | "fr"`, and `languageOf`, `cliLanguage` and the elements read `fr` tags as French where they gave English. A game is also found by its French name on the command line, and `toranpu games --json` and `--csv` carry `nameFr` (and, in JSON, `saysFr`) after the Japanese; the CSV column is the last, so the others keep their places. The builder and the embed pages offer French. Every French string is listed beside its English in `docs/strings-fr.md`, made and held by a test like `docs/strings-ja.md`.
@@ -589,7 +591,8 @@ as it did, and a game saved by 1.1.0 is read by 1.2.0.
 - A demo where a hand of any game can be played against the computer,
   published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/toranpu/compare/v2.17.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/toranpu/compare/v2.18.0...HEAD
+[2.18.0]: https://github.com/johnmorrisdotca/toranpu/compare/v2.17.0...v2.18.0
 [2.17.0]: https://github.com/johnmorrisdotca/toranpu/compare/v2.16.0...v2.17.0
 [2.16.0]: https://github.com/johnmorrisdotca/toranpu/compare/v2.15.1...v2.16.0
 [2.15.0]: https://github.com/johnmorrisdotca/toranpu/compare/v2.14.2...v2.15.0

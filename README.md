@@ -1098,7 +1098,7 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
-The latest release, 2.17.0, shows Stack Up in the README gallery, and the package's thumbnail, card and icon.
+The latest release, 2.18.0, adds French to the games, their words and the command line.
 
 ## Licence
 
