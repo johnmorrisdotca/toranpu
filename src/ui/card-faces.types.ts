@@ -32,9 +32,9 @@ export type CardDesign = {
    * an <svg> of `box`), or null where the set has no such card. Use it for a card whose words change with the language,
    * or whose picture is worked out from its id, such as a territory card.
    */
-  draw?: (card: string, context: { language: "en" | "ja" }) => string | null;
+  draw?: (card: string, context: { language: "en" | "ja" | "fr" }) => string | null;
   /** What a screen reader says for a card of the set, in the language asked for; null or nothing for a card the set leaves to its usual name (a standard card), or to its id (any other). */
-  label?: (card: string, language: "en" | "ja") => string | null | undefined;
+  label?: (card: string, language: "en" | "ja" | "fr") => string | null | undefined;
   /**
    * How the card is framed. `"paper"` (unless said) draws the card's paper and edge under the art, as the standard
    * cards have; `"none"` draws nothing under it, for art that fills the whole card and draws its own edge.

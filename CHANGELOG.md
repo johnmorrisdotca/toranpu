@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- French: the games' names, the cards, every move in words, the command line and the words of the table, hand and pile elements (`STRINGS.fr`, in `src/strings-fr.data.ts`), chosen by `language: "fr"`, `lang="fr"` on an element, `--lang fr`, or a page, a locale or an environment in any `fr` language. `Language` and the `language` of a card design's `draw` and `label` are now `"en" | "ja" | "fr"`, and `languageOf`, `cliLanguage` and the elements read `fr` tags as French where they gave English. A game is also found by its French name on the command line, and `toranpu games --json` and `--csv` carry `nameFr` (and, in JSON, `saysFr`) after the Japanese; the CSV column is the last, so the others keep their places. The builder and the embed pages offer French. Every French string is listed beside its English in `docs/strings-fr.md`, made and held by a test like `docs/strings-ja.md`.
+
 ## [2.17.0] - 2026-11-03
 
 ### Added

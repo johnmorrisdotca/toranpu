@@ -255,7 +255,7 @@ export function recordOf<K extends CardGameKind>(kind: K, game: GameOf<K>): Reco
  *
  * @param kind - The named card game or sound kind.
  * @param game - The current native game; applying a move returns a new state.
- * @param language - English or Japanese for the displayed words.
+ * @param language - English, Japanese or French for the displayed words.
  * @returns A game as a record a person can read: a heading, a numbered line a move with who made it, and how it stands. In English unless said. It names every card, the ones passed face down too. It is a record for afterwards, not something to show a player while the game is on.
  *
  * @example

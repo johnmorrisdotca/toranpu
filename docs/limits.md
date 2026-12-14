@@ -13,4 +13,4 @@ From [the README's Limits section](../README.md#limits): every limit, its value 
 | The name of a design or a back you register | kebab case, up to 40 characters, never one of the package's own | `registerCardDesign`, `registerCardBack` |
 | Words in the middle of a back | twelve characters | `mark` |
 | A picture or logo for a back | a `data:image/`, `https:` or same-site address; as an image of its own only `data:image/` loads | `safeImageUrl` |
-| Languages | English and Japanese | `STRINGS` |
+| Languages | English, Japanese and French | `STRINGS` |

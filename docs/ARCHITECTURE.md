@@ -135,6 +135,7 @@ src/
 ├── spades.ts
 ├── spider.ts
 ├── stack-up.ts
+├── strings-fr.data.ts
 ├── strings.data.ts
 ├── strings.ts
 ├── table-define.ts

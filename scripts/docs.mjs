@@ -1,4 +1,4 @@
-// Rewrites the document that is made from the source (docs/strings-ja.md), by running its
+// Rewrites the document that is made from the source (docs/strings-ja.md and docs/strings-fr.md), by running its
 // test with leave to write. On any platform: no shell syntax is involved.
 import { spawnSync } from "node:child_process";
 import process from "node:process";

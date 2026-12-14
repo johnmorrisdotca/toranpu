@@ -62,12 +62,12 @@ export type CliResult = {
   err: string;
 };
 
-/** The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, English for anything else.
+/** The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, French for `fr…`, English for anything else.
  *
  * @param flag - An explicit language flag, when supplied.
  * @param env - Environment variables used to select the CLI language.
  * @param locale - The host locale used when no explicit language is supplied.
- * @returns The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, English for anything else.
+ * @returns The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, French for `fr…`, English for anything else.
  *
  * @example
  * ```ts
@@ -84,7 +84,8 @@ export function cliLanguage(
   const named = [flag, env.LC_ALL, env.LC_MESSAGES, env.LANG].find(
     (value) => value !== undefined && value !== "" && value !== "C" && value !== "POSIX" && !value.startsWith("C."),
   );
-  return (named ?? locale ?? "en").toLowerCase().startsWith("ja") ? "ja" : "en";
+  const lower = (named ?? locale ?? "en").toLowerCase();
+  return lower.startsWith("ja") ? "ja" : lower.startsWith("fr") ? "fr" : "en";
 }
 
 const FLAGS_WITH_VALUES: Record<string, string> = {
@@ -148,12 +149,14 @@ function sortArguments(args: readonly string[]): Asked {
 const whole = (text: string | undefined, least: number, most: number): number | null =>
   text !== undefined && /^\d{1,10}$/.test(text) && Number(text) >= least && Number(text) <= most ? Number(text) : null;
 
-/** A game by what a person might type: its key in any case, or its name in English or Japanese, with or without spaces and hyphens. */
+/** A game by what a person might type: its key in any case, or its name in English, Japanese or French, with or without spaces and hyphens. */
 function findGame(text: string): CardGameKind | null {
   const plain = (value: string) => value.toLowerCase().replace(/[\s\-_・]/g, "");
   return (
     CARD_GAME_LIST.find((kind) =>
-      [kind, gameName(kind, "en"), gameName(kind, "ja")].some((name) => plain(name) === plain(text)),
+      [kind, gameName(kind, "en"), gameName(kind, "ja"), gameName(kind, "fr")].some(
+        (name) => plain(name) === plain(text),
+      ),
     ) ?? null
   );
 }
@@ -192,7 +195,7 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
   const t = STRINGS[language];
   const wrong = (message: string): CliResult => ({ code: 2, out: "", err: `toranpu: ${message}\n${t.cliTryHelp}\n` });
   if (asked.wrong !== null) return wrong(fillIn(t[asked.wrong.message], { part: asked.wrong.part }));
-  if (lang !== undefined && lang !== "en" && lang !== "ja") return wrong(t.cliLangBad);
+  if (lang !== undefined && lang !== "en" && lang !== "ja" && lang !== "fr") return wrong(t.cliLangBad);
   const [command, ...rest] = asked.words;
   if (asked.flags.has("help") || (command === undefined && !asked.flags.has("version")))
     return { code: 0, out: t.cliUsage, err: "" };
@@ -216,9 +219,11 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
             game: kind,
             name: gameName(kind, "en"),
             nameJa: gameName(kind, "ja"),
+            nameFr: gameName(kind, "fr"),
             ...CARD_GAME_TABLES[kind],
             says: gameSays(kind, "en"),
             saysJa: gameSays(kind, "ja"),
+            saysFr: gameSays(kind, "fr"),
           })),
         }),
         err: "",
@@ -226,10 +231,10 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
     if (csv)
       return {
         code: 0,
-        out: `game,name,nameJa,fewestPlayers,mostPlayers,defaultPlayers,sizes,defaultSize\r\n${CARD_GAME_LIST.map(
+        out: `game,name,nameJa,fewestPlayers,mostPlayers,defaultPlayers,sizes,defaultSize,nameFr\r\n${CARD_GAME_LIST.map(
           (kind) => {
             const table = CARD_GAME_TABLES[kind];
-            return `${kind},${gameName(kind, "en")},${gameName(kind, "ja")},${table.fewestPlayers},${table.mostPlayers},${table.defaultPlayers},${table.sizes.join(" ")},${table.defaultSize}\r\n`;
+            return `${kind},${gameName(kind, "en")},${gameName(kind, "ja")},${table.fewestPlayers},${table.mostPlayers},${table.defaultPlayers},${table.sizes.join(" ")},${table.defaultSize},${gameName(kind, "fr")}\r\n`;
           },
         ).join("")}`,
         err: "",

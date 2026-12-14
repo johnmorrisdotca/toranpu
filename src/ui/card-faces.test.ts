@@ -77,6 +77,9 @@ describe("the card faces", () => {
     expect(cardFaceSvg("QS", { title: "" })).toContain('aria-hidden="true"');
     expect(cardFaceSvg("QS", { title: 'a "card"' })).toContain('aria-label="a &quot;card&quot;"');
     expect([faceName("TD"), faceName("RJ", "ja")]).toEqual(["ten of diamonds", "赤のジョーカー"]);
+    expect(cardFaceSvg("QS", { language: "fr" })).toContain('aria-label="dame de pique"');
+    expect(cardFaceSvg("BJ", { language: "fr" })).toContain('aria-label="joker noir"');
+    expect([faceName("TD", "fr"), faceName("RJ", "fr")]).toEqual(["10 de carreau", "joker rouge"]);
   });
 
   it("write a joker's corner word in the language asked for, the long mark standing upright", () => {

@@ -11,7 +11,7 @@ Hearts, Spades, Euchre, Cribbage, Oh Hell, Crazy Eights, Go Fish, Big Two, Presi
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/toranpu/docs/api/main/index.html"><img alt="38.4 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-38.4%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/toranpu/docs/api/main/index.html"><img alt="43.5 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-43.5%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/toranpu#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -109,8 +109,8 @@ with or endorsed by any publisher of an edition of them.
 - **Saved games.** As a one-line code, as JSON with a format number, as a
   record in words and as CSV. What is read back is played through the rules
   again, so a tampered save is refused rather than trusted.
-- **Every move in words**, in English and Japanese: "Play Q♠",
-  "愛子にクイーンを聞く".
+- **Every move in words**, in English, Japanese and French: "Play Q♠",
+  "愛子にクイーンを聞く", "Jouer Q♠".
 - **The deck on its own.** Fifty-two card objects, a seeded shuffle, dealing,
   one-character codes (a whole deck is a 52-letter string) and card names.
 - **A command line.** `toranpu deal`, `toranpu play hearts`, `toranpu check`.
@@ -459,7 +459,7 @@ reaches has to be the game the seed and those taps must give.
   `sideEffects: false`, so a bundler drops what you do not import.
 - **Sizes.** The deck alone is about 3 kB minified (1.4 kB gzipped). One game
   from its own entry point is 7 to 12 kB (Hearts is 9 kB, 3.5 kB gzipped).
-  All twelve, with the words in two languages and the command line, are about
+  All twelve, with the words in three languages and the command line, are about
   95 kB (30 kB gzipped). What is drawn is apart from the games: the backs
   alone are about 2 kB gzipped, the three elements with the plain faces and
   the backs about 68 kB (21 kB gzipped), and the English pattern (166 kB
@@ -517,7 +517,7 @@ console.log(toText("hearts", game).split("\n").slice(0, 3));
 
 ### Play a move yourself
 
-Every game answers the same questions: `moves` lists what the seat to move may do, `play` returns the next game (or `null` for a move the rules refuse), and the words for each move come from `moveText`, in English or Japanese:
+Every game answers the same questions: `moves` lists what the seat to move may do, `play` returns the next game (or `null` for a move the rules refuse), and the words for each move come from `moveText`, in English, Japanese or French:
 
 ```ts
 import { moveText, newGame, rulesFor } from "@johnmorrisdotca/toranpu";
@@ -530,15 +530,16 @@ console.log(offered.length, moveText("goFish", offered[0], { players }));     //
 console.log(rules.play(game, offered[0]) !== null, rules.toPlay(game));       // → true 0
 ```
 
-### Say it in Japanese
+### Say it in Japanese or French
 
-Every card, game and move has words in English and Japanese, from one table:
+Every card, game and move has words in English, Japanese and French, from one table:
 
 ```ts
 import { cardShort, cardText, gameName, moveText } from "@johnmorrisdotca/toranpu";
 
 console.log(gameName("president"), gameName("president", "ja"));              // → President 大富豪
 console.log(cardText("QS"), cardText("QS", "ja"), cardShort("TD"));            // → queen of spades スペードのクイーン 10♦
+console.log(gameName("goFish", "fr"), cardText("QS", "fr"));                  // → Pige dans le lac dame de pique
 console.log(moveText("hearts", { play: "QS" }), moveText("hearts", { play: "QS" }, { form: "did" }));   // → Play Q♠ plays Q♠
 ```
 
@@ -768,6 +769,7 @@ gameName("president");                       // "President"
 gameName("president", "ja");                 // "大富豪"
 cardText("QS");                              // "queen of spades"
 cardText("QS", "ja");                        // "スペードのクイーン"
+cardText("QS", "fr");                        // "dame de pique"
 cardShort("TD");                             // "10♦"
 
 moveText("hearts", { play: "QS" });                                       // "Play Q♠": a button's words
@@ -775,11 +777,12 @@ moveText("hearts", { play: "QS" }, { form: "did" });                      // "pl
 moveText("hearts", { pass: ["QS", "AH", "KH"] }, { form: "hidden" });     // "passes cards: 3": what the table saw
 moveText("spades", { bid: 0 });                                           // "Bid nil"
 moveText("crazyEights", { play: "8S", suit: "D" }, { language: "ja" });   // "8♠を出してダイヤを指定する"
+moveText("crazyEights", { play: "8S", suit: "D" }, { language: "fr" });   // "Jouer 8♠ et choisir carreau"
 ```
 
 | Option of `moveText` | Means | Unless said |
 | --- | --- | --- |
-| `language` | `"en"` or `"ja"` | `"en"` |
+| `language` | `"en"`, `"ja"` or `"fr"` | `"en"` |
 | `form` | `"offer"` for a button, `"did"` for a record, `"hidden"` for what another player saw | `"offer"` |
 | `players` | names by seat, for a move that names a player | "Seat 2" |
 
@@ -816,7 +819,7 @@ Options:
   -j, --json           print JSON (format 1)
       --csv            print CSV
       --stdin          check: read the saved game from standard input
-      --lang <en|ja>   English or Japanese (default: your system's)
+      --lang <code>    en, ja or fr (default: your system's)
       --no-color       no colour (NO_COLOR is honoured too)
   -h, --help           this help
   -v, --version        the version
@@ -840,8 +843,8 @@ $ toranpu play euchre --seed 42 --json | toranpu check --stdin
 Euchre for 4, seed 42, 330 moves. Over: won by Seat 1, Seat 3.
 ```
 
-A game is found by its key or its name in either language (`crazyEights`,
-`crazy-eights`, `大富豪`). The language follows `--lang`, then `LC_ALL`,
+A game is found by its key or its name in any of the three languages
+(`crazyEights`, `crazy-eights`, `大富豪`, `huit américain`). The language follows `--lang`, then `LC_ALL`,
 `LC_MESSAGES` and `LANG`, then the system's. Output is plain when piped. It is
 run as a child process on Linux, macOS and Windows in CI.
 
@@ -881,7 +884,7 @@ is kept as an index of the existing anchors. The [documentation](https://johnmor
 | `newGame(kind, { players, seed, computers })` | A new game of any of the twelve, dealt from a seed |
 | `rulesFor(kind)` | The game's rules: `moves`, `play`, `toPlay`, `over`, `winners`, and a computer's move |
 | `playComputers(kind, game)` | Let the computers play until a person is to move, or the game is over |
-| `moveText(kind, move, options?)`, `cardText(card, language?)`, `gameName(kind, language?)` | The words, in English or Japanese |
+| `moveText(kind, move, options?)`, `cardText(card, language?)`, `gameName(kind, language?)` | The words, in English, Japanese or French |
 | `toCode`, `toJSON`, `toText`, `toCSV` and `fromCode`, `fromJSON` | A game kept, and read back by replaying it |
 | `shuffledDeck(seed)`, `dealRound(deck, hands, each)` | The deck on its own |
 | `cardFaceSvg(card, options?)`, `cardBackSvg(back, options?)` | A card as SVG text |
@@ -934,12 +937,15 @@ size with touch.
 
 ## Languages
 
-English and Japanese: the games' names, the cards, every move in words, the
-command line (`--lang`, or the system's) and the demo, which has a chooser of
-its own, follows the browser's language on a first visit, and takes `?lang=ja`
-or `?lang=en` in the address. **Japanese: included; not yet reviewed by a
-native reader. Corrections welcome.** Every Japanese string is listed beside
-its English in [docs/strings-ja.md](./docs/strings-ja.md), and there is an
+English, Japanese and French: the games' names, the cards, every move in words
+and the command line (`--lang`, or the system's). The elements and the
+builder's embeds take `lang="fr"`, or a page in any `fr-*` language. The demo
+has a chooser of its own for English and Japanese, follows the browser's
+language on a first visit, and takes `?lang=ja` or `?lang=en` in the address.
+**Japanese and French: included; not yet reviewed by a native reader.
+Corrections welcome.** Every Japanese string is listed beside its English in
+[docs/strings-ja.md](./docs/strings-ja.md) and every French one in
+[docs/strings-fr.md](./docs/strings-fr.md), and there is an
 [issue template](https://github.com/johnmorrisdotca/toranpu/issues/new?template=fix-a-translation.md)
 for fixing one. The rules in [docs/games.md](./docs/games.md) are in English
 only so far.

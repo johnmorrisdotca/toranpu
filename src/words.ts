@@ -6,9 +6,9 @@ import type { MoveOf } from "./play.ts";
 import { fillIn, type Language, STRINGS, type ToranpuStrings } from "./strings.ts";
 
 /**
- * THE GAMES, THE CARDS AND THE MOVES IN WORDS, in English or Japanese: what a
- * table prints on a button, in a log and in a record of a game. Everything
- * here reads `STRINGS` and draws nothing.
+ * THE GAMES, THE CARDS AND THE MOVES IN WORDS, in English, Japanese or French:
+ * what a table prints on a button, in a log and in a record of a game.
+ * Everything here reads `STRINGS` and draws nothing.
  */
 
 const NAME_KEYS: Record<CardGameKind, keyof ToranpuStrings> = {
@@ -52,7 +52,7 @@ const SUIT_SYMBOLS: Record<CardSuit, string> = {
 /** A game's name: "Hearts", or "ハーツ" in Japanese.
  *
  * @param kind - The named card game or sound kind.
- * @param language - English or Japanese for the displayed words.
+ * @param language - English, Japanese or French for the displayed words.
  * @returns A game's name: "Hearts", or "ハーツ" in Japanese.
  *
  * @example
@@ -69,7 +69,7 @@ export function gameName(kind: CardGameKind, language: Language = "en"): string 
 /** A game in a line: what it is about, for a list of games.
  *
  * @param kind - The named card game or sound kind.
- * @param language - English or Japanese for the displayed words.
+ * @param language - English, Japanese or French for the displayed words.
  * @returns A game in a line: what it is about, for a list of games.
  *
  * @example
@@ -86,7 +86,7 @@ export function gameSays(kind: CardGameKind, language: Language = "en"): string 
 /** A suit's name: "spades", or "スペード" in Japanese.
  *
  * @param suit - The card suit to compare or name.
- * @param language - English or Japanese for the displayed words.
+ * @param language - English, Japanese or French for the displayed words.
  * @returns A suit's name: "spades", or "スペード" in Japanese.
  *
  * @example
@@ -119,7 +119,7 @@ export function suitSymbol(suit: CardSuit): string {
 /** A rank as a sentence names one card of it: "queen", "seven"; in Japanese "クイーン", "7".
  *
  * @param rank - The card rank to inspect or name.
- * @param language - English or Japanese for the displayed words.
+ * @param language - English, Japanese or French for the displayed words.
  * @returns A rank as a sentence names one card of it: "queen", "seven"; in Japanese "クイーン", "7".
  *
  * @example
@@ -131,14 +131,14 @@ export function suitSymbol(suit: CardSuit): string {
  */
 export function rankName(rank: CardRank, language: Language = "en"): string {
   if (language === "en") return RANK_DISPLAY[rank].name;
-  if (rank === 1 || rank >= 11) return STRINGS.ja[`rank${rank}` as "rank1" | "rank11" | "rank12" | "rank13"];
+  if (rank === 1 || rank >= 11) return STRINGS[language][`rank${rank}` as "rank1" | "rank11" | "rank12" | "rank13"];
   return String(rank);
 }
 
 /** A card's name in full: "queen of spades", or "スペードのクイーン" in Japanese. What a screen reader should say.
  *
  * @param card - The physical card or card id to read, draw or play.
- * @param language - English or Japanese for the displayed words.
+ * @param language - English, Japanese or French for the displayed words.
  * @returns A card's name in full: "queen of spades", or "スペードのクイーン" in Japanese. What a screen reader should say.
  *
  * @example
@@ -191,7 +191,7 @@ export function cardsShort(cards: readonly CardId[]): string {
 /** Names in a list: "Ann, Ben", or "Ann、Ben" in Japanese.
  *
  * @param names - The player names in seat order.
- * @param language - English or Japanese for the displayed words.
+ * @param language - English, Japanese or French for the displayed words.
  * @returns Names in a list: "Ann, Ben", or "Ann、Ben" in Japanese.
  *
  * @example
@@ -292,9 +292,10 @@ export function moveText<K extends CardGameKind>(kind: K, move: MoveOf<K>, optio
   if ("ask" in given) {
     const seat = given.ask as number;
     const rank = given.rank as CardRank;
+    const named = language === "en" ? rankWords(rank) : rankName(rank, language);
     return say("Ask", {
       player: options.players?.[seat] ?? fillIn(t.seatName, { n: seat + 1 }),
-      rank: language === "en" ? rankWords(rank) : rankName(rank, language),
+      rank: language === "fr" && rank >= 11 ? `${named}s` : named,
     });
   }
   return JSON.stringify(move);

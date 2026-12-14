@@ -1,6 +1,7 @@
+import { FR } from "./strings-fr.data.ts";
 import type { Language, ToranpuStrings } from "./strings.ts";
 
-/** Every string, in both languages.
+/** Every string, in all three languages.
  *
  * @example
  * ```ts
@@ -120,7 +121,7 @@ Options:
   -j, --json           print JSON (format 1)
       --csv            print CSV
       --stdin          check: read the saved game from standard input
-      --lang <en|ja>   English or Japanese (default: your system's)
+      --lang <code>    en, ja or fr (default: your system's)
       --no-color       no colour (NO_COLOR is honoured too)
   -h, --help           this help
   -v, --version        the version
@@ -138,7 +139,7 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
     cliPlayersBad: "{game} is played by {fewest} to {most}",
     cliSizeBad: "{game} is played to one of: {sizes}",
     cliHandsBad: "there are 52 cards: {hands} hands of {each} cannot be dealt",
-    cliLangBad: "--lang takes en or ja",
+    cliLangBad: "--lang takes en, ja or fr",
     cliBoth: "--json and --csv are one or the other",
     cliFresh: "seed {seed} (pass --seed {seed} to repeat this)",
     cliGameLine: "{name} ({players} players; {sizes}): {says}",
@@ -459,7 +460,7 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
   -j, --json           JSON で出力します（形式 1）
       --csv            CSV で出力します
       --stdin          check: 保存したゲームを標準入力から読みます
-      --lang <en|ja>   英語または日本語（既定はシステムの言語）
+      --lang <code>    en、ja、fr のどれか（既定はシステムの言語）
       --no-color       色を付けません（NO_COLOR にも従います）
   -h, --help           このヘルプ
   -v, --version        バージョン
@@ -477,7 +478,7 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
     cliPlayersBad: "{game}は{fewest}〜{most}人で遊びます",
     cliSizeBad: "{game}の長さは次のどれかです: {sizes}",
     cliHandsBad: "札は52枚です。{each}枚ずつ{hands}人には配れません",
-    cliLangBad: "--lang は en か ja です",
+    cliLangBad: "--lang は en、ja、fr のどれかです",
     cliBoth: "--json と --csv は同時に使えません",
     cliFresh: "シード {seed}（--seed {seed} で同じ結果を再現できます）",
     cliGameLine: "{name}（{players}人、{sizes}）: {says}",
@@ -683,4 +684,5 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
     pageAsFrame: "iframe で",
     pageAsTag: "タグ1つで",
   },
+  fr: FR,
 };

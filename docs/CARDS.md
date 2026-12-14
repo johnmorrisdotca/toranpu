@@ -125,13 +125,13 @@ cardFaceSvg("R1");                                    // a rules card: the rules
 | `design` | `"plain"`, `"four-colour"`, a design handed in (`ENGLISH_PATTERN`, or what `loadCardDesign` gives), or the name of a design the page registered | `"plain"` |
 | `width` | pixels wide; the height is 1.4 times it | none: it fills what holds it |
 | `title` | what a screen reader says; `""` for none | the card's name in `language` |
-| `language` | `"en"` or `"ja"`, for the card's name and a joker's corner word | `"en"` |
+| `language` | `"en"`, `"ja"` or `"fr"`, for the card's name and a joker's corner word | `"en"` |
 
 - **Every card, and the extras of a real deck.** A card is its id, as
   everywhere in Toranpu (`"QS"`, `"TD"`). The extras a pack is sold with are
   there too, though no game here deals them: the jokers `"RJ"` and `"BJ"`, two
   rules cards, `"R1"` (the rules of Hearts) and `"R2"` (of Spades), and the
-  blank `"BL"`, each drawn in every design and named in both languages.
+  blank `"BL"`, each drawn in every design and named in all three languages.
   Anything else gives `null`. A table of your own may deal them, as wild
   cards or for the look of it.
 - **A hand writes them as words too.** `JOKER` is the next joker, red then
@@ -223,7 +223,7 @@ registerCardDesign({
 | `name` | kebab case, up to forty characters; never one of the package's own (`plain`, `four-colour`, `english`, `realistic`) | required |
 | `box` | the width and height each card's drawing is made in, fitted to the card's height and centred | required |
 | `art` | each card's drawing by its id, inside an `<svg>` of `box`: `KS`, or any id of your own | required, empty if every card is drawn by `draw` |
-| `draw(card, { language })` | a card's drawing worked out from its id, in `"en"` or `"ja"`, or `null` where the design has no such card | none |
+| `draw(card, { language })` | a card's drawing worked out from its id, in `"en"`, `"ja"` or `"fr"`, or `null` where the design has no such card | none |
 | `label(card, language)` | what a screen reader says for the card; `null` leaves it to the card's usual name, or its id | the usual name, or the id |
 | `frame` | `"paper"` draws the card's paper and edge under the art; `"none"` for art that fills the whole card and draws its own edge | `"paper"` |
 | `fallback` | the design that draws a card this one does not | plain |

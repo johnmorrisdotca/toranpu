@@ -1,7 +1,7 @@
 /**
- * EVERY WORD TORANPU SAYS TO A PERSON, in English and Japanese: the games'
- * names and what each is in a line, the cards' names, a move in words, the
- * command line's lines, and the demo table's. One table, so that the two
+ * EVERY WORD TORANPU SAYS TO A PERSON, in English, Japanese and French: the
+ * games' names and what each is in a line, the cards' names, a move in words,
+ * the command line's lines, and the demo table's. One table, so that the
  * languages are kept side by side and a test can hold them together.
  * `{n}` and the other braces are filled in with `fillIn`; a table of your own
  * must keep them.
@@ -17,7 +17,7 @@
  * console.log(value);
  * ```
  */
-export type Language = "en" | "ja";
+export type Language = "en" | "ja" | "fr";
 
 /** The names of the strings. Each is one line or one block of text.
  *
@@ -351,10 +351,10 @@ export function fillIn(template: string, values: Record<string, string | number>
   return template.replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole));
 }
 
-/** The language a tag such as `ja-JP` or `en_US.UTF-8` names: Japanese for anything that starts `ja`, English otherwise.
+/** The language a tag such as `ja-JP` or `en_US.UTF-8` names: Japanese for anything that starts `ja`, French for `fr`, English otherwise.
  *
  * @param tag - The language tag or custom-element tag specified by the call.
- * @returns The language a tag such as `ja-JP` or `en_US.UTF-8` names: Japanese for anything that starts `ja`, English otherwise.
+ * @returns The language a tag such as `ja-JP` or `en_US.UTF-8` names: Japanese for anything that starts `ja`, French for `fr`, English otherwise.
  *
  * @example
  * ```ts
@@ -364,9 +364,6 @@ export function fillIn(template: string, values: Record<string, string | number>
  * ```
  */
 export function languageOf(tag: string | null | undefined): Language {
-  return String(tag ?? "")
-    .toLowerCase()
-    .startsWith("ja")
-    ? "ja"
-    : "en";
+  const lower = String(tag ?? "").toLowerCase();
+  return lower.startsWith("ja") ? "ja" : lower.startsWith("fr") ? "fr" : "en";
 }

@@ -68,7 +68,7 @@ export type CardFaceRenderer = (card: string, context: CardFaceContext) => strin
  *   marked        a mark on its corner, seen face up and face down, to follow it as it moves
  *   size          `small`, `medium` (unless said) or `large`; or `width` in pixels; or the page's `--toranpu-card-width`
  *   sound         the turn makes a sound
- *   lang          `ja` for Japanese names; the page's language unless said
+ *   lang          `ja` or `fr` for Japanese or French names; the page's language unless said
  *
  * Your own face and back: put an element in the card with `slot="face"` (or `slot="back"`), and it is drawn
  * as the face (or the back) in place of the card's own, in the box of the card. A `face` property that is a function draws

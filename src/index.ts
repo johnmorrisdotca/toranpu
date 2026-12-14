@@ -10,8 +10,8 @@
  *   every game shares: dealing, seats, choices, the saved-game format.
  * - The deck as card objects, for a game of your own: `@johnmorrisdotca/toranpu/deck`.
  * - Any game written out and read back (`toJSON`, `fromJSON`, `toCode`,
- *   `toText`, `toCSV`), and the games, cards and moves in words, in English
- *   and Japanese (`gameName`, `cardText`, `moveText`, `STRINGS`).
+ *   `toText`, `toCSV`), and the games, cards and moves in words, in English,
+ *   Japanese and French (`gameName`, `cardText`, `moveText`, `STRINGS`).
  * - The command line as a function: `runCli`.
  */
 

@@ -16,9 +16,9 @@ if ((kind === "card" && !isCardFace(card)) || (kind !== "card" && cards === null
   const status = document.getElementById("status"); status.hidden = false; status.textContent = "Use valid card ids, such as AS KH 10D.";
 } else {
   element.setAttribute(kind === "card" ? "card" : "cards", kind === "card" ? card : cards.join(" "));
-  const choices = { size: ["small", "medium", "large"], theme: ["auto", "light", "dark"], lang: ["en", "ja"], order: ["rank", "suit", "face"], receive: ["front", "end"], design: CARD_DESIGNS, back: CARD_BACKS };
+  const choices = { size: ["small", "medium", "large"], theme: ["auto", "light", "dark"], lang: ["en", "ja", "fr"], order: ["rank", "suit", "face"], receive: ["front", "end"], design: CARD_DESIGNS, back: CARD_BACKS };
   for (const [name, values] of Object.entries(choices)) if (values.includes(q.get(name))) element.setAttribute(name, q.get(name));
-  if (q.get("lang") === "ja") document.documentElement.lang = "ja";
+  if (q.get("lang") === "ja" || q.get("lang") === "fr") document.documentElement.lang = q.get("lang");
   for (const name of ["face-down", "flip", "reveal", "scrunched", "sound"]) {
     const value = q.get(name);
     if (value !== null && ["", "on", "true", "1", "off", "false", "no", "0"].includes(value.trim().toLowerCase())) element.setAttribute(name, ["off", "false", "no", "0"].includes(value.trim().toLowerCase()) ? "false" : "");

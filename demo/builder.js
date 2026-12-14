@@ -105,7 +105,7 @@ const options = [
     both("lang"),
     ["Language", "The language of the spoken card names."],
     ["言語", "読み上げるカード名の言語です。"],
-    { choices: ["en", "ja"] },
+    { choices: ["en", "ja", "fr"] },
   ),
   row(
     "label",

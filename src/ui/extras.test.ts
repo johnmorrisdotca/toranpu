@@ -29,22 +29,26 @@ describe("a hand reads the extras", () => {
 });
 
 describe("every extra is drawn and named", () => {
-  it("is a card a face is drawn for, in every design, never selectable, and named in both languages", () => {
+  it("is a card a face is drawn for, in every design, never selectable, and named in every language", () => {
     for (const card of EXTRA_CARDS) {
       expect(isCardFace(card)).toBe(true);
       for (const design of ["plain", "four-colour", ENGLISH_PATTERN] as const)
         expect(cardFaceSvg(card, { design }), card).toMatch(/^<svg [^>]*user-select:none/);
       expect(faceName(card, "en")).not.toBe(card);
       expect(faceName(card, "ja")).not.toBe(faceName(card, "en"));
+      expect(faceName(card, "fr")).not.toBe(faceName(card, "en"));
     }
     expect(faceName("R1")).toBe("rules card, Hearts");
     expect(faceName("BL", "ja")).toBe("白紙のカード");
+    expect(faceName("BL", "fr")).toBe("carte vierge");
   });
 
   it("writes a rules card's game and its rules on it, in the language asked", () => {
     expect(cardFaceSvg("R1")).toContain(">HEARTS<");
     expect(cardFaceSvg("R2")).toContain("Spades are always trumps");
     expect(cardFaceSvg("R1", { language: "ja" })).toContain(">ハーツ<");
+    expect(cardFaceSvg("R1", { language: "fr" })).toContain(">CŒURS<");
+    expect(cardFaceSvg("R2", { language: "fr" })).toContain("Le pique est toujours atout");
     // The blank has nothing on it to read.
     expect(cardFaceSvg("BL")).not.toContain("<text");
   });

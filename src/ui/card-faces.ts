@@ -64,7 +64,7 @@ export type CardFaceOptions = {
   width?: number;
   /** What a screen reader says. Unless said, the card's name in `language`, "queen of spades". An empty string makes it decoration. */
   title?: string;
-  /** The language of the card's name, and of a joker's corner word: `"en"` (unless said) or `"ja"`. */
+  /** The language of the card's name, and of a joker's corner word: `"en"` (unless said), `"ja"` or `"fr"`. */
   language?: Language;
 };
 
@@ -309,7 +309,7 @@ function rulesCard(card: "R1" | "R2", language: Language, ink: string): string {
       .split("\n")
       .map(
         (line, at) =>
-          `<text x="50" y="${61 + at * 13.5}" text-anchor="middle" font-size="${language === "ja" ? 5.6 : 5.4}" font-weight="500" font-family="${SANS}"${ink}>${escapeXml(line)}</text>`,
+          `<text x="50" y="${61 + at * 13.5}" text-anchor="middle" font-size="${language === "ja" ? 5.6 : language === "fr" ? 4.8 : 5.4}" font-weight="500" font-family="${SANS}"${ink}>${escapeXml(line)}</text>`,
       ),
   ].join("");
 }
@@ -385,7 +385,7 @@ function designed(design: CardDesign, card: string, language: Language): string 
 export function cardFaceSvg(card: string, options: CardFaceOptions = {}): string | null {
   const design = designOf(options.design);
   if (!isCardFace(card) && !(typeof design === "object" && designDraws(design, card))) return null;
-  const language: Language = options.language === "ja" ? "ja" : "en";
+  const language: Language = options.language === "ja" || options.language === "fr" ? options.language : "en";
   const { width, height, radius } = CARD_BOX;
   const paper = paint("fill", CARD_FACE_PROPERTIES.paper, undefined, CARD_FACE_COLOURS.paper);
   const name = options.title ?? faceName(card, language, typeof design === "object" ? design : undefined);
@@ -490,7 +490,7 @@ export function cardFaceUrl(card: string, options: CardFaceOptions = {}): string
  * of a design of the page's own, given as `design`, is named by that design's `label`, or by its id.
  *
  * @param card - The physical card or card id to read, draw or play.
- * @param language - English or Japanese for the displayed words.
+ * @param language - English, Japanese or French for the displayed words.
  * @param design - The card-face design or registered design name.
  * @returns A face's name in words: "queen of spades", "red joker"; in Japanese "スペードのクイーン", "赤のジョーカー". A card of a design of the page's own, given as `design`, is named by that design's `label`, or by its id.
  *

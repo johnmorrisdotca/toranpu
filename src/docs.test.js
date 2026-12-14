@@ -218,6 +218,8 @@ describe("the README on the deck, on words and on export", () => {
   it("words", () => {
     says('gameName("president", "ja");                 // "大富豪"');
     expect([gameName("president"), gameName("president", "ja")]).toEqual(["President", "大富豪"]);
+    says('cardText("QS", "fr");                        // "dame de pique"');
+    expect(cardText("QS", "fr")).toBe("dame de pique");
     says('cardText("QS", "ja");                        // "スペードのクイーン"');
     expect([cardText("QS"), cardText("QS", "ja"), cardShort("TD")]).toEqual([
       "queen of spades",
@@ -234,6 +236,8 @@ describe("the README on the deck, on words and on export", () => {
     expect(moveText("hearts", { pass: ["QS", "AH", "KH"] }, { form: "hidden" })).toBe("passes cards: 3");
     says('moveText("spades", { bid: 0 });                                           // "Bid nil"');
     expect(moveText("spades", { bid: 0 })).toBe("Bid nil");
+    says('moveText("crazyEights", { play: "8S", suit: "D" }, { language: "fr" });   // "Jouer 8♠ et choisir carreau"');
+    expect(moveText("crazyEights", { play: "8S", suit: "D" }, { language: "fr" })).toBe("Jouer 8♠ et choisir carreau");
     says('moveText("crazyEights", { play: "8S", suit: "D" }, { language: "ja" });   // "8♠を出してダイヤを指定する"');
     expect(moveText("crazyEights", { play: "8S", suit: "D" }, { language: "ja" })).toBe("8♠を出してダイヤを指定する");
     expect(readme).toContain('"愛子にクイーンを聞く"');
@@ -953,47 +957,51 @@ describe("package.json", () => {
   });
 });
 
-describe("docs/strings-ja.md", () => {
-  const escapeCell = (text) => text.replaceAll("|", "\\|").replaceAll("\n", "<br>");
-  const made = [
-    "# Toranpu's words, in English and Japanese",
-    "",
-    "Made from `src/strings.data.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
-    "",
-    "**The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please",
-    "open a *Fix a translation* issue with the string's name. `{n}` and the other braces are filled in when shown.",
-    "",
-    "Names that begin `game` and `says` are the games; `suit`, `rank` and `cardName` are the cards; `offer`, `did` and",
-    "`hid` are a move in words (on a button, in a record, and as the rest of the table saw it); `record` is a record of",
-    "a game; `cli` is the command line; `page` is the demo.",
-    "",
-    "| Name | English | Japanese |",
-    "| --- | --- | --- |",
-    ...Object.keys(STRINGS.en)
-      .filter((key) => key !== "cliUsage")
-      .map((key) => `| \`${key}\` | ${escapeCell(STRINGS.en[key])} | ${escapeCell(STRINGS.ja[key])} |`),
-    "",
-    "## The command line's help",
-    "",
-    "`cliUsage`, in English:",
-    "",
-    "```",
-    STRINGS.en.cliUsage.trimEnd(),
-    "```",
-    "",
-    "and in Japanese:",
-    "",
-    "```",
-    STRINGS.ja.cliUsage.trimEnd(),
-    "```",
-    "",
-  ].join("\n");
+for (const [code, name] of [
+  ["ja", "Japanese"],
+  ["fr", "French"],
+])
+  describe(`docs/strings-${code}.md`, () => {
+    const escapeCell = (text) => text.replaceAll("|", "\\|").replaceAll("\n", "<br>");
+    const made = [
+      `# Toranpu's words, in English and ${name}`,
+      "",
+      "Made from `src/strings.data.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
+      "",
+      `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
+      "open a *Fix a translation* issue with the string's name. `{n}` and the other braces are filled in when shown.",
+      "",
+      "Names that begin `game` and `says` are the games; `suit`, `rank` and `cardName` are the cards; `offer`, `did` and",
+      "`hid` are a move in words (on a button, in a record, and as the rest of the table saw it); `record` is a record of",
+      "a game; `cli` is the command line; `page` is the demo.",
+      "",
+      `| Name | English | ${name} |`,
+      "| --- | --- | --- |",
+      ...Object.keys(STRINGS.en)
+        .filter((key) => key !== "cliUsage")
+        .map((key) => `| \`${key}\` | ${escapeCell(STRINGS.en[key])} | ${escapeCell(STRINGS[code][key])} |`),
+      "",
+      "## The command line's help",
+      "",
+      "`cliUsage`, in English:",
+      "",
+      "```",
+      STRINGS.en.cliUsage.trimEnd(),
+      "```",
+      "",
+      `and in ${name}:`,
+      "",
+      "```",
+      STRINGS[code].cliUsage.trimEnd(),
+      "```",
+      "",
+    ].join("\n");
 
-  it("is what the source makes: run `pnpm docs:make` after changing a string", () => {
-    if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
-    expect(readFileSync("docs/strings-ja.md", "utf8")).toBe(made);
+    it("is what the source makes: run `pnpm docs:make` after changing a string", () => {
+      if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
+      expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(made);
+    });
   });
-});
 
 describe("the family's look", () => {
   const css = readFileSync("demo/family.css", "utf8");

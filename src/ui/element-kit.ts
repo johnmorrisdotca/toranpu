@@ -46,12 +46,13 @@ export function designNamed(name: string | null): {
   return { design: null, ready: loadingDesigns.get(name) as Promise<CardDesign | null> };
 }
 
-/** The language an element speaks: its own `lang`, or the nearest one above it, or the page's; Japanese for anything that starts `ja`. */
+/** The language an element speaks: its own `lang`, or the nearest one above it, or the page's; Japanese for anything that starts `ja`, French for `fr`. */
 export function languageOf(element: Element): Language {
   const tag =
     element.closest("[lang]")?.getAttribute("lang") ??
     (typeof document === "undefined" ? "" : document.documentElement.lang);
-  return String(tag).toLowerCase().startsWith("ja") ? "ja" : "en";
+  const lower = String(tag).toLowerCase();
+  return lower.startsWith("ja") ? "ja" : lower.startsWith("fr") ? "fr" : "en";
 }
 
 let sounds: CardSounds | null = null;

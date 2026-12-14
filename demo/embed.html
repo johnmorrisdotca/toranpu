@@ -38,7 +38,8 @@
       if (!legacy) { document.body.style.padding = "4px"; document.getElementById("felt").style.padding = "0"; document.getElementById("felt").dataset.felt = "false"; document.querySelector(".credit").hidden = true; }
       const size = ["small", "medium", "large"].includes(q.get("size")) ? q.get("size") : "medium";
       const on = (name) => q.has(name) && !["off", "0", "false", "no"].includes((q.get(name) ?? "").toLowerCase());
-      const lang = (q.get("lang") ?? navigator.language).toLowerCase().startsWith("ja") ? "ja" : "en";
+      const asked = (q.get("lang") ?? navigator.language).toLowerCase();
+      const lang = asked.startsWith("ja") ? "ja" : asked.startsWith("fr") ? "fr" : "en";
       document.documentElement.lang = lang;
       const words = STRINGS[lang];
       // A colour is a colour and nothing else: only what looks like one is handed on.
@@ -61,7 +62,7 @@
         else shown.setAttribute("cards", cards.join(" "));
         shown.setAttribute("size", size);
         shown.setAttribute("lang", lang);
-  const choices = { size: ["small", "medium", "large"], theme: ["auto", "light", "dark"], lang: ["en", "ja"], order: ["rank", "suit", "face"], receive: ["front", "end"], design: CARD_DESIGNS, back: CARD_BACKS };
+  const choices = { size: ["small", "medium", "large"], theme: ["auto", "light", "dark"], lang: ["en", "ja", "fr"], order: ["rank", "suit", "face"], receive: ["front", "end"], design: CARD_DESIGNS, back: CARD_BACKS };
   for (const [name, values] of Object.entries(choices)) if (values.includes(q.get(name))) shown.setAttribute(name, q.get(name));
 
   for (const name of ["face-down", "flip", "reveal", "scrunched", "sound"]) {

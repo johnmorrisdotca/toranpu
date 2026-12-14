@@ -34,7 +34,7 @@ document.addEventListener("toranpu-flip", (event) => console.log(event.detail));
 | `size` | `small` (46 pixels wide), `medium` (70, unless said) or `large` (104) |
 | `width` | its width in pixels, in place of `size` |
 | `sound` | the turn makes a sound (see [Card sounds](#card-sounds)) |
-| `lang` | `ja` for the card's name in Japanese; the page's language unless said |
+| `lang` | `ja` or `fr` for the card's name in Japanese or French; the page's language unless said |
 | `theme` | Light, dark or auto colour-scheme preference; artwork keeps its own colours |
 
 - `slot="face"` and `slot="back"` put your own element in as a side, and a
@@ -256,7 +256,7 @@ One tag, where the page may run a script, with nothing to install:
 | `large` | the hand, its cards 104 pixels wide, named in words, with a button that turns it face down one card at a time and back | 360 |
 
 The iframe's address takes `hand` (or `card` for one card, which turns over
-on a tap), `size`, `lang` (`en` or `ja`), `design`, `back`, `back-colour` and
+on a tap), `size`, `lang` (`en`, `ja` or `fr`), `design`, `back`, `back-colour` and
 `felt` and `ink` as `rrggbb`, `mark`, `face-down`, `closed` (a closed hand
 that opens on a tap), `flip`, `reveal`, `marked`, `turned`, `parted`,
 `order`, `scrunched`, `theme`, `width`, `label` and `sound`. Anything that is not a hand is answered

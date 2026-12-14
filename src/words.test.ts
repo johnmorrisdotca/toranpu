@@ -18,7 +18,7 @@ import {
 } from "./words.ts";
 
 describe("the games in words", () => {
-  it("names every game in both languages", () => {
+  it("names every game in every language", () => {
     expect(CARD_GAME_LIST.map((kind) => gameName(kind))).toEqual([
       "Hearts",
       "Spades",
@@ -47,8 +47,22 @@ describe("the games in words", () => {
       "戦争",
       "積み上げ",
     ]);
+    expect(CARD_GAME_LIST.map((kind) => gameName(kind, "fr"))).toEqual([
+      "Cœurs",
+      "Spades",
+      "Euchre",
+      "Cribbage",
+      "Oh Hell",
+      "Huit américain",
+      "Pige dans le lac",
+      "Big Two",
+      "Président",
+      "Gin Rummy",
+      "Bataille",
+      "Empilement",
+    ]);
     for (const kind of CARD_GAME_LIST)
-      for (const language of ["en", "ja"] as const) expect(gameSays(kind, language).length).toBeGreaterThan(20);
+      for (const language of ["en", "ja", "fr"] as const) expect(gameSays(kind, language).length).toBeGreaterThan(20);
   });
 });
 
@@ -59,6 +73,10 @@ describe("the cards in words", () => {
     expect(cardText("QS", "ja")).toBe("スペードのクイーン");
     expect(cardText("TD", "ja")).toBe("ダイヤの10");
     expect(cardText("AH", "ja")).toBe("ハートのエース");
+    expect(cardText("QS", "fr")).toBe("dame de pique");
+    expect(cardText("TD", "fr")).toBe("10 de carreau");
+    expect(cardText("AH", "fr")).toBe("as de cœur");
+    expect(cardText("JC", "fr")).toBe("valet de trèfle");
     expect(cardShort("QS")).toBe("Q♠");
     expect(cardShort("TD")).toBe("10♦");
     expect(cardsShort(["AH", "2C"])).toBe("A♥ 2♣");
@@ -90,8 +108,16 @@ describe("the cards in words", () => {
       "クイーン",
       "キング",
     ]);
+    expect((["S", "H", "D", "C"] as const).map((suit) => suitName(suit, "fr"))).toEqual([
+      "pique",
+      "cœur",
+      "carreau",
+      "trèfle",
+    ]);
+    expect([1, 7, 11, 12, 13].map((rank) => rankName(rank as 1, "fr"))).toEqual(["as", "7", "valet", "dame", "roi"]);
     expect(namesList(["Ann", "Ben"])).toBe("Ann, Ben");
     expect(namesList(["Ann", "Ben"], "ja")).toBe("Ann、Ben");
+    expect(namesList(["Ann", "Ben"], "fr")).toBe("Ann, Ben");
   });
 });
 
@@ -142,11 +168,31 @@ describe("a move in words", () => {
     expect(moveText("spades", { bid: 0 }, { language: "ja" })).toBe("ニルをビッドする");
   });
 
-  it.each(CARD_GAME_LIST)("%s: every move a whole game makes has words, in every form and both languages", (kind) => {
+  it("in French", () => {
+    expect(moveText("hearts", { play: "QS" }, { language: "fr" })).toBe("Jouer Q♠");
+    expect(moveText("hearts", { play: "QS" }, { language: "fr", form: "did" })).toBe("joue Q♠");
+    expect(moveText("hearts", { pass: ["QS", "AH", "KH"] }, { language: "fr", form: "hidden" })).toBe(
+      "passe des cartes\u00a0: 3",
+    );
+    expect(moveText("crazyEights", { play: "8S", suit: "D" }, { language: "fr" })).toBe("Jouer 8♠ et choisir carreau");
+    expect(moveText("euchre", { call: "H" }, { language: "fr" })).toBe("Annoncer cœur comme atout");
+    expect(moveText("goFish", { ask: 1, rank: 12 }, { language: "fr", players: ["Vous", "Aiko"] })).toBe(
+      "Demander des dames à Aiko",
+    );
+    expect(moveText("goFish", { ask: 1, rank: 13 }, { language: "fr", form: "did", players: ["Vous", "Aiko"] })).toBe(
+      "demande des rois à Aiko",
+    );
+    expect(moveText("goFish", { ask: 1, rank: 1 }, { language: "fr" })).toBe("Demander des as à Place 2");
+    expect(moveText("goFish", { ask: 1, rank: 7 }, { language: "fr" })).toBe("Demander des 7 à Place 2");
+    expect(moveText("spades", { bid: 0 }, { language: "fr" })).toBe("Annoncer nil");
+    expect(moveText("ohHell", { bid: 0 }, { language: "fr" })).toBe("Annoncer 0");
+  });
+
+  it.each(CARD_GAME_LIST)("%s: every move a whole game makes has words, in every form and every language", (kind) => {
     const players = Array.from({ length: CARD_GAME_TABLES[kind].defaultPlayers }, (_, seat) => `P${seat}`);
     const { moves } = playComputers(kind, newGame(kind, { players, seed: 9, computers: players.map(() => true) })!);
     for (const move of moves) {
-      for (const language of ["en", "ja"] as const) {
+      for (const language of ["en", "ja", "fr"] as const) {
         for (const form of ["offer", "did", "hidden"] as const) {
           const text = moveText(kind, move as never, { language, form, players });
           expect(text.startsWith("{"), `${JSON.stringify(move)} has no words`).toBe(false);
@@ -158,16 +204,25 @@ describe("a move in words", () => {
 });
 
 describe("the table of strings", () => {
-  it("has a Japanese line for every English one, and keeps every place to fill in", () => {
-    expect(Object.keys(STRINGS.ja)).toEqual(Object.keys(STRINGS.en));
+  it("has a Japanese and a French line for every English one, and keeps every place to fill in", () => {
     const places = (text: string) => [...new Set([...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].sort();
-    for (const key of Object.keys(STRINGS.en) as (keyof typeof STRINGS.en)[]) {
-      expect(places(STRINGS.ja[key]), key).toEqual(places(STRINGS.en[key]));
-      expect(STRINGS.ja[key].trim(), key).not.toBe("");
+    for (const language of ["ja", "fr"] as const) {
+      expect(Object.keys(STRINGS[language])).toEqual(Object.keys(STRINGS.en));
+      for (const key of Object.keys(STRINGS.en) as (keyof typeof STRINGS.en)[]) {
+        expect(places(STRINGS[language][key]), `${language} ${key}`).toEqual(places(STRINGS.en[key]));
+        expect(STRINGS[language][key].trim(), `${language} ${key}`).not.toBe("");
+      }
     }
   });
 
-  it("fills in, and tells Japanese from the rest", () => {
+  it("keeps the French in the family's way: a no-break space before a colon, none before a question mark", () => {
+    for (const [key, line] of Object.entries(STRINGS.fr)) {
+      expect(line, key).not.toMatch(/[^\s\u00a0] ?:(?!\/)(?=\s|$)|[ \u00a0][?!;]/);
+      expect(line, key).not.toMatch(/«(?!\u00a0)|(?<!\u00a0)»/);
+    }
+  });
+
+  it("fills in, and tells Japanese and French from the rest", () => {
     expect(fillIn("Bid {n}", { n: 3 })).toBe("Bid 3");
     expect(fillIn("{a} and {b}", { a: "x" })).toBe("x and {b}");
     expect([
@@ -175,8 +230,11 @@ describe("the table of strings", () => {
       languageOf("JA"),
       languageOf("en-US"),
       languageOf("fr"),
+      languageOf("fr-CA"),
+      languageOf("FR_ca.UTF-8"),
+      languageOf("de"),
       languageOf(null),
       languageOf(undefined),
-    ]).toEqual(["ja", "ja", "en", "en", "en", "en"]);
+    ]).toEqual(["ja", "ja", "en", "fr", "fr", "fr", "en", "en", "en"]);
   });
 });
