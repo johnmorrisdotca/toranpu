@@ -3,115 +3,115 @@
   "entries": {
     ".": {
       "minified": 141981,
-      "gzip": 43524
+      "gzip": 43739
     },
     "./deck": {
       "minified": 3123,
-      "gzip": 1449
+      "gzip": 1457
     },
     "./react": {
       "minified": 90411,
-      "gzip": 28694
+      "gzip": 28754
     },
     "./card-sounds": {
       "minified": 71233,
-      "gzip": 43123
+      "gzip": 42950
     },
     "./sounds": {
       "minified": 67860,
-      "gzip": 41247
+      "gzip": 40974
     },
     "./card-backs": {
       "minified": 8333,
-      "gzip": 3455
+      "gzip": 3492
     },
     "./card-faces": {
       "minified": 855058,
-      "gzip": 193939
+      "gzip": 192863
     },
     "./card-faces/english": {
       "minified": 694426,
-      "gzip": 165300
+      "gzip": 164164
     },
     "./card-faces/realistic": {
       "minified": 779521,
-      "gzip": 171101
+      "gzip": 169740
     },
     "./element": {
       "minified": 964264,
-      "gzip": 248390
+      "gzip": 248173
     },
     "./element/define": {
       "minified": 964269,
-      "gzip": 248397
+      "gzip": 248187
     },
     "./table": {
       "minified": 1036245,
-      "gzip": 271237
+      "gzip": 271154
     },
     "./table/define": {
       "minified": 1036250,
-      "gzip": 271242
+      "gzip": 271155
     },
     "./hearts": {
       "minified": 8967,
-      "gzip": 3575
+      "gzip": 3599
     },
     "./spades": {
       "minified": 9711,
-      "gzip": 3848
+      "gzip": 3875
     },
     "./euchre": {
       "minified": 9637,
-      "gzip": 3827
+      "gzip": 3851
     },
     "./cribbage": {
       "minified": 8845,
-      "gzip": 3762
+      "gzip": 3781
     },
     "./oh-hell": {
       "minified": 7810,
-      "gzip": 3167
+      "gzip": 3190
     },
     "./crazy-eights": {
       "minified": 7572,
-      "gzip": 3106
+      "gzip": 3128
     },
     "./go-fish": {
       "minified": 7306,
-      "gzip": 2912
+      "gzip": 2924
     },
     "./big-two": {
       "minified": 9523,
-      "gzip": 3875
+      "gzip": 3879
     },
     "./president": {
       "minified": 8766,
-      "gzip": 3534
+      "gzip": 3557
     },
     "./gin-rummy": {
       "minified": 9447,
-      "gzip": 3851
+      "gzip": 3871
     },
     "./war": {
       "minified": 5400,
-      "gzip": 2343
+      "gzip": 2356
     },
     "./stack-up": {
       "minified": 7633,
-      "gzip": 3125
+      "gzip": 3131
     },
     "./klondike": {
       "minified": 10099,
-      "gzip": 3998
+      "gzip": 4005
     },
     "./freecell": {
       "minified": 9550,
-      "gzip": 3824
+      "gzip": 3836
     },
     "./spider": {
       "minified": 8479,
-      "gzip": 3532
+      "gzip": 3540
     }
   }
 }
