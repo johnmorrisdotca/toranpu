@@ -442,7 +442,7 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
 
 トランプ1組と12種類のカードゲームです。配り方はシードで決まります。
 
-  toranpu games                     12種類のゲーム。種類で探すには言葉を続ける
+  toranpu games                     12種類のゲーム。言葉を足すと種類で探せます
   toranpu deal --seed 42            シードでシャッフルして13枚ずつ4人に配ります
   toranpu deal -n 2 -e 5 -s 42      5枚ずつ2人に配り、残りも表示します
   toranpu deal hearts --seed 42     そのゲームの最初の配り方を席ごとに表示します

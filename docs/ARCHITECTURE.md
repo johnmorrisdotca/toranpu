@@ -30,6 +30,7 @@ src/
 ├── element.ts
 ├── euchre.ts
 ├── freecell.ts
+├── game-catalogue.ts
 ├── games/
 │   ├── bigTwo/
 │   │   ├── big-two-computer.ts
