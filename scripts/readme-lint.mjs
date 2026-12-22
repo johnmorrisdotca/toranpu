@@ -52,7 +52,7 @@ export const BUDGET_TOTAL = 2 * 1024 * 1024;
 /** npm keeps and shows only the first 65,536 characters of a README: anything after is cut off, mid-sentence. */
 export const BUDGET_README = 64_000;
 // Allow room for Toranpu's Japanese translation while keeping a ceiling on the complete README.
-const BUDGET_TORANPU_BILINGUAL = 83_000;
+const BUDGET_TORANPU_BILINGUAL = 65_536;
 export const MIN_EXAMPLE_BLOCKS = 6;
 export const MIN_SUBJECTS = 4;
 const NAME = /^([a-z0-9]+(?:-[a-z0-9]+)*)-(desk|phone)-(light|dark)\.(webp|png)$/;
