@@ -4,8 +4,8 @@ import {
   type CardGameKind,
   type CardGameTable,
 } from "./games/card-games.constants.ts";
-import type { Language } from "./strings.ts";
 import { type GameTag, SOLITAIRE_NAMES, TAGS } from "./strings.data.ts";
+import type { Language } from "./strings.ts";
 import { gameName, gameSays } from "./words.ts";
 
 type SolitaireId = (typeof SOLITAIRE_NAMES)[number]["id"];
@@ -83,7 +83,11 @@ export function gameNameKey(text: string): string {
 }
 
 function normalize(text: string): string {
-  return text.normalize("NFKD").replace(/(\p{Script=Latin})\p{M}+/gu, "$1").normalize("NFC").toLowerCase();
+  return text
+    .normalize("NFKD")
+    .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
+    .normalize("NFC")
+    .toLowerCase();
 }
 
 function words(text: string): string[] {

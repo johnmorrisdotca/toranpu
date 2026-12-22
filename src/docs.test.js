@@ -15,6 +15,7 @@ import * as realistic from "./designs/realistic.ts";
 import * as element from "./element.ts";
 import * as toranpu from "./index.ts";
 import * as soundData from "./sounds.ts";
+import { SOLITAIRE_NAMES } from "./strings.data.ts";
 import * as tableEntry from "./table.ts";
 
 /** The entry points that are not a game: the front door, the deck, the hook, and what a table looks and sounds like. */
@@ -54,7 +55,6 @@ const {
   toText,
 } = toranpu;
 
-import { SOLITAIRE_NAMES } from "./strings.data.ts";
 const { bigTwo, crazyEights, cribbage, euchre, ginRummy, goFish, hearts, ohHell, president, spades } = toranpu;
 
 // The README and the pages its long sections moved to: what the package says about itself is held to the code across all of them.
@@ -983,6 +983,16 @@ for (const [code, name] of [
       ...Object.keys(STRINGS.en)
         .filter((key) => key !== "cliUsage")
         .map((key) => `| \`${key}\` | ${escapeCell(STRINGS.en[key])} | ${escapeCell(STRINGS[code][key])} |`),
+      ...SOLITAIRE_NAMES.map(({ id, names }) => `| \`${id}\` | ${names.en} | ${names[code]} |`),
+      "",
+      "## Game tags",
+      "",
+      `| Tag | English name and search words | ${name} name and search words |`,
+      "| --- | --- | --- |",
+      ...TAGS.map((tag) => {
+        const words = [tag[code], ...(code === "ja" ? [tag.reading] : []), ...tag.search[code]];
+        return `| \`${tag.id}\` | ${[tag.en, ...tag.search.en].map(escapeCell).join(", ")} | ${words.map(escapeCell).join(", ")} |`;
+      }),
       "",
       "## The command line's help",
       "",

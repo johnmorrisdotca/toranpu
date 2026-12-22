@@ -295,6 +295,27 @@ a game; `cli` is the command line; `page` is the demo.
 | `pageSizeLarge` | Large | 大 |
 | `pageAsFrame` | As an iframe | iframe で |
 | `pageAsTag` | As one tag | タグ1つで |
+| `klondike` | Klondike | クロンダイク |
+| `freecell` | FreeCell | フリーセル |
+| `spider` | Spider | スパイダー |
+
+## Game tags
+
+| Tag | English name and search words | Japanese name and search words |
+| --- | --- | --- |
+| `trick-taking` | Trick taking, trick-taking games | トリックを取る, とりっくをとる, トリックテイキング, とりっくていきんぐ |
+| `shedding` | Shedding, hand shedding, shedding games | 手札をなくす, てふだをなくす, 手札を減らす |
+| `matching` | Matching, matching cards | 同じカードをそろえる, おなじかーどをそろえる, カード合わせ |
+| `fishing` | Fishing, fishing games | カードを聞く, かーどをきく, カードをもらう |
+| `rummy` | Rummy, rummy games, melds | ラミー, らみー, ラミー系 |
+| `capture` | Card capture, capture games | カードを取り合う, かーどをとりあう, カード取り |
+| `comparing-ranks` | Comparing ranks, rank comparison, higher card | カードの強さ比べ, かーどのつよさくらべ, 数字比べ |
+| `solitaire` | Solitaire, solitaires, patience, single-player card games | ソリティア, そりてぃあ, 一人用カードゲーム, ひとりようかーどげーむ |
+| `open-tableau` | Open tableau, face-up tableau | 表向きの場札, おもてむきのばふだ, 場札がすべて表向き |
+| `sequence-building` | Sequence building, building sequences | カードを順に並べる, かーどをじゅんにならべる, 順番に重ねる |
+| `foundation-building` | Foundation building, build foundations | 組札を作る, くみふだをつくる, 組札作り |
+| `partnership` | Partnership, partnership games, team play | ペアで対戦, ぺあでたいせん, チーム戦 |
+| `scoring` | Scoring, point scoring | 得点で競う, とくてんできそう, 点数を競う |
 
 ## The command line's help
 
@@ -305,7 +326,7 @@ Usage: toranpu <command> [options]
 
 A deck of playing cards and twelve card games, dealt from a seed.
 
-  toranpu games                     the twelve games, and their tables
+  toranpu games                     twelve games; add words to search by kind
   toranpu deal --seed 42            four hands of thirteen from a seeded shuffle
   toranpu deal -n 2 -e 5 -s 42      two hands of five, and what is left
   toranpu deal hearts --seed 42     a game's own first deal, seat by seat
@@ -340,7 +361,7 @@ and in Japanese:
 
 トランプ1組と12種類のカードゲームです。配り方はシードで決まります。
 
-  toranpu games                     12種類のゲームと、遊べる人数
+  toranpu games                     12種類のゲーム。種類で探すには言葉を続ける
   toranpu deal --seed 42            シードでシャッフルして13枚ずつ4人に配ります
   toranpu deal -n 2 -e 5 -s 42      5枚ずつ2人に配り、残りも表示します
   toranpu deal hearts --seed 42     そのゲームの最初の配り方を席ごとに表示します

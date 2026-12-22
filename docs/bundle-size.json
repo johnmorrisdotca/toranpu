@@ -2,8 +2,8 @@
   "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 141981,
-      "gzip": 43739
+      "minified": 148259,
+      "gzip": 46317
     },
     "./deck": {
       "minified": 3123,
@@ -26,8 +26,8 @@
       "gzip": 3492
     },
     "./card-faces": {
-      "minified": 855058,
-      "gzip": 192863
+      "minified": 855119,
+      "gzip": 192888
     },
     "./card-faces/english": {
       "minified": 694426,
@@ -38,20 +38,20 @@
       "gzip": 169740
     },
     "./element": {
-      "minified": 964264,
-      "gzip": 248173
+      "minified": 964325,
+      "gzip": 248197
     },
     "./element/define": {
-      "minified": 964269,
-      "gzip": 248187
+      "minified": 964330,
+      "gzip": 248208
     },
     "./table": {
-      "minified": 1036245,
-      "gzip": 271154
+      "minified": 1036306,
+      "gzip": 271175
     },
     "./table/define": {
-      "minified": 1036250,
-      "gzip": 271155
+      "minified": 1036311,
+      "gzip": 271179
     },
     "./hearts": {
       "minified": 8967,

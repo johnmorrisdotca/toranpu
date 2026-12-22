@@ -11,7 +11,7 @@ Hearts, Spades, Euchre, Cribbage, Oh Hell, Crazy Eights, Go Fish, Big Two, Presi
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/toranpu/docs/api/main/index.html"><img alt="43.7 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-43.7%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/toranpu/docs/api/main/index.html"><img alt="46.3 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-46.3%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/toranpu#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -682,6 +682,13 @@ Three games played alone, each its own entry point (`@johnmorrisdotca/toranpu/kl
 
 The options, the attributes, every example and the tables are in [docs/RULES-API.md](docs/RULES-API.md#solitaire-klondike-freecell-and-spider).
 
+## Find games by kind
+
+`findGames("trick taking")` searches all fifteen games in English, Japanese
+and French. From a terminal, try `toranpu games hand shedding`. Each result
+carries tag IDs. See [the game catalogue](docs/API.md#the-game-catalogue) for
+labels, filters and counts.
+
 ## The deck
 
 ```ts
@@ -801,7 +808,7 @@ Usage: toranpu <command> [options]
 
 A deck of playing cards and twelve card games, dealt from a seed.
 
-  toranpu games                     the twelve games, and their tables
+  toranpu games                     twelve games; add words to search by kind
   toranpu deal --seed 42            four hands of thirteen from a seeded shuffle
   toranpu deal -n 2 -e 5 -s 42      two hands of five, and what is left
   toranpu deal hearts --seed 42     a game's own first deal, seat by seat

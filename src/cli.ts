@@ -155,7 +155,9 @@ function findGame(text: string): CardGameKind | null {
   const key = gameNameKey(text);
   return (
     CARD_GAME_LIST.find((kind) =>
-      [kind, gameName(kind, "en"), gameName(kind, "ja"), gameName(kind, "fr")].some((name) => gameNameKey(name) === key),
+      [kind, gameName(kind, "en"), gameName(kind, "ja"), gameName(kind, "fr")].some(
+        (name) => gameNameKey(name) === key,
+      ),
     ) ?? null
   );
 }
@@ -231,15 +233,15 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
     if (csv)
       return {
         code: 0,
-        out: `game,name,nameJa,fewestPlayers,mostPlayers,defaultPlayers,sizes,defaultSize,nameFr\r\n${games.map(
-          ({ id, names, table }) => {
+        out: `game,name,nameJa,fewestPlayers,mostPlayers,defaultPlayers,sizes,defaultSize,nameFr\r\n${games
+          .map(({ id, names, table }) => {
             const players = table ? [table.fewestPlayers, table.mostPlayers, table.defaultPlayers] : [1, 1, 1];
             const row = [id, names.en, names.ja, ...players, table?.sizes.join(" "), table?.defaultSize, names.fr]
               .map((value) => field(String(value ?? "")))
               .join(",");
             return `${row}\r\n`;
-          },
-        ).join("")}`,
+          })
+          .join("")}`,
         err: "",
       };
     const wide = Math.max(0, ...games.map(({ id }) => id.length));

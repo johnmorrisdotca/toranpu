@@ -13,6 +13,7 @@ The tables of exports of every entry point, from [Toranpu's README](../README.md
 | `CARD_GAME_RULES` | Every game's rules, by kind |
 | `CARD_GAME_TABLES` | Every game's table: fewest, most and usual players, the sizes offered and the usual one |
 | `CARD_GAME_LIST`, `CARD_GAME_KINDS` | The twelve kinds |
+| `GAME_CATALOGUE`, `TAGS`, `findGames(text?, options?)`, `facets(games?)` | [Find the fifteen games by kind](#the-game-catalogue) |
 | `HEARTS_SIZES`, `SPADES_SIZES`, `EUCHRE_SIZES`, `CRIBBAGE_SIZES`, `OH_HELL_DEALS`, `CRAZY_EIGHTS_SIZES`, `GO_FISH_SIZES`, `BIG_TWO_DEALS`, `PRESIDENT_ROUNDS`, `GIN_SIZES`, `WAR_ROUNDS`, `STACK_UP_SIZES` | The sizes each game offers |
 | `hearts`, `spades`, `euchre`, `cribbage`, `ohHell`, `crazyEights`, `goFish`, `bigTwo`, `president`, `ginRummy`, `war`, `stackUp` | Each game's own exports, as a namespace |
 | `toJSON`, `fromJSON`, `toCode`, `fromCode`, `toText`, `toCSV`, `savedGame`, `recordOf`, `SAVE_FORMAT`, `CSV_COLUMNS` | A game written out and read back: see [Export and import](#export-and-import) |
@@ -29,7 +30,30 @@ Types: `CardGameKind`, `CardGameRules`, `CardGameTable`, `CardSeats`,
 `CardId`, `CardSuit`, `CardRank`, `GameOf`, `MoveOf`, `NewGameOptions`,
 `CardGamePlays`, `KeptCardGame`, `CardGameCodec`, `SavedGame`, `ReadGame`,
 `RecordedMove`, `MoveTextOptions`, `Language`, `ToranpuStrings`,
-`CliSurroundings`, `CliResult`, `Random`.
+`CliSurroundings`, `CliResult`, `Random`, `GameRecord`, `GameTag`.
+
+### The game catalogue
+
+`GAME_CATALOGUE` holds the twelve multiplayer games and three solitaires.
+Each record has an ID, a name in each language and sorted tag IDs with their
+parents included. Multiplayer records also carry their table options.
+`TAGS` gives each tag's labels, reading, synonyms and any parent ID.
+
+```ts
+import { facets, findGames } from "@johnmorrisdotca/toranpu";
+
+const games = findGames("trick taking", { players: 4 });
+console.log(games.map((game) => game.names.en)); // Hearts, Spades, Euchre, Oh Hell
+console.log(facets(games).tags.partnership); // 2
+```
+
+Search by ID, name, description or tag words in English, Japanese or French.
+`findGames()` lists all games. The tag filter accepts one ID or a list that
+matches any of its IDs. The player filter selects games for that many players.
+
+`toranpu games` lists the twelve multiplayer tables. Add search words to
+browse all fifteen, for example `toranpu games hand shedding` or
+`toranpu games 一人用カードゲーム`. The JSON listing includes each game's tag IDs.
 
 ## `@johnmorrisdotca/toranpu/<game>`
 

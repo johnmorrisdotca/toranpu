@@ -295,6 +295,27 @@ a game; `cli` is the command line; `page` is the demo.
 | `pageSizeLarge` | Large | Grande |
 | `pageAsFrame` | As an iframe | En iframe |
 | `pageAsTag` | As one tag | En une balise |
+| `klondike` | Klondike | Klondike |
+| `freecell` | FreeCell | FreeCell |
+| `spider` | Spider | Spider |
+
+## Game tags
+
+| Tag | English name and search words | French name and search words |
+| --- | --- | --- |
+| `trick-taking` | Trick taking, trick-taking games | Jeux de plis, jeu de levées |
+| `shedding` | Shedding, hand shedding, shedding games | Se défausser, jeux de défausse |
+| `matching` | Matching, matching cards | Cartes assorties, assortir les cartes |
+| `fishing` | Fishing, fishing games | Pêche aux cartes, jeux de pêche |
+| `rummy` | Rummy, rummy games, melds | Rami, jeux de rami |
+| `capture` | Card capture, capture games | Prise de cartes, capturer des cartes |
+| `comparing-ranks` | Comparing ranks, rank comparison, higher card | Comparer les rangs, carte la plus forte |
+| `solitaire` | Solitaire, solitaires, patience, single-player card games | Solitaire, réussite, jeu de cartes en solo |
+| `open-tableau` | Open tableau, face-up tableau | Tableau visible, cartes visibles |
+| `sequence-building` | Sequence building, building sequences | Suites de cartes, former des suites |
+| `foundation-building` | Foundation building, build foundations | Construire les fondations, piles de fondation |
+| `partnership` | Partnership, partnership games, team play | Jeu en équipe, jeux en équipe |
+| `scoring` | Scoring, point scoring | Jeux à points, compter les points |
 
 ## The command line's help
 
@@ -305,7 +326,7 @@ Usage: toranpu <command> [options]
 
 A deck of playing cards and twelve card games, dealt from a seed.
 
-  toranpu games                     the twelve games, and their tables
+  toranpu games                     twelve games; add words to search by kind
   toranpu deal --seed 42            four hands of thirteen from a seeded shuffle
   toranpu deal -n 2 -e 5 -s 42      two hands of five, and what is left
   toranpu deal hearts --seed 42     a game's own first deal, seat by seat
@@ -340,7 +361,7 @@ Utilisation : toranpu <commande> [options]
 
 Un paquet de cartes et douze jeux de cartes; chaque donne vient d'une graine.
 
-  toranpu games                     les douze jeux et leurs tables
+  toranpu games                     douze jeux; ajoutez des mots pour chercher
   toranpu deal --seed 42            quatre mains de 13 cartes (selon la graine)
   toranpu deal -n 2 -e 5 -s 42      deux mains de 5 cartes, et le reste
   toranpu deal hearts --seed 42     la première donne d'un jeu, place par place

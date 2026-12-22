@@ -85,12 +85,14 @@ describe("games on the command line", () => {
     expect(json([]).games.map(({ game }) => game)).toEqual(CARD_GAME_LIST);
     expect(json(["trick", "taking"]).games.map(({ game }) => game)).toEqual(tricks);
     expect(json(["一人用カードゲーム"]).games).toEqual(
-      solitaires.map((game) => expect.objectContaining({ game, fewestPlayers: 1, mostPlayers: 1, tags: expect.any(Array) })),
+      solitaires.map((game) =>
+        expect.objectContaining({ game, fewestPlayers: 1, mostPlayers: 1, tags: expect.any(Array) }),
+      ),
     );
     expect(list(["ソリティア", "--lang", "ja"]).out).toContain("クロンダイク");
     expect(list(["solitaire", "--csv"]).out).toContain("freecell,FreeCell,フリーセル,1,1,1,,,FreeCell\r\n");
     expect(list(["plimwuzzle"])).toEqual({ code: 0, out: "", err: "" });
     expect(json(["plimwuzzle"]).games).toEqual([]);
-    expect(runCli(["play", "trick taking"], { locale: "en" }).code).toBe(2);
+    expect(runCli(["play", "trick taking"], { locale: "en" }).code).toBe(1);
   });
 });

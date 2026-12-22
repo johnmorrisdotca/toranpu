@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Find the fifteen built-in games by kind in English, Japanese or French with `findGames` or `toranpu games <query>`. `TAGS` gives the labels and `facets` counts games by tag.
+
 ## [2.18.0] - 2026-12-15
 
 ### Added
