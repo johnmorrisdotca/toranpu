@@ -705,12 +705,12 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 [CHANGELOG.md](./CHANGELOG.md) をご覧ください。
 
-The latest release, 2.18.0, adds French to the games, their words and the command line.
+The latest release, 2.19.0, adds finding the games by kind, in English, Japanese or French.
 
-最新リリースの2.18.0で、ゲーム、ゲーム中の表示文、コマンドラインにフランス語を追加しました。
+最新リリースの2.19.0で、英語、日本語、フランス語の言葉を使って、ゲームを種類で探せるようになりました。
 
 ## Licence / ライセンス
 
-[MIT](./LICENSE) © John Morris. The card artwork and the sounds that ship are CC0 or public domain: the English pattern's court cards are by Dmitry Fomin, the realistic deck is Byron Knoll's, and the card sounds are from Kenney's Casino Audio. [docs/credits.md](docs/credits.md) says where each came from and when it was checked.
+[MIT](./LICENSE) © John Morris. The plain and four-colour faces and the card backs are drawn for Toranpu. The other card artwork and the sounds that ship are CC0 or public domain: the English pattern deck is by Dmitry Fomin; in the realistic deck, the number cards and three of the aces are by Byron Knoll and the other cards are Fomin's; and the card sounds are from Kenney's Casino Audio. [docs/credits.md](docs/credits.md) says where each came from and when it was checked.
 
-ライセンスは [MIT](./LICENSE) です（© John Morris）。同梱するカードの絵と音は CC0 またはパブリックドメインです。イングリッシュパターンの絵札は Dmitry Fomin の作品、写実的な絵柄のデッキは Byron Knoll の作品です。カードの音は Kenney の Casino Audio から採っています。[docs/credits.md](docs/credits.md) にそれぞれの出典と確認日を載せています。
+ライセンスは [MIT](./LICENSE) です（© John Morris）。シンプルと4色の表面、カードの裏面は、Toranpu のために描いたものです。そのほかの同梱するカードの絵と音は CC0 またはパブリックドメインです。イングリッシュパターンのデッキは Dmitry Fomin の作品です。写実的な絵柄のデッキは、数字の札と3枚のエースが Byron Knoll の作品、そのほかの札が Fomin の作品です。カードの音は Kenney の Casino Audio から採っています。[docs/credits.md](docs/credits.md) にそれぞれの出典と確認日を載せています。

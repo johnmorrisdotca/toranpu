@@ -171,8 +171,10 @@ own colours, looks like yours and not like a library's. The demo's panel does
 this with invented cards, a game of territories each showing a place and a
 soldier, a horse or a cannon, every picture drawn for the demo.
 
-Nobody's trademark or artwork ships with Toranpu, and none should be put in a
-page that is not yours to put it in. What follows only draws what you give it.
+No maker's trademark or branded design ships with Toranpu, and none should be
+put in a page that is not yours to put it in. The artwork that does ship is
+drawn for Toranpu, or is CC0 or public domain ([credits](./credits.md)). What
+follows only draws what you give it.
 
 **A back of your own.** Colours and a logo, your own art, or a picture:
 

@@ -43,6 +43,6 @@ The options, the attributes, every example and the tables are in [docs/CARDS.md]
 
 ## Your own branding
 
-A site's own cards: its own backs, its own faces for the standard cards, and cards no deck has, drawn, turned over and laid out in hands, piles and tables like the standard ones. Nobody's trademark or artwork ships with Toranpu.
+A site's own cards: its own backs, its own faces for the standard cards, and cards no deck has, drawn, turned over and laid out in hands, piles and tables like the standard ones. No maker's trademark or branded design ships with Toranpu. The artwork that does ship is drawn for it, or is CC0 or public domain; [docs/credits.md](../credits.md) names each artist.
 
 The options, the attributes, every example and the tables are in [docs/CARDS.md](../CARDS.md#your-own-branding).
