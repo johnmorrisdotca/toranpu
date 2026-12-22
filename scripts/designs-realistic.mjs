@@ -65,8 +65,8 @@ for (const { id, file } of files) {
     ({ numbered, PIP_SHARE, PIP_FIELD }) => {
       const svg = document.querySelector("svg");
       // Knoll draws his large pips about 22% of the card's height (his diamonds a sixth taller still), where a printed
-      // deck's are about 16%: from the seven up they crowd each other and the corners, and the owner found the cards
-      // strange (2026-10-01). Each large pip is made PIP_SHARE of the card's height about its own centre, its place on
+      // deck's are about 16%. From the seven up the larger pips crowd each other and the corners.
+      // Each large pip is made PIP_SHARE of the card's height about its own centre, its place on
       // the card unchanged, so every suit's pips are one size.
       if (numbered) {
         for (const pip of svg.querySelectorAll("path")) {

@@ -171,8 +171,8 @@ export function markedCards(element: Element): Set<string> {
 }
 
 /**
- * A MARK ON A CARD, to follow it while it is face down and moves about (the owner, 2026-10-01: in Solitaire,
- * "to visually track a hidden card in deck games where the cards move around and recycle"). A round dot
+ * A MARK ON A CARD helps you follow it face down as cards move and cycle through the deck in games
+ * like solitaire. A round dot
  * on the card's top left corner, where a fanned hand and a pile both leave it in sight, the same on the
  * face and on the back, since it is drawn on the card and not on either side. `--toranpu-marker` colours it.
  */
