@@ -20,6 +20,7 @@ export { type CliResult, type CliSurroundings, cliLanguage, runCli } from "./cli
 export * as crazyEights from "./crazy-eights.ts";
 export * as cribbage from "./cribbage.ts";
 export * as euchre from "./euchre.ts";
+export { facets, findGames, GAME_CATALOGUE, type GameRecord } from "./game-catalogue.ts";
 export * from "./games/card-game-codec.ts";
 export * from "./games/card-game-rules.ts";
 export * from "./games/card-games.constants.ts";
@@ -36,6 +37,7 @@ export { seededRandom, shuffled } from "./random.ts";
 export * from "./save.ts";
 export * as spades from "./spades.ts";
 export * as stackUp from "./stack-up.ts";
+export { type GameTag, TAGS } from "./strings.data.ts";
 export * from "./strings.ts";
 export { VERSION } from "./version.ts";
 export * as war from "./war.ts";

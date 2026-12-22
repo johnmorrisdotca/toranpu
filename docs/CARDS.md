@@ -48,7 +48,7 @@ muteButton.onclick = () => sounds.setMuted(!sounds.muted);
 The demo's table has a **Sound** switch by its Deal button, off until pressed,
 and a panel that plays each sound. Card sounds from Kenney's
 [Casino Audio](https://kenney.nl/assets/casino-audio), CC0;
-[docs/credits.md](./docs/credits.md) names the files and what was done to them.
+[docs/credits.md](./credits.md) names the files and what was done to them.
 
 ## Card backs
 
@@ -159,7 +159,7 @@ cardFaceSvg("R1");                                    // a rules card: the rules
   keeps its own colours, as a printed deck does.
 
 The English pattern's 54 files, their licence and what was done to them are
-listed in [docs/credits.md](./docs/credits.md). The plain and four-colour
+listed in [docs/credits.md](./credits.md). The plain and four-colour
 faces were drawn for Toranpu.
 
 ## Your own branding
@@ -171,8 +171,10 @@ own colours, looks like yours and not like a library's. The demo's panel does
 this with invented cards, a game of territories each showing a place and a
 soldier, a horse or a cannon, every picture drawn for the demo.
 
-Nobody's trademark or artwork ships with Toranpu, and none should be put in a
-page that is not yours to put it in. What follows only draws what you give it.
+No maker's trademark or branded design ships with Toranpu, and none should be
+put in a page that is not yours to put it in. The artwork that does ship is
+drawn for Toranpu, or is CC0 or public domain ([credits](./credits.md)). What
+follows only draws what you give it.
 
 **A back of your own.** Colours and a logo, your own art, or a picture:
 

@@ -6,6 +6,17 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [2.19.0] - 2026-12-22
+
+### Added
+
+- Find the fifteen built-in games by kind in English, Japanese or French with `findGames` or `toranpu games <query>`. `TAGS` gives the labels and `facets` counts games by tag.
+
+### Changed
+
+- The README is in English and Japanese, with the longer explanations moved into guides under `docs/guides/`, and the package keywords are trimmed.
+- The credits in the README and the card guides say which artwork ships and who made it.
+
 ## [2.18.0] - 2026-12-15
 
 ### Added

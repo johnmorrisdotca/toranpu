@@ -1,6 +1,6 @@
 # Limits
 
-From [the README's Limits section](../README.md#limits): every limit, its value and the constant or function that holds it.
+From [the README's Limits section](../README.md#limits--制限): every limit, its value and the constant or function that holds it.
 
 | Limit | Value | Where |
 | --- | --- | --- |

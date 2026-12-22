@@ -15,6 +15,7 @@ import * as realistic from "./designs/realistic.ts";
 import * as element from "./element.ts";
 import * as toranpu from "./index.ts";
 import * as soundData from "./sounds.ts";
+import { SOLITAIRE_NAMES } from "./strings.data.ts";
 import * as tableEntry from "./table.ts";
 
 /** The entry points that are not a game: the front door, the deck, the hook, and what a table looks and sounds like. */
@@ -36,6 +37,7 @@ const {
   CARD_GAME_LIST,
   CARD_GAME_TABLES,
   STRINGS,
+  TAGS,
   VERSION,
   cardShort,
   cardText,
@@ -52,6 +54,7 @@ const {
   toJSON,
   toText,
 } = toranpu;
+
 const { bigTwo, crazyEights, cribbage, euchre, ginRummy, goFish, hearts, ohHell, president, spades } = toranpu;
 
 // The README and the pages its long sections moved to: what the package says about itself is held to the code across all of them.
@@ -63,6 +66,13 @@ const moved = [
   "docs/export-and-import.md",
   "docs/theming.md",
   "docs/limits.md",
+  "docs/guides/the-games.md",
+  "docs/guides/deck-sounds-and-designs.md",
+  "docs/guides/cards-on-a-page.md",
+  "docs/guides/words-export-and-command-line.md",
+  "docs/guides/features-and-api.md",
+  "docs/guides/more-examples.md",
+  "docs/guides/support-and-development.md",
 ]
   .map((file) => readFileSync(file, "utf8"))
   .join("\n");
@@ -612,7 +622,9 @@ describe("the README's tables", () => {
   it("the API tables name only what is exported, and every export of the front door and the deck is named", () => {
     // The API section keeps the entry points and the calls to learn first; the tables of every export are in docs/API.md, which it links.
     const api =
-      readme.slice(readme.indexOf("## API"), readme.indexOf("## Theming")) + readFileSync("docs/API.md", "utf8");
+      readme.slice(readme.indexOf("## API"), readme.indexOf("## Theming")) +
+      readFileSync("docs/guides/features-and-api.md", "utf8").split("\n## Entry points\n")[1] +
+      readFileSync("docs/API.md", "utf8");
     const source = (dir) =>
       readdirSync(dir, { recursive: true })
         .filter((name) => String(name).endsWith(".ts") && !String(name).includes(".test."))
@@ -980,6 +992,16 @@ for (const [code, name] of [
       ...Object.keys(STRINGS.en)
         .filter((key) => key !== "cliUsage")
         .map((key) => `| \`${key}\` | ${escapeCell(STRINGS.en[key])} | ${escapeCell(STRINGS[code][key])} |`),
+      ...SOLITAIRE_NAMES.map(({ id, names }) => `| \`${id}\` | ${names.en} | ${names[code]} |`),
+      "",
+      "## Game tags",
+      "",
+      `| Tag | English name and search words | ${name} name and search words |`,
+      "| --- | --- | --- |",
+      ...TAGS.map((tag) => {
+        const words = [tag[code], ...(code === "ja" ? [tag.reading] : []), ...tag.search[code]];
+        return `| \`${tag.id}\` | ${[tag.en, ...tag.search.en].map(escapeCell).join(", ")} | ${words.map(escapeCell).join(", ")} |`;
+      }),
       "",
       "## The command line's help",
       "",
@@ -1054,7 +1076,8 @@ describe("the family's look", () => {
 
 describe("the README's promises", () => {
   const section = (heading, text = readme) => {
-    const from = text.indexOf(`\n## ${heading}\n`);
+    // A heading of the README carries its Japanese after " / ".
+    const from = new RegExp(`\n## ${heading}(?: / [^\n]+)?\n`).exec(text)?.index ?? -1;
     if (from < 0) throw new Error(`no section “${heading}”`);
     const next = text.indexOf("\n## ", from + 4);
     return text.slice(from, next < 0 ? undefined : next);
@@ -1081,7 +1104,7 @@ describe("the README's promises", () => {
     ]) {
       expect(section(heading).length, heading).toBeGreaterThan(heading.length + 40);
     }
-    for (const heading of ["Changes", "Licence"]) expect(readme, heading).toContain(`\n## ${heading}\n`);
+    for (const heading of ["Changes", "Licence"]) expect(section(heading), heading).toContain(heading);
   });
 
   it("links only to files that exist, and to anchors a heading makes", () => {

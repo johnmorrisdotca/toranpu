@@ -7,6 +7,8 @@ description: Deal, play and solve Klondike, FreeCell and Spider with their own e
 
 ## Use the named engine
 
+Search the [game catalogue](api:findGames) for `solitaire` to list all three games, or use the tag `open-tableau` to find FreeCell.
+
 Klondike, FreeCell and Spider each have a table, legal-move helpers, immutable play, deal codes, replay and a solver. They use packed card numbers rather than the twelve games’ string ids. Generate their decks through their native deal readers.
 
 ```ts

@@ -42,6 +42,12 @@ describe("the standard's checks catch what they are for", () => {
     expect(faultsFor("# T\n\n```\nx\n```\n\n```pascal\nx\n```\n").join("\n")).toMatch(/no language[\s\S]*pascal/);
   });
 
+  it("checks example blocks and the reference link under bilingual headings", () => {
+    const faults = faultsFor("# T\n\n## Examples / 使用例\n\n### Deal / 配る\n\n## API / API の概要\n").join("\n");
+    expect(faults).toContain('"## Examples" has 0 code blocks');
+    expect(faults).toContain('"## API" does not link the full reference');
+  });
+
   it("refuses a picture that is not this repository's docs/images, has no alt text, or has no dark twin", () => {
     const readme = `# T\n\n<picture><img src="docs/a.webp" alt="x" width="1"></picture>\n\n<picture><source media="(prefers-color-scheme: dark)" srcset="${raw}z-desk-dark.webp"><img src="${raw}z-desk-light.webp" alt="" width="1"></picture>\n`;
     const faults = faultsFor(readme, [ok("z-desk-light.webp")]).join("\n");
