@@ -686,3 +686,153 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
   },
   fr: FR,
 };
+
+const GAME_TAGS = [
+  {
+    id: "trick-taking",
+    en: "Trick taking",
+    ja: "トリックを取る",
+    reading: "とりっくをとる",
+    fr: "Jeux de plis",
+    search: { en: ["trick-taking games"], ja: ["トリックテイキング", "とりっくていきんぐ"], fr: ["jeu de levées"] },
+  },
+  {
+    id: "shedding",
+    en: "Shedding",
+    ja: "手札をなくす",
+    reading: "てふだをなくす",
+    fr: "Se défausser",
+    search: { en: ["hand shedding", "shedding games"], ja: ["手札を減らす"], fr: ["jeux de défausse"] },
+  },
+  {
+    id: "matching",
+    en: "Matching",
+    ja: "同じカードをそろえる",
+    reading: "おなじかーどをそろえる",
+    fr: "Cartes assorties",
+    search: { en: ["matching cards"], ja: ["カード合わせ"], fr: ["assortir les cartes"] },
+  },
+  {
+    id: "fishing",
+    en: "Fishing",
+    ja: "カードを聞く",
+    reading: "かーどをきく",
+    fr: "Pêche aux cartes",
+    parent: "matching",
+    search: { en: ["fishing games"], ja: ["カードをもらう"], fr: ["jeux de pêche"] },
+  },
+  {
+    id: "rummy",
+    en: "Rummy",
+    ja: "ラミー",
+    reading: "らみー",
+    fr: "Rami",
+    search: { en: ["rummy games", "melds"], ja: ["ラミー系"], fr: ["jeux de rami"] },
+  },
+  {
+    id: "capture",
+    en: "Card capture",
+    ja: "カードを取り合う",
+    reading: "かーどをとりあう",
+    fr: "Prise de cartes",
+    search: { en: ["capture games"], ja: ["カード取り"], fr: ["capturer des cartes"] },
+  },
+  {
+    id: "comparing-ranks",
+    en: "Comparing ranks",
+    ja: "カードの強さ比べ",
+    reading: "かーどのつよさくらべ",
+    fr: "Comparer les rangs",
+    search: { en: ["rank comparison", "higher card"], ja: ["数字比べ"], fr: ["carte la plus forte"] },
+  },
+  {
+    id: "solitaire",
+    en: "Solitaire",
+    ja: "ソリティア",
+    reading: "そりてぃあ",
+    fr: "Solitaire",
+    search: {
+      en: ["solitaires", "patience", "single-player card games"],
+      ja: ["一人用カードゲーム", "ひとりようかーどげーむ"],
+      fr: ["réussite", "jeu de cartes en solo"],
+    },
+  },
+  {
+    id: "open-tableau",
+    en: "Open tableau",
+    ja: "表向きの場札",
+    reading: "おもてむきのばふだ",
+    fr: "Tableau visible",
+    parent: "solitaire",
+    search: { en: ["face-up tableau"], ja: ["場札がすべて表向き"], fr: ["cartes visibles"] },
+  },
+  {
+    id: "sequence-building",
+    en: "Sequence building",
+    ja: "カードを順に並べる",
+    reading: "かーどをじゅんにならべる",
+    fr: "Suites de cartes",
+    search: { en: ["building sequences"], ja: ["順番に重ねる"], fr: ["former des suites"] },
+  },
+  {
+    id: "foundation-building",
+    en: "Foundation building",
+    ja: "組札を作る",
+    reading: "くみふだをつくる",
+    fr: "Construire les fondations",
+    parent: "sequence-building",
+    search: { en: ["build foundations"], ja: ["組札作り"], fr: ["piles de fondation"] },
+  },
+  {
+    id: "partnership",
+    en: "Partnership",
+    ja: "ペアで対戦",
+    reading: "ぺあでたいせん",
+    fr: "Jeu en équipe",
+    search: { en: ["partnership games", "team play"], ja: ["チーム戦"], fr: ["jeux en équipe"] },
+  },
+  {
+    id: "scoring",
+    en: "Scoring",
+    ja: "得点で競う",
+    reading: "とくてんできそう",
+    fr: "Jeux à points",
+    search: { en: ["point scoring"], ja: ["点数を競う"], fr: ["compter les points"] },
+  },
+] as const;
+
+type TagId = (typeof GAME_TAGS)[number]["id"];
+
+/** One kind of game, with its label and search words in each language.
+ *
+ * @example
+ * ```ts
+ * import { TAGS, type GameTag } from "@johnmorrisdotca/toranpu";
+ *
+ * const tag: GameTag = TAGS[0];
+ * console.log(tag.en, tag.ja, tag.fr);
+ * ```
+ */
+export type GameTag = Readonly<{
+  id: TagId;
+  reading: string;
+  parent?: TagId;
+  search: Readonly<Record<Language, readonly string[]>>;
+} & Record<Language, string>>;
+
+/** Names and search words for the kinds of games Toranpu offers.
+ *
+ * @example
+ * ```ts
+ * import { TAGS } from "@johnmorrisdotca/toranpu";
+ * console.log(TAGS.map((tag) => tag.en));
+ * ```
+ */
+export const TAGS: readonly GameTag[] = GAME_TAGS;
+
+/** Names for the catalogue's solitaire entries, in their display order. */
+export const SOLITAIRE_NAMES = [
+  { id: "klondike", names: { en: "Klondike", ja: "クロンダイク", fr: "Klondike" } },
+  { id: "freecell", names: { en: "FreeCell", ja: "フリーセル", fr: "FreeCell" } },
+  { id: "spider", names: { en: "Spider", ja: "スパイダー", fr: "Spider" } },
+] as const satisfies readonly { id: string; names: Record<Language, string> }[];
