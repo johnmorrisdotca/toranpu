@@ -293,6 +293,8 @@ Each picture is a part of [the demo](https://johnmorrisdotca.github.io/toranpu/)
 
 The [shared card builder](https://johnmorrisdotca.github.io/toranpu/builder.html) previews hands, cards and piles and writes code for your page. [The element guide](./docs/ELEMENTS.md#the-shared-builder-and-standard-iframe-pages) explains the validated iframe pages and event messages.
 
+[共通のカードビルダー](https://johnmorrisdotca.github.io/toranpu/builder.html)で手札、カード、山をプレビューし、ページに載せるコードを作れます。[要素のガイド](./docs/ELEMENTS.md#the-shared-builder-and-standard-iframe-pages)では、入力を検証する iframe ページとイベントメッセージを説明しています。
+
 ### Install under another name / 別名でインストール
 
 ```sh
@@ -320,6 +322,8 @@ yarn add @johnmorrisdotca/toranpu
 
 A page with no bundler loads a table, a hand or a card as a tag from a CDN, naming the major version so that a release that changes what you use is one you choose:
 
+バンドラーを使わないページでは、テーブル、手札、カードをタグとして CDN から読み込めます。メジャーバージョンを指定しておけば、使っている機能に変更が入るリリースへ切り替える時期を自分で選べます。
+
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/toranpu@2/dist/table-define.js"></script>
 ```
@@ -330,6 +334,8 @@ plain functions over plain data; **the deck**, for a game of your own; and
 [backs](#card-backs) and the [sounds](#card-sounds) are there if you want
 them. The example below is the same small table each time, a game of Go
 Fish against two computers with a button for every move you may make.
+
+Toranpu は、単純なデータに純粋関数を使う**ゲーム**、自作のゲームに使える**デッキ**、ゲームを状態として保持する **React フック**の3つから成り、それぞれを単独で使えます。テーブルの描画は自分で行い、必要に応じて[カードの裏面](#card-backs)と[カードの音](#card-sounds)を使えます。以下の例はどれも同じ小さなテーブルです。2人のコンピュータを相手にゴーフィッシュを遊び、選べる手ごとにボタンがあります。
 
 ### 1. The API alone / 1. API だけで使う
 
@@ -384,6 +390,8 @@ toText("euchre", game).split("\n")[0];   // "Euchre for 4, seed 42: North, East,
 No bundler is needed: every file in `dist` is an ES module that imports
 nothing outside the package.
 
+バンドラーは不要です。`dist` の各ファイルは ES モジュールで、パッケージの外からインポートするものはありません。
+
 ### 3. React
 
 ```tsx
@@ -414,6 +422,8 @@ of the person to play, and lets the computers take their turns by themselves,
 one move every `computerDelay` milliseconds (700 unless said, so that a person
 can follow them; 0 here). In Next.js, use it from a client component
 (`"use client"`).
+
+`useCardGame(kind, options, computerDelay)` はゲームを保持し、手番の人が選べる手を示します。コンピュータは `computerDelay` ミリ秒ごとに自動で1手進めます。既定は人が手を追えるよう700ミリ秒で、この例では0です。Next.js ではクライアントコンポーネント（`"use client"`）から使います。
 
 ### 4. Vue
 
@@ -499,17 +509,22 @@ WebKit, and played to the end by tapping its buttons, by
 `scripts/check-frameworks.mjs`, before a release names it. The game each one
 reaches has to be the game the seed and those taps must give.
 
+リリースに載せる前に、`scripts/check-frameworks.mjs` が、配布用の tarball から5つの例をそれぞれビルドし、Chromium と WebKit で開き、ボタンを押して最後まで遊びます。どの例も、シードとボタンを押した順から決まるゲームと一致する必要があります。
+
 ### What a developer gets / 開発に使えるもの
 
 - **Typed results.** TypeScript types for everything, each game's state and
   moves included, with a doc comment on every export. `rulesFor("hearts")` is
   typed with Hearts' own game and move.
+  <br>**戻り値にも型があります。** ゲームごとの状態と手を含め、すべてに TypeScript の型があり、各エクスポートにはドキュメントコメントが付いています。`rulesFor("hearts")` にはハーツ専用のゲームと手の型が使われます。
 - **Pure and immutable.** Plain data in, new plain data out. No classes, no
   mutation, no timers, no DOM. It runs in a browser, a worker, Node, Deno,
   Bun or a serverless function.
+  <br>**純粋関数で、入力を変更しません。** 単純なデータを受け取り、新しい単純なデータを返します。クラス、データの書き換え、タイマー、DOM は使いません。ブラウザー、ワーカー、Node、Deno、Bun、サーバーレス関数で動きます。
 - **No dependencies**, ES modules, an entry point for each game, a `default`
   export condition for tools that resolve from CommonJS, and
   `sideEffects: false`, so a bundler drops what you do not import.
+  <br>**依存パッケージなし。** ES モジュールで、ゲームごとにエントリーポイントがあります。CommonJS から読み込み先を探すツール向けに `default` のエクスポート条件があり、`sideEffects: false` によってバンドラーはインポートしない部分を省けます。
 - **Sizes.** The deck alone is about 3 kB minified (1.4 kB gzipped). One game
   from its own entry point is 7 to 12 kB (Hearts is 9 kB, 3.5 kB gzipped).
   All twelve, with the words in three languages and the command line, are about
@@ -517,17 +532,25 @@ reaches has to be the game the seed and those taps must give.
   alone are about 2 kB gzipped, the three elements with the plain faces and
   the backs about 68 kB (21 kB gzipped), and the English pattern (166 kB
   gzipped) and the sounds (50 kB) are fetched only by a page that uses them.
+  <br>**サイズ。** デッキだけなら最小化後で約3 kB（gzip 圧縮後は1.4 kB）です。個別のエントリーポイントから1ゲームを読み込むと7〜12 kB（ハーツは9 kB、gzip 圧縮後は3.5 kB）です。12種類すべてと3言語の表示文、コマンドラインを合わせると約95 kB（gzip 圧縮後は30 kB）です。描画はゲームと分かれており、裏面だけなら gzip 圧縮後で約2 kB、通常の表面と裏面を備えた3つの要素は約68 kB（gzip 圧縮後は21 kB）です。イングリッシュパターン（gzip 圧縮後は166 kB）と音（50 kB）は、使うページだけが取得します。
 - **Where it runs.** Every current browser, Node 22 and later, Deno and Bun.
+  <br>**動作環境。** 現行のすべてのブラウザー、Node 22 以降、Deno、Bun で動きます。
 
 The cookbook, with the output of each example, is under [Examples](#examples).
+
+各例の出力を載せたレシピ集は[使用例](#examples)にあります。
 
 ## Examples / 使用例
 
 Every TypeScript and JavaScript block that can run is type-checked against the built package and run by `pnpm test:readme`, so the output after `// →` is what the code prints. The rules need no page, no network and no clock: a game is a seed and its moves.
 
+実行できる TypeScript と JavaScript のコードブロックはすべて、ビルド済みのパッケージに対して型を検査し、`pnpm test:readme` で実行します。`// →` の後に書いてあるのは、コードの実際の出力です。ルールを動かすのにページ、ネットワーク、時計は不要です。ゲームはシードと打った手で表せます。
+
 ### A page with nothing else / 最小限のページ
 
 Save this as a file and open it: one script and one tag, and a game of Hearts at a table, against the computer. The seed deals the same cards to everybody who opens the page:
+
+ファイルに保存して開いてください。スクリプト1つとタグ1つで、テーブルを囲んでコンピュータ相手にハーツを遊べます。ページを開いた人には、シードから同じカードが配られます。
 
 ```html
 <!doctype html>
@@ -542,6 +565,8 @@ Save this as a file and open it: one script and one tag, and a game of Hearts at
 
 The same seed deals the same cards on every device, for ever. A deck is fifty-two card objects, and a whole deck is written as a 52-letter string:
 
+同じシードなら、いつでもどの端末でも同じカードが配られます。デッキは52枚のカードオブジェクトで、全体を52文字の文字列で表せます。
+
 ```ts
 import { cardName, cardShortName, dealRound, shuffledDeck, writeCards } from "@johnmorrisdotca/toranpu/deck";
 
@@ -554,6 +579,8 @@ console.log(rest.length, writeCards(shuffledDeck(7)).length);   // → 32 52
 ### Let the computers play a whole game / コンピュータ同士で最後まで遊ぶ
 
 Every game has its own computer player, which sees only what its seat could see. Four of them play a game of Hearts to 100:
+
+ゲームごとに専用のコンピュータがいて、その席で分かることだけを使います。ここでは4人のコンピュータが、終了点を100点とするハーツを対戦します。
 
 ```ts
 import { newGame, playComputers, rulesFor, toText } from "@johnmorrisdotca/toranpu";
@@ -572,6 +599,8 @@ console.log(toText("hearts", game).split("\n").slice(0, 3));
 
 Every game answers the same questions: `moves` lists what the seat to move may do, `play` returns the next game (or `null` for a move the rules refuse), and the words for each move come from `moveText`, in English, Japanese or French:
 
+どのゲームも同じ問いに答えます。`moves` は手番のプレイヤーが選べる手を一覧にし、`play` は手を打った後のゲームを返します。ルール上できない手なら `null` を返します。`moveText` は各手を英語、日本語、フランス語のいずれかで言葉にします。
+
 ```ts
 import { moveText, newGame, rulesFor } from "@johnmorrisdotca/toranpu";
 
@@ -587,6 +616,8 @@ console.log(rules.play(game, offered[0]) !== null, rules.toPlay(game));       //
 
 Every card, game and move has words in English, Japanese and French, from one table:
 
+すべてのカード、ゲーム、手に英語、日本語、フランス語の表示文があり、1つの表にまとまっています。
+
 ```ts
 import { cardShort, cardText, gameName, moveText } from "@johnmorrisdotca/toranpu";
 
@@ -599,6 +630,8 @@ console.log(moveText("hearts", { play: "QS" }), moveText("hearts", { play: "QS" 
 ### Save a game and read it back / ゲームを保存して読み戻す
 
 A game is its table, its seed and its moves, and that is all that is written. A code is one line; what is read back is played through the rules again, so a tampered save is refused:
+
+書き出すのは、テーブルの設定、シード、打った手だけです。コードは1行です。読み戻すときはルールに沿って手順を再生するので、改ざんされた保存データは拒まれます。
 
 ```ts
 import { fromCode, newGame, toCode } from "@johnmorrisdotca/toranpu";
@@ -613,6 +646,8 @@ console.log(fromCode(code) !== null, fromCode("not a game")); // → true null
 
 A card is SVG text, never a font: its letters cannot be selected by a drag or a long press, and it is named for a screen reader:
 
+カードはフォントを使わず SVG のテキストとして書き出します。ドラッグや長押しで文字を選択できず、スクリーンリーダー用の名前が付いています。
+
 ```ts
 import { cardBackSvg } from "@johnmorrisdotca/toranpu/card-backs";
 import { cardFaceSvg } from "@johnmorrisdotca/toranpu/card-faces";
@@ -625,6 +660,8 @@ console.log(cardBackSvg("classic-blue", { width: 70 }).includes('width="70"')); 
 ### Solitaire, alone / ソリティアで一人遊び
 
 Klondike, FreeCell and Spider are their own entry points, with the table as plain data, a seed that deals the same cards everywhere and a solver. This is the first deal of seed 2026:
+
+クロンダイク、フリーセル、スパイダーにはそれぞれエントリーポイントがあります。場は単純なデータで表し、同じシードならどこでも同じカードが配られ、ソルバーも使えます。これはシード2026の最初の配りです。
 
 ```ts
 import { dealKlondike, dealOfSeed, deckOf, movesFrom } from "@johnmorrisdotca/toranpu/klondike";
@@ -647,9 +684,13 @@ Left: J♥ 3♠ A♥ 4♥ 2♣ Q♣ …
 
 The listing of what is left is trimmed with `…`. `toranpu games` lists the twelve games, `toranpu play hearts --seed 42` lets the computers play one through, and `toranpu check` checks a saved game; all are under [The command line](#the-command-line).
 
+残りのカードの一覧は `…` で省略します。`toranpu games` は12種類のゲームを一覧にし、`toranpu play hearts --seed 42` はコンピュータ同士で最後まで対戦させ、`toranpu check` は保存したゲームを確かめます。詳しくは[コマンドライン](#the-command-line)をご覧ください。
+
 ### A hand on any page / 好きなページに手札を置く
 
 `<toranpu-hand>` is a fan of cards in any design, turned face down all at once or one after another, and everything else a person does with a hand (see [Hand controls](#hand-controls)):
+
+`<toranpu-hand>` は、好きな絵柄の手札を扇状に並べます。一度に伏せたり1枚ずつ伏せたりでき、実物の手札と同じように操作できます。[手札の操作](#hand-controls)をご覧ください。
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/toranpu@2/dist/element-define.js"></script>
@@ -660,6 +701,8 @@ The listing of what is left is trimmed with `…`. `toranpu games` lists the twe
 ### Your own cards / 独自のカード
 
 A site's own backs, faces and wholly new cards are drawn the same way as the standard ones (see [Your own branding](#your-own-branding)):
+
+サイト独自の裏面や表面、まったく新しいカードも、標準のカードと同じ方法で描けます。[独自のブランド](#your-own-branding)をご覧ください。
 
 ```ts no-run
 import { registerCardDesign } from "@johnmorrisdotca/toranpu/card-faces";
@@ -675,6 +718,8 @@ registerCardDesign({
 
 Every colour of the demo is a CSS variable, and the table in [docs/theming.md](docs/theming.md) lists the ones the card backs take:
 
+デモの色はすべて CSS 変数で指定します。カードの裏面に使える変数は [docs/theming.md](docs/theming.md) の表に載っています。
+
 ```css
 toranpu-table { --toranpu-focus: #d4a017; }
 ```
@@ -683,6 +728,8 @@ toranpu-table { --toranpu-focus: #d4a017; }
 
 [docs/games.md](./docs/games.md) has each game's rules in full, in our own
 words, with a source. In short:
+
+[docs/games.md](./docs/games.md) には、各ゲームのルールを私たちの言葉で詳しくまとめ、出典も載せています。以下はその概要です。
 
 | Game | Players | `size` (how long a game lasts) | The computer |
 | --- | --- | --- | --- |
@@ -703,7 +750,11 @@ Cards are two-letter ids in play: rank `A 2 3 4 5 6 7 8 9 T J Q K`, then suit
 `S H D C`. `"QS"` is the queen of spades and `"TD"` the ten of diamonds. Stack
 Up has a deck of its own: `"n01"` to `"n12"` and the wild `"nw"`.
 
+ゲーム中はカードを2文字の ID で表します。数字を示す `A 2 3 4 5 6 7 8 9 T J Q K` の後に、スートを示す `S H D C` が続きます。`"QS"` はスペードのクイーン、`"TD"` はダイヤの10です。積み上げは専用のデッキで、`"n01"` から `"n12"` とワイルドの `"nw"` を使います。
+
 Moves are small objects, one shape per kind of action:
+
+手は小さなオブジェクトで、操作の種類ごとに形が決まっています。
 
 | Game | Moves |
 | --- | --- |
@@ -723,17 +774,27 @@ Moves are small objects, one shape per kind of action:
 `rules.moves(game)` always lists every move the player to move may make, so a
 table never needs to know the rules to offer them.
 
+`rules.moves(game)` は常に、手番のプレイヤーが選べる手をすべて返します。テーブル側でルールを知らなくても、選べる手を表示できます。
+
 ## Every game's rules / 各ゲームのルール
 
 Every game answers the same questions through one `CardGameRules` type (`start`, `moves`, `play`, `toPlay`, `computer`, `over`, `winners`, and the keeping functions), so one table, one bot runner or one test harness plays any of them, and a board needs no rule of its own.
 
+すべてのゲームが1つの `CardGameRules` 型を通して同じ問いに答えます（`start`、`moves`、`play`、`toPlay`、`computer`、`over`、`winners` と保存用の関数）。対戦テーブルもボットの実行もテストの仕組みも、1つでどのゲームにも対応できるので、盤面側に独自のルールは不要です。
+
 The options, the attributes, every example and the tables are in [docs/RULES-API.md](docs/RULES-API.md#every-games-rules).
 
-## Solitaire: Klondike, FreeCell and Spider / ソリティア（Klondike、FreeCell、Spider）
+オプション、属性、すべての例と表は [docs/RULES-API.md](docs/RULES-API.md#every-games-rules) にあります。
+
+## Solitaire: Klondike, FreeCell and Spider / ソリティア（クロンダイク、フリーセル、スパイダー）
 
 Three games played alone, each its own entry point (`@johnmorrisdotca/toranpu/klondike`, `/freecell` and `/spider`): the table as plain data, the rules as pure functions, a seed that deals the same cards everywhere, its moves written as a short string, a solver, and what a tap on a card means.
 
+一人で遊ぶ3種類のゲームには、個別のエントリーポイントがあります（`@johnmorrisdotca/toranpu/klondike`、`/freecell`、`/spider`）。場は単純なデータ、ルールは純粋関数で、同じシードからはどこでも同じカードが配られます。手は短い文字列で表せます。ソルバーや、カードをタップしたときの操作を判断する機能もあります。
+
 The options, the attributes, every example and the tables are in [docs/RULES-API.md](docs/RULES-API.md#solitaire-klondike-freecell-and-spider).
+
+オプション、属性、すべての例と表は [docs/RULES-API.md](docs/RULES-API.md#solitaire-klondike-freecell-and-spider) にあります。
 
 ## Find games by kind / 種類でゲームを探す
 
@@ -741,6 +802,8 @@ The options, the attributes, every example and the tables are in [docs/RULES-API
 and French. From a terminal, try `toranpu games hand shedding`. Each result
 carries tag IDs. See [the game catalogue](docs/API.md#the-game-catalogue) for
 labels, filters and counts.
+
+`findGames("trick taking")` は、15種類すべてのゲームを英語、日本語、フランス語で検索できます。ターミナルからは `toranpu games hand shedding` を試してください。各結果にはタグ ID が付きます。ラベル、絞り込み、件数については[ゲーム一覧](docs/API.md#the-game-catalogue)をご覧ください。
 
 ## The deck / トランプのデッキ
 
@@ -760,65 +823,107 @@ is written as fifty-two letters, `A`–`Z` then `a`–`z`, in the order of a fre
 pack (spades, hearts, diamonds, clubs, each ace to king), so a deal is safe in
 an address, a JSON body and a file name.
 
-## Card sounds / カードの効果音
+カードは `{ suit, rank }` で表し、エースは1、キングは13です。デッキは新品のトランプの並び（スペード、ハート、ダイヤ、クラブの順で、それぞれエースからキングまで）に従って、`A`〜`Z`、続いて `a`〜`z` の52文字で表します。配られたカードはアドレス、JSON の本文、ファイル名にそのまま入れられます。
+
+## Card sounds / カードの音
 
 Recordings of real cards for a table to play: the deck shuffled, a card dealt, turned over or laid down, a trick gathered in, a hand fanned. Nothing sounds unless a table asks, and nothing is fetched until the first sound (`@johnmorrisdotca/toranpu/card-sounds`).
 
+対戦テーブルで鳴らせる、実物のカードを録音した音です。デッキを混ぜる、カードを配る、めくる、場に置く、トリックのカードを集める、手札を扇状に広げる音があります。テーブルが再生を求めるまで鳴らず、最初の音を鳴らすときまでデータも取得しません（`@johnmorrisdotca/toranpu/card-sounds`）。
+
 The options, the attributes, every example and the tables are in [docs/CARDS.md](docs/CARDS.md#card-sounds).
+
+オプション、属性、すべての例と表は [docs/CARDS.md](docs/CARDS.md#card-sounds) にあります。
 
 ## Card backs / カードの裏面
 
 One home for the backs of the cards, for every card game in the family: three backs drawn as SVG in the same 100 by 140 box as every card (a classic red, a classic blue and ink with dots), recoloured, marked with a site's name, or made from your own art (`@johnmorrisdotca/toranpu/card-backs`).
 
+関連するカードゲームすべてで使う裏面が、ここにまとまっています。定番の赤、定番の青、ドット入りのインク色の3種類を、各カードと同じ100×140の枠に SVG で描きます。色を変えたり、サイト名を入れたり、自分の絵で作ったりできます（`@johnmorrisdotca/toranpu/card-backs`）。
+
 The options, the attributes, every example and the tables are in [docs/CARDS.md](docs/CARDS.md#card-backs).
+
+オプション、属性、すべての例と表は [docs/CARDS.md](docs/CARDS.md#card-backs) にあります。
 
 ## Card designs / カードの絵柄
 
 The faces of the cards, drawn as SVG in the same box as the backs: plain (the default), four colour, the traditional English pattern with drawn kings, queens and jacks, and a realistic deck. A card is a picture, never text: its letters cannot be selected by a drag or a long press (`@johnmorrisdotca/toranpu/card-faces`).
 
+カードの表面は裏面と同じ枠に SVG で描きます。通常（既定）、4色、キング、クイーン、ジャックの絵が入った伝統的なイングリッシュパターン、写実的な絵柄があります。カードは画像なので、ドラッグや長押しで文字を選択できません（`@johnmorrisdotca/toranpu/card-faces`）。
+
 The options, the attributes, every example and the tables are in [docs/CARDS.md](docs/CARDS.md#card-designs).
 
-## Your own branding / 独自のデザイン
+オプション、属性、すべての例と表は [docs/CARDS.md](docs/CARDS.md#card-designs) にあります。
+
+## Your own branding / 独自のブランド
 
 A site's own cards: its own backs, its own faces for the standard cards, and cards no deck has, drawn, turned over and laid out in hands, piles and tables like the standard ones. Nobody's trademark or artwork ships with Toranpu.
 
+サイト独自のカードを作れます。独自の裏面、標準のカードに付ける独自の表面、既存のデッキにはないカードも、標準のカードと同じように描画し、裏返し、手札や山やテーブルに並べられます。Toranpu に他者の商標や作品は同梱していません。
+
 The options, the attributes, every example and the tables are in [docs/CARDS.md](docs/CARDS.md#your-own-branding).
+
+オプション、属性、すべての例と表は [docs/CARDS.md](docs/CARDS.md#your-own-branding) にあります。
 
 ## One card on any page / 好きなページにカードを1枚置く
 
 `<toranpu-card>` is a card as an element, in any design and with any back, turned over by a tap: one script tag and one element, with nothing to install, or any card as a plain picture.
 
+`<toranpu-card>` は、好きな絵柄と裏面を選べて、タップで裏返せるカードの要素です。インストールは不要で、スクリプトタグ1つと要素1つで使えます。どのカードも画像だけで表示することもできます。
+
 The options, the attributes, every example and the tables are in [docs/ELEMENTS.md](docs/ELEMENTS.md#one-card-on-any-page).
+
+オプション、属性、すべての例と表は [docs/ELEMENTS.md](docs/ELEMENTS.md#one-card-on-any-page) にあります。
 
 ## Hand controls / 手札の操作
 
 `<toranpu-hand>` is a hand of cards on any page, fanned, in any design and with any back, and everything a person does with a hand where it lies: turn it face down all at once or one after another, gather it into a bundle, part it, sort it, group it, mix it up, toss a card, swap one and spin a card on the table.
 
+`<toranpu-hand>` は好きな絵柄と裏面のカードを扇状の手札にして、どのページにも置けます。その場で一度に伏せる、1枚ずつ伏せる、束ねる、広げる、並べ替える、グループに分ける、混ぜる、カードを投げる、入れ替える、テーブルで回すといった、実物の手札の操作ができます。
+
 The options, the attributes, every example and the tables are in [docs/ELEMENTS.md](docs/ELEMENTS.md#hand-controls).
 
-## A closed hand that opens with a tap / タップで広がる手札
+オプション、属性、すべての例と表は [docs/ELEMENTS.md](docs/ELEMENTS.md#hand-controls) にあります。
+
+## A closed hand that opens with a tap / タップで開く手札
 
 A hand can lie squared up, only its top card showing, and open into a clear fan when it is tapped, as a reveal: `closed` says how closed it starts, from `0` (a fan) to `1` (squared up).
 
+手札を揃えて一番上のカードだけを見せておき、タップで扇状に広げて全体を見せられます。`closed` は最初の閉じ具合を `0`（扇状）から `1`（揃えた状態）までの値で指定します。
+
 The options, the attributes, every example and the tables are in [docs/ELEMENTS.md](docs/ELEMENTS.md#a-closed-hand-that-opens-with-a-tap).
 
-## Messy piles / ばらつきのあるカードの山
+オプション、属性、すべての例と表は [docs/ELEMENTS.md](docs/ELEMENTS.md#a-closed-hand-that-opens-with-a-tap) にあります。
+
+## Messy piles / 乱れた山
 
 `<toranpu-pile>` is a stock to draw from or a discard pile: its top card on top, and the cards under it showing as a stack, from neatly squared to very messy, laid out from its own seed so that it always looks the same.
 
+`<toranpu-pile>` はカードを引く山札や捨て札の山です。一番上のカードを上に置き、その下のカードは束になって見えます。きれいに揃えた状態から大きく乱れた状態まで、山ごとのシードで並べるため、いつも同じ見た目になります。
+
 The options, the attributes, every example and the tables are in [docs/ELEMENTS.md](docs/ELEMENTS.md#messy-piles).
+
+オプション、属性、すべての例と表は [docs/ELEMENTS.md](docs/ELEMENTS.md#messy-piles) にあります。
 
 ## Embed a hand / 手札を埋め込む
 
 Any hand of cards on any web page, written in the card codes (`AS KH 10D`), as an iframe where the page allows no scripts, or as one tag where it may, at three sizes.
 
+カードのコード（`AS KH 10D`）を書けば、どんな手札でもどのウェブページにも置けます。スクリプトを使えないページでは iframe、使えるページではタグ1つで埋め込めます。大きさは3種類です。
+
 The options, the attributes, every example and the tables are in [docs/ELEMENTS.md](docs/ELEMENTS.md#embed-a-hand).
+
+オプション、属性、すべての例と表は [docs/ELEMENTS.md](docs/ELEMENTS.md#embed-a-hand) にあります。
 
 ## A whole table on a page / ページに対戦テーブルを置く
 
 Any of the twelve games, ready to play, in one tag (`<toranpu-table>`): the seats round the felt, what lies on the table, the hand of whoever is to play and the moves they may make, with computers in the other seats.
 
+12種類のゲームのどれでも、タグ1つ（`<toranpu-table>`）で遊べる状態になります。フェルトのテーブルを囲む席、場にあるカード、手番の人の手札と選べる手が表示され、ほかの席にはコンピュータが座ります。
+
 The options, the attributes, every example and the tables are in [docs/ELEMENTS.md](docs/ELEMENTS.md#a-whole-table-on-a-page).
+
+オプション、属性、すべての例と表は [docs/ELEMENTS.md](docs/ELEMENTS.md#a-whole-table-on-a-page) にあります。
 
 ## Words / 表示する言葉
 
@@ -849,6 +954,8 @@ moveText("crazyEights", { play: "8S", suit: "D" }, { language: "fr" });   // "Jo
 ## Export and import / 書き出しと読み込み
 
 The full reference and examples are in the linked guide. See [Export and import](./docs/export-and-import.md).
+
+詳しいリファレンスと例は、[書き出しと読み込み](./docs/export-and-import.md)のガイドにあります。
 
 ## The command line / コマンドライン
 
