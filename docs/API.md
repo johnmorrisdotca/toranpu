@@ -16,8 +16,8 @@ The tables of exports of every entry point, from [Toranpu's README](../README.md
 | `GAME_CATALOGUE`, `TAGS`, `findGames(text?, options?)`, `facets(games?)` | [Find the fifteen games by kind](#the-game-catalogue) |
 | `HEARTS_SIZES`, `SPADES_SIZES`, `EUCHRE_SIZES`, `CRIBBAGE_SIZES`, `OH_HELL_DEALS`, `CRAZY_EIGHTS_SIZES`, `GO_FISH_SIZES`, `BIG_TWO_DEALS`, `PRESIDENT_ROUNDS`, `GIN_SIZES`, `WAR_ROUNDS`, `STACK_UP_SIZES` | The sizes each game offers |
 | `hearts`, `spades`, `euchre`, `cribbage`, `ohHell`, `crazyEights`, `goFish`, `bigTwo`, `president`, `ginRummy`, `war`, `stackUp` | Each game's own exports, as a namespace |
-| `toJSON`, `fromJSON`, `toCode`, `fromCode`, `toText`, `toCSV`, `savedGame`, `recordOf`, `SAVE_FORMAT`, `CSV_COLUMNS` | A game written out and read back: see [Export and import](#export-and-import) |
-| `gameName`, `gameSays`, `cardText`, `cardShort`, `cardsShort`, `suitName`, `suitSymbol`, `rankName`, `namesList`, `moveText` | The games, the cards and the moves in words: see [Words](#words) |
+| `toJSON`, `fromJSON`, `toCode`, `fromCode`, `toText`, `toCSV`, `savedGame`, `recordOf`, `SAVE_FORMAT`, `CSV_COLUMNS` | A game written out and read back: see [Export and import](guides/words-export-and-command-line.md#export-and-import) |
+| `gameName`, `gameSays`, `cardText`, `cardShort`, `cardsShort`, `suitName`, `suitSymbol`, `rankName`, `namesList`, `moveText` | The games, the cards and the moves in words: see [Words](guides/words-export-and-command-line.md#words) |
 | `STRINGS`, `fillIn`, `languageOf` | Every string in English, Japanese and French, and the two helpers that read it |
 | `cardGameCodec(name, start, play, isMove)`, `computerSeats`, `isCardList` | The save format, for a game of your own |
 | Card ids: `FULL_DECK`, `RANK_LETTERS`, `isCard`, `rankOf`, `suitOf`, `cardOf`, `cardOfId`, `cardWords`, `rankWords`, `suitWords` | Reading and naming `"QS"`-style cards |
@@ -76,7 +76,7 @@ saved before 2.0 still reads.
 
 The solitaires, Klondike, FreeCell and Spider, are entry points too (by those names in lower case),
 with a pattern of their own (they have no seats and no computer player): see
-[Solitaire](#solitaire-klondike-freecell-and-spider) above.
+[Solitaire](guides/the-games.md#solitaire-klondike-freecell-and-spider) above.
 
 ## `@johnmorrisdotca/toranpu/deck`
 

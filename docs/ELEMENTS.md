@@ -33,13 +33,13 @@ document.addEventListener("toranpu-flip", (event) => console.log(event.detail));
 | `marked` | a dot on its corner, seen face up and face down, to follow it as it moves |
 | `size` | `small` (46 pixels wide), `medium` (70, unless said) or `large` (104) |
 | `width` | its width in pixels, in place of `size` |
-| `sound` | the turn makes a sound (see [Card sounds](#card-sounds)) |
+| `sound` | the turn makes a sound (see [Card sounds](guides/deck-sounds-and-designs.md#card-sounds)) |
 | `lang` | `ja` or `fr` for the card's name in Japanese or French; the page's language unless said |
 | `theme` | Light, dark or auto colour-scheme preference; artwork keeps its own colours |
 
 - `slot="face"` and `slot="back"` put your own element in as a side, and a
   `face` property that is a function draws the face from the card's id: see
-  [Your own branding](#your-own-branding).
+  [Your own branding](guides/deck-sounds-and-designs.md#your-own-branding).
 - A framework that sets a property rather than an attribute (React 19, Vue 3
   and Svelte 5 do, when the element has a property of that name) is covered:
   `flip` is a method and an attribute, and `card.flip = true` sets the
