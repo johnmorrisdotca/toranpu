@@ -154,7 +154,7 @@ export class ToranpuHand extends HandAttributes {
 
   /**
    * Turn the cards named over, each to its other side, where they lie: a card face up goes face down and
-   * one face down comes up (John, 2026-10-01: "flips over any card(s)"). Unless cards are named, every card
+   * one face down comes up (the owner, 2026-10-01: "flips over any card(s)"). Unless cards are named, every card
    * of the hand, so a hand half turned is turned the other way about. A card the hand does not hold is
    * passed over; a hand holding two of a card turns both.
    */
@@ -184,7 +184,7 @@ export class ToranpuHand extends HandAttributes {
   /**
    * Square the hand up into one bundle that never says how many cards it holds, each card keeping its
    * side: face down, the bundle shows only backs; face up, its top card. (Until 2.13 a scrunch also
-   * turned the hand face down; John, 2026-10-01, once cards could be turned over by themselves: "Scrunch
+   * turned the hand face down; the owner, 2026-10-01, once cards could be turned over by themselves: "Scrunch
    * doesn't have to flip face down. Just brings cards together.")
    */
   scrunch(): Promise<void> {
@@ -440,7 +440,7 @@ export class ToranpuHand extends HandAttributes {
   }
 
   /**
-   * A NEW DEAL IS SEEN. John, 2026-10-01: a shuffle that only swapped the cards was "so subtle that
+   * A NEW DEAL IS SEEN. The owner, 2026-10-01: a shuffle that only swapped the cards was "so subtle that
    * you don't know cards changed". When a hand already on the page is given other cards, the old
    * ones gather into a stack where the hand lies, and the stack opens on the new ones — in the same
    * box, with the shuffle's sound where sound is on. Instant where motion is reduced, for a hand
