@@ -1,6 +1,6 @@
 # Theming
 
-From [the README's Theming section](../README.md#theming): the custom properties of the demo's table, and of what Toranpu draws.
+From [the README's Theming section](../README.md#theming--テーマの設定): the custom properties of the demo's table, and of what Toranpu draws.
 
 ## The demo's table
 

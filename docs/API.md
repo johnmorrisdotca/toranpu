@@ -1,6 +1,6 @@
 # The API in full
 
-The tables of exports of every entry point, from [Toranpu's README](../README.md#api), moved here to keep the README under the length npm shows. Every export is also in the [API reference](https://johnmorrisdotca.github.io/toranpu/api.html), made from the source.
+The tables of exports of every entry point, from [Toranpu's README](../README.md#api--api-の概要), moved here to keep the README under the length npm shows. Every export is also in the [API reference](https://johnmorrisdotca.github.io/toranpu/api.html), made from the source.
 
 ## `@johnmorrisdotca/toranpu`
 
