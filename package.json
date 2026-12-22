@@ -106,7 +106,11 @@
     "web-component",
     "white-label",
     "widget",
-    "zero-dependencies"
+    "zero-dependencies",
+    "トランプ",
+    "カードゲーム",
+    "ソリティア",
+    "大富豪"
   ],
   "homepage": "https://johnmorrisdotca.github.io/toranpu/",
   "bugs": {
