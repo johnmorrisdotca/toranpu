@@ -103,7 +103,7 @@ export const STRINGS: Record<Language, ToranpuStrings> = {
 
 A deck of playing cards and twelve card games, dealt from a seed.
 
-  toranpu games                     the twelve games, and their tables
+  toranpu games                     twelve games; add words to search by kind
   toranpu deal --seed 42            four hands of thirteen from a seeded shuffle
   toranpu deal -n 2 -e 5 -s 42      two hands of five, and what is left
   toranpu deal hearts --seed 42     a game's own first deal, seat by seat
@@ -442,7 +442,7 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
 
 トランプ1組と12種類のカードゲームです。配り方はシードで決まります。
 
-  toranpu games                     12種類のゲームと、遊べる人数
+  toranpu games                     12種類のゲーム。種類で探すには言葉を続ける
   toranpu deal --seed 42            シードでシャッフルして13枚ずつ4人に配ります
   toranpu deal -n 2 -e 5 -s 42      5枚ずつ2人に配り、残りも表示します
   toranpu deal hearts --seed 42     そのゲームの最初の配り方を席ごとに表示します

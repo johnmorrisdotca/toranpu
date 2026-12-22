@@ -1,5 +1,6 @@
 import { DECK_SIZE } from "./cards/cards.constants.ts";
 import { cardId, shuffledDeck } from "./cards/deck.ts";
+import { findGames, GAME_CATALOGUE, gameNameKey } from "./game-catalogue.ts";
 import type { CardGameKind } from "./games/card-games.constants.ts";
 import { CARD_GAME_LIST, CARD_GAME_TABLES } from "./games/card-games.constants.ts";
 import type { CardId } from "./games/card-games.types.ts";
@@ -151,12 +152,10 @@ const whole = (text: string | undefined, least: number, most: number): number | 
 
 /** A game by what a person might type: its key in any case, or its name in English, Japanese or French, with or without spaces and hyphens. */
 function findGame(text: string): CardGameKind | null {
-  const plain = (value: string) => value.toLowerCase().replace(/[\s\-_・]/g, "");
+  const key = gameNameKey(text);
   return (
     CARD_GAME_LIST.find((kind) =>
-      [kind, gameName(kind, "en"), gameName(kind, "ja"), gameName(kind, "fr")].some(
-        (name) => plain(name) === plain(text),
-      ),
+      [kind, gameName(kind, "en"), gameName(kind, "ja"), gameName(kind, "fr")].some((name) => gameNameKey(name) === key),
     ) ?? null
   );
 }
@@ -211,19 +210,20 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
   const seatNames = (count: number) => Array.from({ length: count }, (_, seat) => fillIn(t.seatName, { n: seat + 1 }));
 
   if (command === "games") {
+    const games = rest.length ? findGames(rest.join(" ")) : GAME_CATALOGUE.filter((game) => game.table !== undefined);
     if (json)
       return {
         code: 0,
         out: print({
-          games: CARD_GAME_LIST.map((kind) => ({
-            game: kind,
-            name: gameName(kind, "en"),
-            nameJa: gameName(kind, "ja"),
-            nameFr: gameName(kind, "fr"),
-            ...CARD_GAME_TABLES[kind],
-            says: gameSays(kind, "en"),
-            saysJa: gameSays(kind, "ja"),
-            saysFr: gameSays(kind, "fr"),
+          games: games.map(({ id, names, table, tags }) => ({
+            game: id,
+            name: names.en,
+            nameJa: names.ja,
+            nameFr: names.fr,
+            ...(table === undefined
+              ? { fewestPlayers: 1, mostPlayers: 1, defaultPlayers: 1 }
+              : { ...table, says: gameSays(id, "en"), saysJa: gameSays(id, "ja"), saysFr: gameSays(id, "fr") }),
+            tags,
           })),
         }),
         err: "",
@@ -231,25 +231,31 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
     if (csv)
       return {
         code: 0,
-        out: `game,name,nameJa,fewestPlayers,mostPlayers,defaultPlayers,sizes,defaultSize,nameFr\r\n${CARD_GAME_LIST.map(
-          (kind) => {
-            const table = CARD_GAME_TABLES[kind];
-            return `${kind},${gameName(kind, "en")},${gameName(kind, "ja")},${table.fewestPlayers},${table.mostPlayers},${table.defaultPlayers},${table.sizes.join(" ")},${table.defaultSize},${gameName(kind, "fr")}\r\n`;
+        out: `game,name,nameJa,fewestPlayers,mostPlayers,defaultPlayers,sizes,defaultSize,nameFr\r\n${games.map(
+          ({ id, names, table }) => {
+            const players = table ? [table.fewestPlayers, table.mostPlayers, table.defaultPlayers] : [1, 1, 1];
+            const row = [id, names.en, names.ja, ...players, table?.sizes.join(" "), table?.defaultSize, names.fr]
+              .map((value) => field(String(value ?? "")))
+              .join(",");
+            return `${row}\r\n`;
           },
         ).join("")}`,
         err: "",
       };
-    const wide = Math.max(...CARD_GAME_LIST.map((kind) => kind.length));
+    const wide = Math.max(0, ...games.map(({ id }) => id.length));
     return {
       code: 0,
-      out: CARD_GAME_LIST.map((kind) => {
-        const table = CARD_GAME_TABLES[kind];
-        const players =
-          table.fewestPlayers === table.mostPlayers
-            ? String(table.fewestPlayers)
-            : `${table.fewestPlayers}–${table.mostPlayers}`;
-        return `${kind.padEnd(wide)}  ${fillIn(t.cliGameLine, { name: bold(gameName(kind, language)), players, sizes: sizesText(kind), says: gameSays(kind, language) })}\n`;
-      }).join(""),
+      out: games
+        .map(({ id, names, table }) => {
+          const label = bold(names[language]);
+          if (table === undefined) return `${id.padEnd(wide)}  ${label}\n`;
+          const players =
+            table.fewestPlayers === table.mostPlayers
+              ? String(table.fewestPlayers)
+              : `${table.fewestPlayers}–${table.mostPlayers}`;
+          return `${id.padEnd(wide)}  ${fillIn(t.cliGameLine, { name: label, players, sizes: sizesText(id), says: gameSays(id, language) })}\n`;
+        })
+        .join(""),
       err: "",
     };
   }

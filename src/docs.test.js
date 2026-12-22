@@ -36,6 +36,7 @@ const {
   CARD_GAME_LIST,
   CARD_GAME_TABLES,
   STRINGS,
+  TAGS,
   VERSION,
   cardShort,
   cardText,
@@ -52,6 +53,8 @@ const {
   toJSON,
   toText,
 } = toranpu;
+
+import { SOLITAIRE_NAMES } from "./strings.data.ts";
 const { bigTwo, crazyEights, cribbage, euchre, ginRummy, goFish, hearts, ohHell, president, spades } = toranpu;
 
 // The README and the pages its long sections moved to: what the package says about itself is held to the code across all of them.

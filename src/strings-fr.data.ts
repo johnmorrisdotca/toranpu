@@ -103,7 +103,7 @@ export const FR: ToranpuStrings = {
 
 Un paquet de cartes et douze jeux de cartes; chaque donne vient d'une graine.
 
-  toranpu games                     les douze jeux et leurs tables
+  toranpu games                     douze jeux; ajoutez des mots pour chercher
   toranpu deal --seed 42            quatre mains de 13 cartes (selon la graine)
   toranpu deal -n 2 -e 5 -s 42      deux mains de 5 cartes, et le reste
   toranpu deal hearts --seed 42     la première donne d'un jeu, place par place
