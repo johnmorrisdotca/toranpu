@@ -48,7 +48,7 @@ muteButton.onclick = () => sounds.setMuted(!sounds.muted);
 The demo's table has a **Sound** switch by its Deal button, off until pressed,
 and a panel that plays each sound. Card sounds from Kenney's
 [Casino Audio](https://kenney.nl/assets/casino-audio), CC0;
-[docs/credits.md](./docs/credits.md) names the files and what was done to them.
+[docs/credits.md](./credits.md) names the files and what was done to them.
 
 ## Card backs
 
@@ -159,7 +159,7 @@ cardFaceSvg("R1");                                    // a rules card: the rules
   keeps its own colours, as a printed deck does.
 
 The English pattern's 54 files, their licence and what was done to them are
-listed in [docs/credits.md](./docs/credits.md). The plain and four-colour
+listed in [docs/credits.md](./credits.md). The plain and four-colour
 faces were drawn for Toranpu.
 
 ## Your own branding

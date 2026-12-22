@@ -6,7 +6,7 @@
 Hearts, Spades, Euchre, Cribbage, Oh Hell, Crazy Eights, Go Fish, Big Two, President, Gin Rummy, War and Stack Up: the rules as pure functions, seeded deals, saved games, and a table that runs anywhere, in your own card backs and faces if you like.</p>
 
 <p align="center" lang="ja"><strong>トランプ1組と、コンピュータと遊べる12種類のカードゲームです。</strong><br>
-ハーツ、スペード、ユーカー、クリベッジ、オー・ヘル、クレイジーエイト、ゴーフィッシュ、ビッグツー、大富豪、ジン・ラミー、戦争、積み上げ。ルールは純粋関数で、シードからカードを配り、ゲームを保存できます。対戦テーブルはどこでも動き、好みの表面や裏面のカードを使えます。</p>
+ハーツ、スペード、ユーカー、クリベッジ、オー・ヘル、クレイジーエイト、ゴーフィッシュ、ビッグツー、大富豪、ジン・ラミー、戦争、積み上げ。ルールは純粋関数で、シードからカードを配り、ゲームを保存できます。対戦テーブルはどこでも動き、好みの絵柄の表面や裏面も使えます。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/toranpu/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/toranpu/actions/workflows/ci.yml/badge.svg"></a>
@@ -53,10 +53,10 @@ JavaScript と TypeScript 向けのトランプライブラリー兼カードゲ
   argues about, and every one answers the same few questions, so one table
   plays all twelve. The computers see only what their seat could see. A game is
   its seed and its moves, so it can be saved, shared, replayed and checked.
-  <br>**Toranpu の特長。** 遊ぶ人の間で意見が分かれる細かなルールまで揃っています。どのゲームも同じ操作で進められるので、1つのテーブルで12種類すべてを遊べます。コンピュータに見えるのは、その席から分かることだけです。ゲームはシードと打った手で表せるので、保存、共有、再生、検証ができます。
+  <br>**ほかと違うところ。** 遊ぶ人の間で意見が分かれる細かなルールまで揃っています。どのゲームも同じ操作で進められるので、1つのテーブルで12種類すべてを遊べます。コンピュータに見えるのは、その席から分かることだけです。ゲームはシードと打った手で表せるので、保存、共有、再生、検証ができます。
 - **What it costs a project.** Nothing: no dependencies, and one import. One
   game on its own is about 8 kB.
-  <br>**導入の手間。** 依存パッケージはなく、インポートは1回だけです。1ゲームだけなら約8 kBです。
+  <br>**導入の負担はありません。** 依存パッケージはなく、import は1つだけです。1ゲームだけなら約8 kBです。
 
 ## In 30 seconds / 30秒で試す
 
@@ -96,13 +96,13 @@ Or with nothing to install, [play a hand in the demo](https://johnmorrisdotca.gi
   <br>**対戦テーブルを作りたい方。** ルール、配り方、手番、得点計算、コンピュータの操作は揃っています。カードの描画は自分で行います。
 - **Games sites and apps.** Twelve games behind one interface, playable by
   people, computers or any mix, with saves that cannot be tampered with.
-  <br>**ゲームサイトやアプリ。** 1つのインターフェースで12種類のゲームを使えます。人同士でも、コンピュータ同士でも、混ざっても遊べます。保存データは改ざんできません。
+  <br>**ゲームサイトやアプリ。** 1つのインターフェースで12種類のゲームを使えます。人だけでも、コンピュータだけでも、混ざっていても遊べます。保存データは改ざんできません。
 - **Bots and research.** Pure functions over plain data: play a million games
   in a loop, or replay any game from its seed.
   <br>**ボットや研究に。** 単純なデータを扱う純粋関数です。ループで100万局回したり、シードから任意のゲームを再生したりできます。
 - **A game of your own.** The deck by itself: fifty-two cards, a seeded
   shuffle, dealing, and codes short enough for a link.
-  <br>**自作のゲームに。** デッキだけでも使えます。52枚のカード、シードでのシャッフル、カードを配る処理、リンクに入る短いコードがあります。
+  <br>**自作のゲームに。** デッキだけでも使えます。52枚のカード、シードでのシャッフル、カードを配る処理、リンクに入れられる短いコードがあります。
 - **Teaching.** Each game's rules are a few hundred lines you can read, with
   its tests beside them.
   <br>**教材に。** 各ゲームのルールは数百行のコードで読めます。そばにテストもあります。
@@ -110,7 +110,7 @@ Or with nothing to install, [play a hand in the demo](https://johnmorrisdotca.gi
 The games are traditional and in the public domain. Toranpu is not affiliated
 with or endorsed by any publisher of an edition of them.
 
-いずれも昔から遊ばれているパブリックドメインのゲームです。Toranpu はこれらのゲームを出版するどの出版社とも関係がなく、推薦も受けていません。
+いずれも昔から遊ばれているパブリックドメインのゲームです。Toranpu は、これらのゲームの製品を販売するどの会社とも関係がなく、推薦も受けていません。
 
 ## Features / 特長
 
@@ -122,7 +122,7 @@ The full list of features is in [Features and API overview](docs/guides/features
 
 Each picture is a part of [the demo](https://johnmorrisdotca.github.io/toranpu/), taken with `pnpm screenshots:readme`, in light and dark. The deal is a seed (`?seed=2026`) and the computers answer at once, so the same pictures come again.
 
-各画像は[デモ](https://johnmorrisdotca.github.io/toranpu/)の一部を、`pnpm screenshots:readme` でライトとダークの両方で撮ったものです。配り方はシード（`?seed=2026`）で決まり、コンピュータはすぐに応答するので、同じ画像を撮り直せます。
+各画像は[デモ](https://johnmorrisdotca.github.io/toranpu/)の一部を、`pnpm screenshots:readme` でライトとダークの両方で撮ったものです。配り方はシード（`?seed=2026`）で決まり、コンピュータはすぐに応答するので、撮り直しても同じ画像になります。
 
 <table>
 <tr>
@@ -166,7 +166,7 @@ Each picture is a part of [the demo](https://johnmorrisdotca.github.io/toranpu/)
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/toranpu/main/docs/images/designs-desk-light.webp" alt="The card designs panel: buttons for Plain, Four colour, English pattern and Realistic, a spread of cards in the chosen design, and the code that draws them." width="400">
 </picture>
 <br><em><strong>Card designs</strong>: plain, four colour, the English pattern, realistic.</em>
-<br><em lang="ja"><strong>カードの絵柄</strong>は通常、4色、イングリッシュパターン、写実的な絵柄です。</em>
+<br><em lang="ja"><strong>カードの絵柄</strong>は、通常、4色、イングリッシュパターン、写実の4種類です。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
@@ -226,7 +226,7 @@ Each picture is a part of [the demo](https://johnmorrisdotca.github.io/toranpu/)
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/toranpu/main/docs/images/card-sounds-desk-light.webp" alt="The card sounds panel: a button for each recorded sound, to tap and hear." width="400">
 </picture>
 <br><em><strong>Card sounds</strong>: recorded from real cards.</em>
-<br><em lang="ja"><strong>カードの音</strong>は、実物のカードで録音しています。</em>
+<br><em lang="ja"><strong>カードの音</strong>は、実物のカードから録音したものです。</em>
 </td>
 </tr>
 </table>
@@ -277,13 +277,13 @@ plain functions over plain data; **the deck**, for a game of your own; and
 them. The example below is the same small table each time, a game of Go
 Fish against two computers with a button for every move you may make.
 
-Toranpu は、単純なデータを扱うシンプルな関数で動く**ゲーム**、自作のゲームに使える**デッキ**、ゲームを状態として保持する **React フック**の3つから成り、それぞれを単独で使えます。テーブルの描画は自分で行い、必要に応じて[カードの裏面](docs/guides/ja/deck-sounds-and-designs.md#カードの裏面)と[カードの音](docs/guides/ja/deck-sounds-and-designs.md#カードの音)を使えます。以下の例はどれも同じ小さなテーブルです。2席のコンピュータを相手にゴーフィッシュを遊び、選べる手ごとにボタンがあります。
+Toranpu は、単純なデータを扱う普通の関数でできた**ゲーム**、自作のゲームに使える**デッキ**、ゲームを状態として保持する **React フック**の3つから成り、それぞれを単独で使えます。テーブルの描画は自分で行い、必要に応じて[カードの裏面](docs/guides/ja/deck-sounds-and-designs.md#カードの裏面)と[カードの音](docs/guides/ja/deck-sounds-and-designs.md#カードの音)を使えます。以下の例はどれも同じ小さなテーブルです。コンピュータ2人を相手にゴーフィッシュを遊び、選べる手ごとにボタンがあります。
 
 The API on its own and a page in plain HTML are in [More examples](docs/guides/more-examples.md).
 
 API だけで使う例と、HTML だけで使う例は、[その他の使用例](docs/guides/ja/more-examples.md)にあります。
 
-### 3. React
+### React
 
 ```tsx
 import { moveText, namesList } from "@johnmorrisdotca/toranpu";
@@ -316,7 +316,7 @@ can follow them; 0 here). In Next.js, use it from a client component
 
 `useCardGame(kind, options, computerDelay)` はゲームを保持し、手番の人が選べる手を示します。コンピュータは `computerDelay` ミリ秒ごとに自動で1手進めます。既定は人が手を追えるよう700ミリ秒で、この例では0です。Next.js ではクライアントコンポーネント（`"use client"`）から使います。
 
-### 4. Vue
+### Vue
 
 ```vue
 <script setup>
@@ -341,7 +341,7 @@ const play = (move) => (game.value = playComputers("goFish", rules.play(game.val
 </template>
 ```
 
-### 5. Svelte and Angular
+### Svelte and Angular
 
 ```svelte
 <script>
@@ -395,12 +395,13 @@ export class GoFish {
 }
 ```
 
-Each of the five is built from the packed tarball, opened in Chromium and
-WebKit, and played to the end by tapping its buttons, by
-`scripts/check-frameworks.mjs`, before a release names it. The game each one
-reaches has to be the game the seed and those taps must give.
+The React, Vue, Svelte and Angular examples here, and the plain HTML page in
+[More examples](docs/guides/more-examples.md#plain-html), are built from the
+packed tarball, opened in Chromium and WebKit, and played to the end by tapping
+their buttons, by `scripts/check-frameworks.mjs`, before a release names them.
+The game each one reaches has to be the game the seed and those taps must give.
 
-リリースに載せる前に、`scripts/check-frameworks.mjs` が、配布用の tarball から5つの例をそれぞれビルドし、Chromium と WebKit で開き、ボタンを押して最後まで遊びます。どの例も、シードとボタンを押した順から決まるゲームと一致する必要があります。
+ここに載せた React、Vue、Svelte、Angular の例と、[その他の使用例](docs/guides/ja/more-examples.md#html-だけで使う)の HTML だけのページは、リリースで取り上げる前に `scripts/check-frameworks.mjs` で確かめます。配布用の tarball からビルドし、Chromium と WebKit で開いて、ボタンを押して最後まで遊びます。どの例も、シードとボタンを押した順から決まるゲームと一致する必要があります。
 
 ## Examples / 使用例
 
@@ -446,7 +447,7 @@ console.log(toText("hearts", game).split("\n").slice(0, 3));
 
 Every game answers the same questions: `moves` lists what the seat to move may do, `play` returns the next game (or `null` for a move the rules refuse), and the words for each move come from `moveText`, in English, Japanese or French:
 
-どのゲームも同じ問いに答えます。`moves` は手番のプレイヤーが選べる手を一覧にし、`play` は手を打った後のゲームを返します。ルール上できない手なら `null` を返します。`moveText` は各手を英語、日本語、フランス語のいずれかで言葉にします。
+どのゲームも同じ呼び出しで扱えます。`moves` は手番のプレイヤーが選べる手を一覧にし、`play` は手を打った後のゲームを返します。ルール上できない手なら `null` を返します。`moveText` は各手を英語、日本語、フランス語のいずれかで言葉にします。
 
 ```ts
 import { moveText, newGame, rulesFor } from "@johnmorrisdotca/toranpu";
@@ -524,7 +525,7 @@ Everything is typed, and your editor shows each function's documentation. The
 every export of every entry point with its signature and its doc comment; it
 is kept as an index of the existing anchors. The [documentation](https://johnmorrisdotca.github.io/toranpu/docs/) includes bilingual guides, local search and checked public examples, built from the source by `pnpm docs:site`. What follows is the map.
 
-すべてに型があり、各関数の説明はエディターで確認できます。[API リファレンス](https://johnmorrisdotca.github.io/toranpu/api.html)では、各エントリーポイントのすべてのエクスポートにシグネチャとドキュメントコメントを載せ、既存のアンカーを参照する索引として保っています。[ドキュメント](https://johnmorrisdotca.github.io/toranpu/docs/)は `pnpm docs:site` でソースから生成しており、2言語のガイド、ローカル検索、検証済みの公開例を含みます。以下はその全体像です。
+すべてに型があり、各関数の説明はエディターで確認できます。[API リファレンス](https://johnmorrisdotca.github.io/toranpu/api.html)では、各エントリーポイントのすべてのエクスポートを、シグネチャとドキュメントコメント付きで載せています。以前からのアンカー（ページ内のリンク先）もそのまま使えます。[ドキュメント](https://johnmorrisdotca.github.io/toranpu/docs/)は `pnpm docs:site` でソースから生成しており、2言語のガイド、ローカル検索、検証済みの公開例を含みます。以下はその全体像です。
 
 ### Every export / すべてのエクスポート
 
@@ -583,7 +584,7 @@ every game and every browser part is an entry point of its own, so a page
 loads only what it uses. The file-by-file tree, with where the tests, scripts,
 sounds and demo sit, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-各ゲームには `src/games/` の下に専用のフォルダーがあり、純粋関数で書いたルール、型、コンピュータの操作、場をテキストとして保存するコードが入っています。12種類のカードゲームと3種類のソリティアは、デッキ、保存、表示文を共有します。描画は `ui/` に分けてあるので、ルールは DOM なしで動きます。ゲームごと、ブラウザー向けの部分ごとにエントリーポイントがあり、ページは使うものだけを読み込みます。テスト、スクリプト、音、デモの場所も含めたファイル構成は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にあります。
+各ゲームには `src/games/` の下に専用のフォルダーがあり、純粋関数で書いたルール、型、コンピュータの操作、テーブルの状態をテキストで保存するコードが入っています。12種類のカードゲームと3種類のソリティアは、デッキ、保存、表示文を共有します。描画は `ui/` に分けてあるので、ルールは DOM なしで動きます。ゲームごと、ブラウザー向けの部分ごとにエントリーポイントがあり、ページは使うものだけを読み込みます。テスト、スクリプト、音、デモの場所も含めたファイル構成は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にあります。
 
 <a name="the-name"></a>
 
@@ -614,7 +615,7 @@ That is the whole list so far. Using Toranpu in something? Open an
 [*Add my project*](https://github.com/johnmorrisdotca/toranpu/issues/new?template=add-my-project.md)
 issue and we will add you.
 
-今のところ、利用例は以上です。Toranpu を使っているプロジェクトがあれば、[追加のリクエスト](https://github.com/johnmorrisdotca/toranpu/issues/new?template=add-my-project.md)を送ってください。一覧に加えます。
+今のところ、利用例は以上です。Toranpu を使っているプロジェクトがあれば、[*Add my project* の issue](https://github.com/johnmorrisdotca/toranpu/issues/new?template=add-my-project.md) を作ってください。一覧に加えます。
 
 ### The family / 関連パッケージ
 
@@ -710,6 +711,6 @@ The latest release, 2.18.0, adds French to the games, their words and the comman
 
 ## Licence / ライセンス
 
-[MIT](./LICENSE) © John Morris The card artwork and the sounds that ship are CC0 or public domain: the English pattern's court cards are by Dmitry Fomin, the realistic deck is Byron Knoll's, and the card sounds are from Kenney's Casino Audio. [docs/credits.md](docs/credits.md) says where each came from and when it was checked.
+[MIT](./LICENSE) © John Morris. The card artwork and the sounds that ship are CC0 or public domain: the English pattern's court cards are by Dmitry Fomin, the realistic deck is Byron Knoll's, and the card sounds are from Kenney's Casino Audio. [docs/credits.md](docs/credits.md) says where each came from and when it was checked.
 
-ライセンスは [MIT](./LICENSE) です。著作権者は上記のとおりです。同梱するカードの絵と音は CC0 またはパブリックドメインです。イングリッシュパターンの絵札と写実的な絵柄のデッキは、それぞれ上に記載した作者の作品です。カードの音は上記の Casino Audio から採っています。[docs/credits.md](docs/credits.md) にそれぞれの出典と確認日を載せています。
+ライセンスは [MIT](./LICENSE) です（© John Morris）。同梱するカードの絵と音は CC0 またはパブリックドメインです。イングリッシュパターンの絵札は Dmitry Fomin の作品、写実的な絵柄のデッキは Byron Knoll の作品です。カードの音は Kenney の Casino Audio から採っています。[docs/credits.md](docs/credits.md) にそれぞれの出典と確認日を載せています。

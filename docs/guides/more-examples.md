@@ -5,7 +5,7 @@ order: 16
 description: More short examples to copy, from a single page to a look of your own.
 ---
 
-## 1. The API alone
+## The API alone
 
 ```ts
 import { CARD_GAME_TABLES, fromJSON, newGame, playComputers, rulesFor, toJSON, toText } from "@johnmorrisdotca/toranpu";
@@ -25,7 +25,7 @@ fromJSON(saved)!.kind;                   // "euchre": every move played through 
 toText("euchre", game).split("\n")[0];   // "Euchre for 4, seed 42: North, East, South, West"
 ```
 
-## 2. Plain HTML
+## Plain HTML
 
 ```html
 <p id="status"></p>

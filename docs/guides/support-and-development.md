@@ -86,7 +86,7 @@ pnpm test:cli          # the command line, as a child process
 pnpm test:package      # pack it as npm does, install it and import every entry
 TORANPU_TEST_PORT=8951 pnpm test:demo # Playwright browser tests, screenshots and axe
 pnpm test:frameworks   # the framework examples, built from the packed tarball and played
-pnpm test:readme       # every TypeScript and JavaScript example in this README, type-checked and run
+pnpm test:readme       # every TypeScript and JavaScript example in the README and guides, type-checked and run
 pnpm screenshots:readme  # retake the README's pictures into docs/images (builds the demo first)
 ```
 

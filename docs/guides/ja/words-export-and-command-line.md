@@ -88,7 +88,7 @@ $ toranpu play euchre --seed 42 --json | toranpu check --stdin
 Euchre for 4, seed 42, 330 moves. Over: won by Seat 1, Seat 3.
 ```
 
-ゲームはキーか、3言語のいずれかの名前で探せます（`crazyEights`、`crazy-eights`、`大富豪`、`huit américain`）。表示言語は `--lang`、`LC_ALL`、`LC_MESSAGES`、`LANG`、システムの言語の順で決まります。パイプに渡すとプレーンテキストで出力します。CI では Linux、macOS、Windows で子プロセスとして実行しています。
+ゲームはキーか、3言語のいずれかの名前で探せます（`crazyEights`、`crazy-eights`、`大富豪`、`huit américain`）。表示言語は `--lang`、`LC_ALL`、`LC_MESSAGES`、`LANG`、システムの言語の順で決まります。パイプに渡すとプレーンテキストで出力します。CI では Linux、macOS、Windows で子プロセスとして実行して確かめています。
 
 コードからは、コマンドラインの全機能を1つの純粋関数として呼び出せます。
 

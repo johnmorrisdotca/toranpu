@@ -5,7 +5,7 @@ order: 16
 description: 最小限のページから見た目の変更まで、コピーして使える短い例です。
 ---
 
-## 1. API だけで使う
+## API だけで使う
 
 ```ts
 import { CARD_GAME_TABLES, fromJSON, newGame, playComputers, rulesFor, toJSON, toText } from "@johnmorrisdotca/toranpu";
@@ -25,7 +25,7 @@ fromJSON(saved)!.kind;                   // "euchre": every move played through 
 toText("euchre", game).split("\n")[0];   // "Euchre for 4, seed 42: North, East, South, West"
 ```
 
-## 2. HTML だけで使う
+## HTML だけで使う
 
 ```html
 <p id="status"></p>
@@ -59,7 +59,7 @@ toText("euchre", game).split("\n")[0];   // "Euchre for 4, seed 42: North, East,
 
 ## 最小限のページ
 
-ファイルに保存して開いてください。スクリプト1つとタグ1つで、テーブルを囲んでコンピュータ相手にハーツを遊べます。ページを開いた人には、シードから同じカードが配られます。
+ファイルに保存して開いてください。スクリプト1つとタグ1つで、テーブルを囲んでコンピュータ相手にハーツを遊べます。配り方はシードで決まるので、誰がページを開いても同じカードが配られます。
 
 ```html
 <!doctype html>

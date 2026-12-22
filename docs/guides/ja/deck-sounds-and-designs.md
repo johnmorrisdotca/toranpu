@@ -28,7 +28,7 @@ writeCards(deck);                               // "pvOZziGxjrXCNQoybFwJnDstTEel
 
 ## カードの裏面
 
-関連するカードゲームすべてで使う裏面が、ここにまとまっています。定番の赤、定番の青、ドット入りのインク色の3種類を、各カードと同じ100×140の枠に SVG で描きます。色を変えたり、サイト名を入れたり、自分の絵で作ったりできます（`@johnmorrisdotca/toranpu/card-backs`）。
+このファミリーのすべてのカードゲームで使う裏面を、ここにまとめています。定番の赤、定番の青、ドット入りのインク色の3種類を、各カードと同じ100×140の枠に SVG で描きます。色を変えたり、サイト名を入れたり、自分の絵で作ったりできます（`@johnmorrisdotca/toranpu/card-backs`）。
 
 オプション、属性、すべての例と表は [docs/CARDS.md](../../CARDS.md#card-backs) にあります。
 

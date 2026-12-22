@@ -5,9 +5,9 @@ From [the README's Theming section](../README.md#theming--テーマの設定): t
 ## The demo's table
 
 The demo's table is themed, and is the worked example. It wears the family's
-one stylesheet, [`demo/family.css`](./demo/family.css), which is the same file
+one stylesheet, [`demo/family.css`](../demo/family.css), which is the same file
 byte for byte on every sibling's site (a test holds it to its hash), and one
-of its own for the cards and the table, [`demo/toranpu.css`](./demo/toranpu.css).
+of its own for the cards and the table, [`demo/toranpu.css`](../demo/toranpu.css).
 Every colour and size in both is a CSS custom property on `:root`:
 
 | Property | What it colours or sizes | Light | Dark |

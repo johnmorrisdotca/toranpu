@@ -9,11 +9,11 @@ description: テーマの設定、アクセシビリティ、対応ブラウザ�
 
 ゲーム自体は何も描画しないので、テーブルの見た目は自由に決められます。Toranpu が描くカードの裏面には、下の[描画の設定](#描画の設定)にあるカスタムプロパティが使えます。
 
-実際にテーマを設定した例が、デモのテーブルです。共通のスタイルシート [`demo/family.css`](../../../demo/family.css) と、デモ専用の [`demo/toranpu.css`](../../../demo/toranpu.css) を使います。どちらも色と大きさはすべて `:root` の CSS カスタムプロパティです。[デモのテーブル](../../theming.md#the-demos-table)に、各プロパティのライトとダークでの値と、テーブルを複製して見た目を変える方法を載せています。
+実際にテーマを設定した例が、デモのテーブルです。共通のスタイルシート [`demo/family.css`](../../../demo/family.css) と、デモ専用の [`demo/toranpu.css`](../../../demo/toranpu.css) を使います。どちらのファイルも、色と大きさはすべて `:root` の CSS カスタムプロパティです。[デモのテーブル](../../theming.md#the-demos-table)に、各プロパティのライトとダークでの値と、テーブルを複製して見た目を変える方法を載せています。
 
 ### 描画の設定
 
-裏面と、通常および4色の表面をページに SVG として置くとき、カスタムプロパティを使えます。要素にはさらに、カードの幅、裏返す時間、フォーカスリングを決める3つのプロパティがあります。[docs/theming.md](../../theming.md) に各プロパティと、どこに色が付くか、既定値を載せています。
+裏面と、通常および4色の表面をページに SVG として置くとき、カスタムプロパティを使えます。要素にはさらに、カードの幅、裏返す時間、フォーカスリングを決める3つのプロパティがあります。[docs/theming.md](../../theming.md) に各プロパティと、何の色を決めるか、既定値を載せています。
 
 ## アクセシビリティ
 
@@ -21,7 +21,7 @@ description: テーマの設定、アクセシビリティ、対応ブラウザ�
 
 ## 対応ブラウザーと実行環境
 
-ES2020 モジュールに対応するブラウザーなら動きます。Chrome、Edge、Firefox、Safari は2020年以降のものに対応し、Node 22 以降、Deno、Bun でも動きます。ポリフィルが必要な機能はありません。要素にはカスタム要素と Shadow DOM が必要ですが、現行のブラウザーはすべて対応しています。手札はコンテナークエリーで置き場所に合わせて縮みます（Chrome と Edge 105、Safari 16、Firefox 110 以降。いずれも2022年の版です）。SVG と Web Audio API が動くところなら、描画と音も使えます。デモと要素は Chromium と Safari のエンジンである WebKit で、スマートフォンの画面サイズとタッチ操作を使って検査しています。
+ES2020 モジュールに対応するブラウザーなら動きます。Chrome、Edge、Firefox、Safari は2020年以降のものに対応し、Node 22 以降、Deno、Bun でも動きます。ポリフィルが必要な機能はありません。要素にはカスタム要素と Shadow DOM が必要ですが、現行のブラウザーはすべて対応しています。手札はコンテナークエリーで置き場所に合わせて縮みます（Chrome と Edge 105、Safari 16、Firefox 110 以降。いずれも2022年の版です）。SVG と Web Audio API が動くところなら、描画と音も使えます。デモと要素は Chromium と WebKit（Safari のエンジン）で、スマートフォンの画面サイズとタッチ操作を使って検査しています。
 
 ## 対応言語
 
@@ -53,7 +53,7 @@ pnpm test:cli          # the command line, as a child process
 pnpm test:package      # pack it as npm does, install it and import every entry
 TORANPU_TEST_PORT=8951 pnpm test:demo # Playwright browser tests, screenshots and axe
 pnpm test:frameworks   # the framework examples, built from the packed tarball and played
-pnpm test:readme       # every TypeScript and JavaScript example in this README, type-checked and run
+pnpm test:readme       # every TypeScript and JavaScript example in the README and guides, type-checked and run
 pnpm screenshots:readme  # retake the README's pictures into docs/images (builds the demo first)
 ```
 
