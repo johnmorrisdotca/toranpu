@@ -493,7 +493,7 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
     cliScores: "得点: {scores}",
     pagePitch: "トランプ1組と、コンピューターと遊べる12種類のカードゲームです。ゲームを選んで、1回遊んでみてください。",
     pageName: "「トランプ」は、プレイングカードを指すふだんの日本語です。",
-    pageNameLink: "名前について（英語）",
+    pageNameLink: "名前について",
     pageFoot:
       "配り方はすべてシードで決まるので、シードを伝えれば同じ配り方になります。データはこの端末の外に出ません。",
     pageChoose: "ゲームを選ぶ",
