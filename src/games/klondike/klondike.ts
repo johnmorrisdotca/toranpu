@@ -235,14 +235,13 @@ function lift(column: KlondikeColumn, at: number): { carried: number[]; left: Kl
 }
 
 /**
- * Which card of a column a carry to `to` would take: the one face-up card whose
- * run fits there, or null. A column's face-up cards are a single run, so only
- * one card in it can be one below the target's top, and only its foot can be a King.
+ * The one face-up card in a column whose run can move to `to`. A column's face-up cards form a
+ * single run, so at most one card fits.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param column - The zero-based tableau column.
  * @param to - The destination position or state specified by this API.
- * @returns Which card of a column a carry to `to` would take: the one face-up card whose run fits there, or null. A column's face-up cards are a single run, so only one card in it can be one below the target's top, and only its foot can be a King.
+ * @returns The card, or null.
  *
  * @example
  * ```ts
@@ -277,7 +276,7 @@ function withFoundation(foundation: readonly number[], suit: number, count: numb
 
 /** How many times the waste may still be turned back: passes less one, less those already made.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @returns How many times the waste may still be turned back: passes less one, less those already made.
  *
  * @example
@@ -292,11 +291,12 @@ export function recyclesLeft(table: KlondikeTable): number {
   return table.rules.passes - 1 - table.recycles;
 }
 
-/** The table after a move, or null where the rules refuse it.
+/**
+ * Plays a move. Returns the new table, or null if the move is illegal.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param move - The native move to validate or apply.
- * @returns The table after a move, or null where the rules refuse it.
+ * @returns The new table, or null if the move is illegal.
  *
  * @example
  * ```ts
@@ -361,7 +361,7 @@ export function playKlondike(table: KlondikeTable, move: KlondikeMove): Klondike
 
 /** Whether every card is home.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @returns Whether every card is home.
  *
  * @example
@@ -378,7 +378,7 @@ export function klondikeWon(table: KlondikeTable): boolean {
 
 /** Whether every card on the columns is face up: from here the game plays itself out (`autoFinish`).
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @returns Whether every card on the columns is face up: from here the game plays itself out (`autoFinish`).
  *
  * @example
@@ -393,10 +393,11 @@ export function allFaceUp(table: KlondikeTable): boolean {
   return table.tableau.every((column) => column.down === 0);
 }
 
-/** The foundation a card goes to.
+/**
+ * The foundation for a card.
  *
  * @param card - The packed card number from 0 to 51.
- * @returns The foundation a card goes to.
+ * @returns The foundation.
  *
  * @example
  * ```ts
@@ -415,7 +416,7 @@ export function foundationPileOf(card: number): KlondikePile {
  * list, for a solver and a stuck-game check; a person's move is checked by
  * `playKlondike` alone.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @returns Every move the rules allow from this table, in a fixed order: to the foundations first, then onto the columns, then the stock. The table's own list, for a solver and a stuck-game check; a person's move is checked by `playKlondike` alone.
  *
  * @example

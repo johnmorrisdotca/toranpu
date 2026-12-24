@@ -38,7 +38,7 @@ export type GinView = {
 
 /** The part of the game the seat to play can see, which is all its computer is given.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The part of the game the seat to play can see, which is all its computer is given.
  *
  * @example
@@ -64,7 +64,7 @@ export function ginView(game: GinGame): GinView {
 
 /** The move a computer in the seat to play makes: always one the rules allow.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The move a computer in the seat to play makes: always one the rules allow.
  *
  * @example
@@ -87,11 +87,13 @@ export function ginComputer(game: GinGame): GinMove {
   return offered.some((one) => JSON.stringify(one) === JSON.stringify(move)) ? move : offered[0];
 }
 
-/** Whether the discard would go straight into a meld: the hand with it and its best throw has less deadwood than now.
+/**
+ * Whether taking the discard would use it in a meld: the hand with that card, after the best
+ * discard, has less deadwood than now.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
+ * @param hand - The cards in the hand.
  * @param card - The physical card or card id to read, draw or play.
- * @returns Whether the discard would go straight into a meld: the hand with it and its best throw has less deadwood than now.
+ * @returns True if it would.
  *
  * @example
  * ```ts
@@ -149,14 +151,13 @@ export function chooseThrow(view: GinView): CardId {
 }
 
 /**
- * A player a test can play at random who still ends a hand: a random
- * draw and a random throw, but a knock whenever the card thrown allows one.
- * A player choosing every move uniformly would almost never knock, and hand
- * after hand would run the stock down to a draw with nobody scoring.
+ * A random player for tests that still finishes hands. It draws and discards at random, but always
+ * knocks when a discard allows it. A player that chose every move at random would almost never
+ * knock, so hands would use up the stock and score nothing.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param random - A source of numbers in [0, 1), such as seededRandom(seed).
- * @returns A player a test can play at random who still ends a hand: a random draw and a random throw, but a knock whenever the card thrown allows one. A player choosing every move uniformly would almost never knock, and hand after hand would run the stock down to a draw with nobody scoring.
+ * @returns The move.
  *
  * @example
  * ```ts

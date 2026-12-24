@@ -31,11 +31,11 @@ export const FR: ToranpuStrings = {
   saysSpades:
     "Les partenaires assis face à face annoncent ensemble leurs levées. Le pique est toujours atout.",
   saysEuchre:
-    "Cinq cartes, quatre joueurs en équipes, et les deux valets de même couleur que l'atout (rouge ou noire) sont les plus forts.",
+    "Quatre joueurs en équipes, cinq cartes chacun. Les deux valets de même couleur que l'atout (rouge ou noire) sont les plus forts.",
   saysCribbage:
     "Mettez deux cartes dans le crib, jouez jusqu'à trente et un, puis comptez les quinze, les paires et les suites.",
   saysOhHell:
-    "Annoncez exactement le nombre de levées que vous ferez. Les mains passent d'une carte à sept, et le donneur ne peut pas annoncer un total égal au nombre de levées.",
+    "Annoncez exactement le nombre de levées que vous ferez. Les mains passent d'une carte à sept, et l'annonce du donneur ne peut pas rendre le total égal au nombre de levées.",
   saysCrazyEights:
     "Jouez la même couleur ou la même valeur. Les 8 se jouent sur n'importe quoi et permettent de choisir la couleur suivante.",
   saysGoFish:
@@ -150,7 +150,7 @@ demandé n'a pu être fait (une partie sauvegardée invalide), 2 commande erron�
   cliNoSave:
     "aucune partie sauvegardée à vérifier : indiquez un fichier, ou fournissez-en une avec --stdin",
   cliNotSaved:
-    "ce n'est pas une partie sauvegardée : les règles ne peuvent pas la rejouer jusqu'au bout",
+    "ce n'est pas une partie sauvegardée valide : elle ne peut pas être rejouée selon les règles",
   cliSavedOver: "{game} à {n}, graine {seed}. Coups : {moves}. Terminée. Victoire : {players}.",
   cliSavedGoing: "{game} à {n}, graine {seed}. Coups : {moves}. En cours : à {player} de jouer.",
   cliPlayed: "{game} à {n}, graine {seed}. Coups : {moves}. Victoire : {players}.",
@@ -209,7 +209,7 @@ demandé n'a pu être fait (une partie sauvegardée invalide), 2 commande erron�
   pageLeft: "Restantes : {n}",
   pageKeep: "Conserver cette partie, et en charger une",
   pageKeepNote:
-    "Une partie, c'est sa table, sa graine et ses coups, rien d'autre. Au chargement, chaque coup est rejoué selon les règles, donc une sauvegarde modifiée est refusée.",
+    "Une partie sauvegardée ne contient que sa configuration, sa graine et ses coups. Au chargement, chaque coup est rejoué selon les règles, donc une sauvegarde comportant un coup interdit est refusée.",
   pageAsCode: "Code",
   pageAsJson: "JSON",
   pageAsText: "Texte",
@@ -221,7 +221,7 @@ demandé n'a pu être fait (une partie sauvegardée invalide), 2 commande erron�
   pagePasteHint: "Collez le code ou le JSON d'une partie",
   pageRead: "Charger",
   pageReadBad:
-    "Ce n'est pas une partie sauvegardée : les règles ne peuvent pas la rejouer jusqu'au bout.",
+    "Ce n'est pas une partie sauvegardée valide : elle ne peut pas être rejouée selon les règles.",
   pageApi: "API (en anglais)",
   pageApiIntro:
     "Chaque export de chaque point d'entrée, avec sa signature et son commentaire de documentation. Généré à partir du code source lors de la génération du site.",
@@ -231,7 +231,7 @@ demandé n'a pu être fait (une partie sauvegardée invalide), 2 commande erron�
   pageSound: "Son",
   pageSounds: "Sons de cartes",
   pageSoundsNote:
-    "Des enregistrements de vraies cartes, joués seulement quand une table en demande un. Touchez un son pour l'entendre. Le bouton Son, près de Distribuer, les joue à la table pendant la partie.",
+    "Des enregistrements de vraies cartes, joués seulement quand vous les activez. Touchez un son pour l'entendre. Le bouton Son, près de Distribuer, les joue à la table pendant la partie.",
   pageSoundShuffle: "Mélanger",
   pageSoundDeal: "Distribuer",
   pageSoundFlip: "Retourner",
@@ -260,12 +260,12 @@ demandé n'a pu être fait (une partie sauvegardée invalide), 2 commande erron�
     "Annoncez vos levées\nSuivez la couleur si possible\nLe pique est toujours atout\nAnnonce réussie : 10 par levée\nAnnonce ratée : vous la perdez",
   pageBranding: "Votre propre image de marque",
   pageBrandingNote:
-    "Les dos de cartes d'un site, des faces pour les cartes standard et des cartes qu'aucun jeu ne contient, le tout dessiné et retourné par Toranpu. Ils sont inventés pour cette démo : un jeu de territoires, où chaque carte est un lieu avec un soldat, un cheval ou un canon. Toutes les images sont les nôtres.",
+    "Vos propres dos de cartes, vos propres faces pour les cartes standard et des cartes qu'aucun jeu ne contient, le tout dessiné et retourné par Toranpu. Les exemples ont été créés pour cette démo : un jeu de territoires, où chaque carte montre un lieu avec un soldat, un cheval ou un canon. Toutes les illustrations ont été dessinées pour cette démo.",
   pageBrandingTurn: "Les retourner",
   pageBrandingTerritories:
     "Des cartes qu'aucun jeu ne contient, issues d'un modèle enregistré par la page",
   pageBrandingKings:
-    "Faces des cartes standard : seuls les rois sont les nôtres, les autres sont dessinées en version simple",
+    "Faces des cartes standard : seuls les rois ont une illustration personnalisée; les autres cartes sont en version simple",
   pageBrandingBacks:
     "Dos : des couleurs et un logo, votre propre illustration, une image, ou les couleurs et les mots de la page",
   pageBrandingSlot:
@@ -291,7 +291,7 @@ demandé n'a pu être fait (une partie sauvegardée invalide), 2 commande erron�
   handSquared: "une main de cartes, alignées en pile, {card} sur le dessus",
   pageHide: "Commandes de la main",
   pageHideNote:
-    "Tout ce qu'une main peut faire là où elle se trouve. Retournez-la face cachée, d'un coup ou une carte après l'autre, ou retournez des cartes choisies. Rassemblez-la en un paquet qui ne dit jamais combien de cartes il contient, ou séparez-la à une carte pour la faire ressortir. Triez-la, regroupez-la, mélangez-la, jetez une carte ou échangez-en une, et marquez une carte pour la suivre pendant qu'elle est face cachée.",
+    "Tout ce que vous pouvez faire avec une main de cartes sur la page. Retournez-la face cachée, d'un coup ou une carte après l'autre, ou retournez des cartes choisies. Rassemblez-la en un paquet qui ne dit jamais combien de cartes il contient, ou séparez-la à une carte pour la faire ressortir. Triez-la, regroupez-la, mélangez-la, jetez une carte ou remplacez-en une, et marquez une carte pour la suivre pendant qu'elle est face cachée.",
   pageHideAll: "Face cachée",
   pageHideOneByOne: "Une par une",
   pageShowHand: "Face visible",
@@ -326,14 +326,14 @@ demandé n'a pu être fait (une partie sauvegardée invalide), 2 commande erron�
   pageAnticlockwise: "sens antihoraire",
   pageReveal: "Une main fermée qui s'ouvre d'un toucher",
   pageRevealNote:
-    "La main est alignée en pile, seule sa carte du dessus est visible et les autres sont en partie cachées. Touchez-la pour l'ouvrir en éventail, puis encore pour la refermer.",
+    "Au départ, la main est fermée : la carte du dessus est visible et les autres sont en grande partie cachées. Touchez-la pour l'ouvrir en éventail, puis encore pour la refermer.",
   pageClosed: "Degré de fermeture",
   pileFaceDown: "une pile face cachée, cartes : {n}",
   pileFaceUp: "une pile, {card} sur le dessus, cartes : {n}",
   pileEmpty: "une pile vide",
   pagePiles: "Piles en désordre",
   pagePilesNote:
-    "Une pioche et une défausse, les cartes sous celle du dessus formant une pile, de bien rangée à très désordonnée. La graine garde l'allure d'une pile; piochez une carte et observez seulement le dessus changer.",
+    "Une pioche et une défausse, les cartes sous celle du dessus formant une pile, de bien rangée à très désordonnée. La graine conserve la disposition : quand vous piochez une carte, seul le dessus change.",
   pageMessiness: "Désordre",
   pageTablePanel: "Une table complète sur votre page",
   pageTablePanelNote:
@@ -347,7 +347,7 @@ demandé n'a pu être fait (une partie sauvegardée invalide), 2 commande erron�
     "Ce ne sont pas des cartes. Écrivez-les comme AS KH 10D (et JOKER, RULES ou BLANK), ou avec les codes à une lettre du jeu. Une main contient au plus quatre jokers, deux cartes de règles et deux cartes vierges.",
   pageEmbed: "Intégrer une main",
   pageEmbedNote:
-    "N'importe quelle main de cartes sur n'importe quelle page Web : écrivez-la avec les codes de cartes, choisissez une taille et copiez l'un des deux. L'iframe n'exige aucun script sur votre page; la balise exige une ligne de script.",
+    "N'importe quelle main de cartes sur n'importe quelle page Web : écrivez-la avec les codes de cartes, choisissez une taille et copiez l'un des deux extraits de code. L'iframe n'exige aucun script sur votre page; la balise exige une ligne de script.",
   pageEmbedCards: "Cartes",
   pageEmbedSize: "Taille",
   pageSizeSmall: "Petite",

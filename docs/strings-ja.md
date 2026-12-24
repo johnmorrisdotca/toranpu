@@ -37,15 +37,15 @@ a game; `cli` is the command line; `page` is the demo.
 | `cardStackUpWild` | Wild | ワイルド |
 | `saysHearts` | Avoid hearts and the queen of spades. Pass three cards, follow suit, lowest score wins. | ハートとスペードのクイーンを取らないようにします。3枚を渡し、マストフォローで進め、点の少ない人が勝ちです。 |
 | `saysSpades` | Partners across the table bid tricks together. Spades are always trumps. | 向かい合ったパートナーと組んで、取るトリック数をビッドします。切り札はいつもスペードです。 |
-| `saysEuchre` | Five cards, four players in partnerships, and the jacks of trumps' colour on top. | 手札は5枚。4人が2組に分かれ、切り札と同じ色のジャック2枚がいちばん強い札になります。 |
-| `saysCribbage` | Lay two to the crib, peg to thirty-one, then count fifteens, pairs and runs. | 2枚をクリブに置き、31まで数えながら出し合い、そのあと15・ペア・ランを数えます。 |
-| `saysOhHell` | Bid exactly how many tricks you will take. The hands grow from one card to seven, and the dealer may not make the bids add up. | 取るトリック数をぴったり当てます。手札は1枚から7枚まで増え、ディーラーはビッドの合計をトリック数に合わせられません。 |
+| `saysEuchre` | Five cards each, four players in partnerships. The two jacks of the trump colour are the highest cards. | 手札は5枚。4人が2組に分かれ、切り札と同じ色のジャック2枚がいちばん強い札になります。 |
+| `saysCribbage` | Put two cards in the crib, peg up to thirty-one, then count fifteens, pairs and runs. | 2枚をクリブに置き、31まで数えながら出し合い、そのあと15・ペア・ランを数えます。 |
+| `saysOhHell` | Bid exactly how many tricks you will take. The hands grow from one card to seven, and the dealer's bid may not make the total equal the number of tricks. | 取るトリック数をぴったり当てます。手札は1枚から7枚まで増え、ディーラーはビッドの合計をトリック数に合わせられません。 |
 | `saysCrazyEights` | Match the suit or the rank. Eights are wild and name the next suit. | 同じスートか同じ数字の札を出します。8はいつでも出せて、次のスートを指定できます。 |
 | `saysGoFish` | Ask a player for a rank. Collect books of four. Go fish when they have none. | 相手に数字を聞いて札をもらい、同じ数字4枚のブックを集めます。相手が持っていなければ山から1枚引きます。 |
 | `saysBigTwo` | Beat the cards on the table with singles, pairs, triples or five-card hands. Twos are high. | 場の札より強い札を、1枚・ペア・スリーカード・5枚の役で出します。いちばん強いのは2です。 |
-| `saysPresident` | Shed your cards first to become President. The last out hands over their best cards. | 最初に手札をなくした人が大富豪です。最後になった人は、いちばん強い札を渡します。 |
+| `saysPresident` | Play all your cards first to become President. The last player out gives up their best cards. | 最初に手札をなくした人が大富豪です。最後になった人は、いちばん強い札を渡します。 |
 | `saysGinRummy` | Draw and discard to make sets and runs, then knock when your deadwood is low. | 引いて捨てながらセットとランを作り、デッドウッドが少なくなったらノックします。 |
-| `saysWar` | Both turn the top card and the higher takes both. A tie is war: three face down, one up. Win every card, or hold the most when the turns run out. | 同時に上の札をめくり、大きいほうが2枚とも取ります。同じ数なら「戦争」で、3枚を伏せて4枚目をめくります。全部の札を取るか、ターン数が尽きたとき枚数が多い人の勝ちです。 |
+| `saysWar` | Both players turn their top card, and the higher card takes both. A tie means war: three cards face down, one up. Win every card, or have the most when the turns run out. | 同時に上の札をめくり、大きいほうが2枚とも取ります。同じ数なら「戦争」で、3枚を伏せて4枚目をめくります。全部の札を取るか、ターン数が尽きたとき枚数が多い人の勝ちです。 |
 | `saysStackUp` | Lay cards 1 to 12 in order on four shared piles, from your hand, your stock and your discards. Play your whole stock pile first to win. | 手札、ストック、捨て札を使って、共通の4つの山に1から12まで順に札を積みます。自分のストックの山を最初に出しきった人の勝ちです。 |
 | `suitS` | spades | スペード |
 | `suitH` | hearts | ハート |
@@ -99,21 +99,21 @@ a game; `cli` is the command line; `page` is the demo.
 | `cliUnknown` | unknown option {part} | 不明なオプションです: {part} |
 | `cliNeeds` | {part} needs a value | {part} には値が必要です |
 | `cliTryHelp` | Try `toranpu --help`. | `toranpu --help` をご覧ください。 |
-| `cliNoCommand` | “{part}” is not a command. There are games, deal, play and check | 「{part}」というコマンドはありません。games、deal、play、check があります |
+| `cliNoCommand` | “{part}” is not a command. The commands are games, deal, play and check | 「{part}」というコマンドはありません。games、deal、play、check があります |
 | `cliNoGame` | no game is called “{part}”. `toranpu games` lists them | 「{part}」というゲームはありません。`toranpu games` で一覧を表示します |
 | `cliSeedBad` | --seed takes a whole number from 1 to 2147483647 | --seed は1〜2147483647の整数です |
 | `cliPlayersBad` | {game} is played by {fewest} to {most} | {game}は{fewest}〜{most}人で遊びます |
 | `cliSizeBad` | {game} is played to one of: {sizes} | {game}の長さは次のどれかです: {sizes} |
 | `cliHandsBad` | there are 52 cards: {hands} hands of {each} cannot be dealt | 札は52枚です。{each}枚ずつ{hands}人には配れません |
 | `cliLangBad` | --lang takes en, ja or fr | --lang は en、ja、fr のどれかです |
-| `cliBoth` | --json and --csv are one or the other | --json と --csv は同時に使えません |
+| `cliBoth` | use --json or --csv, not both | --json と --csv は同時に使えません |
 | `cliFresh` | seed {seed} (pass --seed {seed} to repeat this) | シード {seed}（--seed {seed} で同じ結果を再現できます） |
 | `cliGameLine` | {name} ({players} players; {sizes}): {says} | {name}（{players}人、{sizes}）: {says} |
 | `cliHand` | {name}: {cards} | {name}: {cards} |
 | `cliRest` | Left: {cards} | 残り: {cards} |
 | `cliTurned` | Turned up: {cards} | 表にした札: {cards} |
 | `cliNoSave` | there is no saved game to check: name a file, or pipe one in with --stdin | 確かめる保存データがありません。ファイル名を指定するか、--stdin で渡してください |
-| `cliNotSaved` | that is not a saved game: the rules cannot play it out | 保存したゲームではありません。ルールどおりに再現できません |
+| `cliNotSaved` | that is not a valid saved game: it cannot be replayed under the rules | 正しい保存データではありません。ルールどおりに再現できません |
 | `cliSavedOver` | {game} for {n}, seed {seed}, {moves} moves. Over: won by {players}. | {game}（{n}人）、シード {seed}、{moves}手。終了: 勝者は{players} |
 | `cliSavedGoing` | {game} for {n}, seed {seed}, {moves} moves. Not over: {player} to play. | {game}（{n}人）、シード {seed}、{moves}手。進行中: 次は{player}の番です |
 | `cliPlayed` | {game} for {n}, seed {seed}: {moves} moves. Won by {players}. | {game}（{n}人）、シード {seed}: {moves}手。勝者は{players} |
@@ -121,7 +121,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `pagePitch` | A deck of playing cards and twelve card games, each with a computer player. Pick a game and play a hand. | トランプ1組と、コンピューターと遊べる12種類のカードゲームです。ゲームを選んで、1回遊んでみてください。 |
 | `pageName` | Toranpu is the everyday Japanese word for a deck of playing cards. | 「トランプ」は、プレイングカードを指すふだんの日本語です。 |
 | `pageNameLink` | About the name | 名前について |
-| `pageFoot` | Every deal here comes from its seed, so a seed can be shared. Nothing leaves this device. | 配り方はすべてシードで決まるので、シードを伝えれば同じ配り方になります。データはこの端末の外に出ません。 |
+| `pageFoot` | Every deal comes from its seed, so you can share a seed. Nothing leaves this device. | 配り方はすべてシードで決まるので、シードを伝えれば同じ配り方になります。データはこの端末の外に出ません。 |
 | `pageChoose` | Choose a game | ゲームを選ぶ |
 | `pagePlayers` | Players | 人数 |
 | `pageSeed` | Seed | シード |
@@ -168,7 +168,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `pageDeckCode` | The whole deck as one line, a letter a card | 52枚を1行で表したもの（1文字が1枚） |
 | `pageLeft` | Left over: {n} | 残り {n}枚 |
 | `pageKeep` | Keep this game, and read one back | このゲームを保存する、読み込む |
-| `pageKeepNote` | A game is its table, its seed and its moves, and nothing else. Read back, every move is played through the rules again, so a changed save is refused. | ゲームは、卓とシードと手の記録だけでできています。読み込むときは、すべての手をもう一度ルールどおりに進めるので、書き換えられたデータは受け付けません。 |
+| `pageKeepNote` | A saved game contains only the setup, the seed and the moves. Loading it replays every move under the rules, so a save with an illegal move is rejected. | 保存データに入っているのは、卓の設定とシードと手の記録だけです。読み込むときはすべての手をルールどおりに進め直すので、ルール上できない手を含むデータは受け付けません。 |
 | `pageAsCode` | Code | コード |
 | `pageAsJson` | JSON | JSON |
 | `pageAsText` | Text | テキスト |
@@ -179,15 +179,15 @@ a game; `cli` is the command line; `page` is the demo.
 | `pagePaste` | Read a game back | ゲームを読み込む |
 | `pagePasteHint` | Paste a game's code or its JSON | ゲームのコードか JSON を貼り付けます |
 | `pageRead` | Read | 読み込む |
-| `pageReadBad` | That is not a saved game: the rules cannot play it out. | 保存したゲームではありません。ルールどおりに再現できません。 |
+| `pageReadBad` | That is not a valid saved game: it cannot be replayed under the rules. | 正しい保存データではありません。ルールどおりに再現できません。 |
 | `pageApi` | API | API（英語） |
-| `pageApiIntro` | Every export of every entry point, with its signature and its doc comment. Made from the source when the site is built. | すべてのエントリーポイントのすべてのエクスポートを、シグネチャとドキュメントコメント付きで一覧にしています。サイトをビルドするときにソースから作ります。 |
+| `pageApiIntro` | Every export of every entry point, with its signature and doc comment. Generated from the source when the site is built. | すべてのエントリーポイントのすべてのエクスポートを、シグネチャとドキュメントコメント付きで一覧にしています。サイトをビルドするときにソースから作ります。 |
 | `pageBack` | Back to the table | 卓に戻る |
 | `pageDeckSeed` | Deck seed | デッキのシード |
 | `pageToPlay` | {player} to play. | {player}の番です。 |
 | `pageSound` | Sound | 音 |
 | `pageSounds` | Card sounds | カードの音 |
-| `pageSoundsNote` | Recordings of real cards, made only when a table asks for one. Tap a sound to hear it. Sound, by the Deal button, plays them at the table as the game goes. | 本物のカードを録音した音です。卓が求めたときだけ鳴ります。押すと聞けます。「配る」の横の「音」をオンにすると、ゲームの進行に合わせて卓で鳴ります。 |
+| `pageSoundsNote` | Recordings of real cards, played only when you turn them on. Tap a sound to hear it. The Sound button next to Deal plays them at the table during the game. | 本物のカードを録音した音です。鳴るのは自分でオンにしたときだけです。押すと聞けます。「配る」の横の「音」をオンにすると、ゲームの進行に合わせて卓で鳴ります。 |
 | `pageSoundShuffle` | Shuffle | シャッフル |
 | `pageSoundDeal` | Deal | 配る |
 | `pageSoundFlip` | Turn over | めくる |
@@ -212,10 +212,10 @@ a game; `cli` is the command line; `page` is the demo.
 | `rulesSpadesTitle` | SPADES | スペード |
 | `rulesSpades` | Bid the tricks you will take<br>Follow suit if you can<br>Spades are always trumps<br>Make your bid: 10 a trick<br>Fall short: lose your bid | 取るトリック数を宣言<br>同じスートを出す<br>スペードは常に切り札<br>宣言どおり：1トリック10点<br>足りなければ宣言分を失う |
 | `pageBranding` | Your own branding | 独自のブランド |
-| `pageBrandingNote` | A site's own card backs, faces for the standard cards, and cards no deck has, all drawn and turned over by Toranpu. These are invented for this demo: a game of territories, each card a place with a soldier, a horse or a cannon. Every picture is ours. | サイト独自の裏面、標準のカードの表面、デッキにないカードを、すべてトランプが描いてめくります。ここにあるのはこのデモのための架空のカードで、兵士・馬・大砲のどれかが描かれた領地のカードです。絵はすべてこのデモ用に描いたものです。 |
+| `pageBrandingNote` | Your own card backs, your own faces for the standard cards, and cards that no deck has, all drawn and turned over by Toranpu. The examples were made for this demo: a territory game in which each card shows a place with a soldier, a horse or a cannon. All the artwork was drawn for this demo. | サイト独自の裏面、標準のカードの表面、デッキにないカードを、すべて Toranpu が描いてめくります。ここにあるのはこのデモのための架空のカードで、兵士・馬・大砲のどれかが描かれた領地のカードです。絵はすべてこのデモ用に描いたものです。 |
 | `pageBrandingTurn` | Turn them over | 裏返す |
 | `pageBrandingTerritories` | Cards no deck has, from a design the page registered | デッキにないカード（ページで登録したデザイン） |
-| `pageBrandingKings` | Faces for the standard cards: only the kings are ours, and the rest are drawn plain | 標準のカードの表面: キングだけが独自で、ほかは標準のまま描かれます |
+| `pageBrandingKings` | Faces for the standard cards: only the kings use custom art; the rest are plain | 標準のカードの表面: キングだけが独自で、ほかは標準のまま描かれます |
 | `pageBrandingBacks` | Backs: colours and a logo, art of your own, a picture, or the page's colours and words | 裏面: 色とロゴ、自前の絵、画像、ページ指定の色と文字 |
 | `pageBrandingSlot` | A face and a back put into the card, and a face drawn by a function | カードに差し込んだ表面と裏面、関数で描いた表面 |
 | `pageDesigns` | Card designs | カードのデザイン |
@@ -227,7 +227,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `cardFaceDown` | a card, face down | 伏せたカード |
 | `cardMarked` | {card}, marked | {card}（印つき） |
 | `pageOneCard` | One card on any page | どのページにもカードを1枚 |
-| `pageOneCardNote` | A card as an element, in the design and back chosen above: tap it to turn it over. Or as a picture, by its address on this site or as a data URL. | 上で選んだデザインと裏面のカードを、要素として置けます。タップすると裏返ります。このサイト上のアドレスやデータ URL で、画像としても使えます。 |
+| `pageOneCardNote` | A single card element, with the design and back chosen above. Tap it to turn it over. You can also show a card as an image, from its URL on this site or a data URL. | 上で選んだデザインと裏面のカードを、要素として置けます。タップすると裏返ります。このサイト上のアドレスやデータ URL で、画像としても使えます。 |
 | `pageCardPick` | Card | カード |
 | `pageAsElement` | As an element | 要素として |
 | `pageAsPicture` | As a picture | 画像として |
@@ -236,7 +236,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `handScrunched` | a hand of cards, squared up face down | 伏せてまとめた手札 |
 | `handSquared` | a hand of cards, squared up, {card} on top | まとめた手札（いちばん上は{card}） |
 | `pageHide` | Hand controls | 手札の操作 |
-| `pageHideNote` | Everything a hand can do where it lies. Turn it face down, all at once or one card after another, or turn chosen cards over. Gather it into a bundle that never says how many, or part it at one card to bring that card out. Sort it, group it, mix it up, toss a card or swap one, and mark a card to follow it while it is face down. | 手札をその場で動かします。全部いっぺんに、または1枚ずつ伏せたり、選んだカードだけ裏返したりできます。枚数のわからない束にまとめたり、1枚を抜き出して見せたりもできます。並べ替え、まとめ方、混ぜる、捨てる、入れ替える、そして伏せたカードを追えるように印をつけることもできます。 |
+| `pageHideNote` | Everything you can do with a hand on the page. Turn it face down, all at once or one card at a time, or turn over selected cards. Gather it into a bundle that hides the number of cards, or part it to pull one card out. Sort, group or shuffle it, remove or replace a card, and mark a card so you can follow it while it is face down. | 手札をその場で動かします。全部いっぺんに、または1枚ずつ伏せたり、選んだカードだけ裏返したりできます。枚数のわからない束にまとめたり、1枚を抜き出して見せたりもできます。並べ替え、グループ分け、混ぜる、捨てる、入れ替えるといった操作ができ、伏せたカードを追えるように印をつけることもできます。 |
 | `pageHideAll` | Face down | 伏せる |
 | `pageHideOneByOne` | One by one | 1枚ずつ伏せる |
 | `pageShowHand` | Face up | 表にする |
@@ -270,16 +270,16 @@ a game; `cli` is the command line; `page` is the demo.
 | `pageClockwise` | clockwise | 右回り |
 | `pageAnticlockwise` | anticlockwise | 左回り |
 | `pageReveal` | A closed hand that opens with a tap | タップで開く手札 |
-| `pageRevealNote` | The hand lies squared up, only its top card showing and the rest partly hidden. Tap it to open it into a fan, and again to close it. | 手札はそろえて置かれ、いちばん上のカードだけが見え、ほかは一部が隠れています。タップすると扇形に開き、もう一度タップすると閉じます。 |
+| `pageRevealNote` | The hand starts closed, showing the top card, with the others mostly hidden. Tap it to open it into a fan, and tap again to close it. | 手札はそろえて置かれ、いちばん上のカードだけが見え、ほかは一部が隠れています。タップすると扇形に開き、もう一度タップすると閉じます。 |
 | `pageClosed` | How closed | 閉じ具合 |
 | `pileFaceDown` | a pile face down, cards: {n} | 伏せた山（{n}枚） |
 | `pileFaceUp` | a pile, {card} on top, cards: {n} | {n}枚の山、いちばん上は{card} |
 | `pileEmpty` | an empty pile | 空の山 |
 | `pagePiles` | Messy piles | 乱れた山 |
-| `pagePilesNote` | A stock to draw from and a discard pile, the cards under the top one showing as a stack, from neatly squared to very messy. The seed keeps a pile looking the same; draw a card and watch only the top change. | 引くための山札と捨て札です。いちばん上の下にあるカードが重なって見え、きれいにそろった状態からひどく乱れた状態まで選べます。シードが同じなら山はいつも同じ見た目です。1枚引くと、変わるのはいちばん上だけです。 |
+| `pagePilesNote` | A stock and a discard pile. The cards under the top card show as a stack, from neat to very messy. The seed keeps the layout the same, so when you draw a card, only the top changes. | 引くための山札と捨て札です。いちばん上の下にあるカードが重なって見え、きれいにそろった状態からひどく乱れた状態まで選べます。シードが同じなら山はいつも同じ見た目です。1枚引くと、変わるのはいちばん上だけです。 |
 | `pageMessiness` | Messiness | 乱れ具合 |
 | `pageTablePanel` | A whole table on your page | テーブルごとページに |
-| `pageTablePanelNote` | Any of the games, ready to play, in one tag: the seats, your hand, the moves you may make, the stock and the discard, and computers in the other seats. Its cloth follows the patches above, and its cards and its messiness the choices on this page. | どのゲームも1行で遊べる状態で置けます。席、手札、出せる手、山札と捨て札、残りの席はコンピューター。テーブルの色は上の見本、カードと乱れ具合は上の選択に従います。 |
+| `pageTablePanelNote` | Any of the games, ready to play, in one tag: the seats, your hand, your legal moves, the stock and discard piles, and computers in the other seats. The table colour follows the swatches above, and the cards and messiness follow your choices on this page. | どのゲームもタグ1つで、遊べる状態で置けます。席、手札、選べる手、山札と捨て札、残りの席はコンピューター。テーブルの色は上の見本、カードと乱れ具合は上の選択に従います。 |
 | `pageTableGame` | Game | ゲーム |
 | `pagePileSeed` | Pile seed | 山のシード |
 | `pageDrawCard` | Draw a card | 1枚引く |
@@ -287,7 +287,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `embedTurn` | Turn over | 裏返す |
 | `embedBad` | Those are not cards. Write them as AS KH 10D (and JOKER, RULES or BLANK), or in the deck's one-letter codes. A hand holds at most four jokers, two rules cards and two blanks. | カードとして読めません。AS KH 10D のように（JOKER、RULES、BLANK も使えます）、またはデッキの1文字のコードで書いてください。1つの手札にはジョーカー4枚、ルールカード2枚、白紙2枚までです。 |
 | `pageEmbed` | Embed a hand | 手札を埋め込む |
-| `pageEmbedNote` | Any hand of cards on any web page: write it in the card codes, choose a size, and copy one of the two. The iframe needs no script on your page; the tag needs one script line. | どんな手札でも、どのウェブページにも置けます。カードのコードで書き、大きさを選んで、どちらかをコピーしてください。iframe ならページにスクリプトは要りません。タグならスクリプトを1行加えます。 |
+| `pageEmbedNote` | Put a hand of cards on any web page: enter the card ids, choose a size and copy one of the two snippets. The iframe needs no script on your page; the tag needs one script line. | どんな手札でも、どのウェブページにも置けます。カードIDを入力し、大きさを選んで、どちらかをコピーしてください。iframe ならページにスクリプトは要りません。タグならスクリプトを1行加えます。 |
 | `pageEmbedCards` | Cards | カード |
 | `pageEmbedSize` | Size | 大きさ |
 | `pageSizeSmall` | Small | 小 |
@@ -336,10 +336,10 @@ A deck of playing cards and twelve card games, dealt from a seed.
 
 Options:
   -s, --seed <n>       a whole number from 1; the same seed deals the same cards
-  -p, --players <n>    how many sit down (each game's usual number unless said)
-      --size <n>       how long the game lasts, in its own terms (see games)
-  -n, --hands <n>      deal: how many hands (4 unless said)
-  -e, --each <n>       deal: cards to a hand (the whole deck unless said)
+  -p, --players <n>    number of players (default: the game's usual number)
+      --size <n>       length of the game, in the game's own unit (see games)
+  -n, --hands <n>      deal: number of hands (default: 4)
+  -e, --each <n>       deal: cards per hand (default: the whole deck)
       --text           play: print every move in words
   -j, --json           print JSON (format 1)
       --csv            print CSV
@@ -349,9 +349,9 @@ Options:
   -h, --help           this help
   -v, --version        the version
 
-With no seed, one is drawn and named on standard error, so that the run can
-be repeated. Exit codes: 0 done, 1 what was asked for could not be done
-(a saved game that is not one), 2 the command was wrong.
+Without --seed, a random seed is chosen and printed on standard error, so you
+can repeat the run. Exit codes: 0 success, 1 the request failed (for example,
+an invalid saved game), 2 the command line was wrong.
 ```
 
 and in Japanese:

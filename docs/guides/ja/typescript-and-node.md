@@ -28,7 +28,7 @@ console.log(typeof wrong);
 サーバーに DOM は要りません。保存したゲームをルールに沿って読み込み、ルールで認められる手だけを受け付けます。認められない手を渡すと、null が返ります。
 
 ```mjs
-// A server keeps a game as its saved text, and takes a move only if the rules allow it. No DOM, no browser globals.
+// A server stores a game as saved text and accepts only legal moves. No DOM or browser globals.
 import { fromJSON, newGame, rulesFor, toJSON } from "@johnmorrisdotca/toranpu";
 
 const rules = rulesFor("hearts");
@@ -36,6 +36,6 @@ const start = newGame("hearts", { players: ["Aki", "Ben", "Cy", "Dev"], seed: 20
 const move = rules.moves(start)[0];
 const saved = toJSON("hearts", rules.play(start, move));
 const read = fromJSON(saved);
-// The next seat does not hold the cards of that move, so the same move is refused.
+// The next seat does not have the cards for that move, so the same move is rejected.
 console.log(read.kind, read.game.moves.length, rules.play(read.game, move) === null);
 ```

@@ -2,21 +2,21 @@
 title: Engine, views and replay
 section: explanation
 order: 7
-description: See how the rules engines share one shape, how state and deals are reproduced, and how the entry points divide.
+description: How the rules engines share one interface, how state and deals are reproduced, and how the entry points are divided.
 ---
 
-## Each game owns its rules
+## Each game has its own rules
 
-`CARD_GAME_RULES` adapts each native engine to a shared interface; it does not replace the individual algorithms. Phase-specific moves, scores, computer choices and saved-game replay stay with the game. The facade preserves the game and move types selected by the key.
+`CARD_GAME_RULES` gives each engine the same interface, but each game has its own algorithms: its moves in each phase, scoring, computer player and replay. The types of the game and its moves follow from the key.
 
 ## New state and repeatable deals
 
-A legal play creates a new state. Numeric seeds and native deal counters make shuffles repeatable. Saved logs reconstruct through the rules instead of trusting a second copy of the state. Player-visible view helpers supply a seat’s own hand and public observations; the full native game holds more information and should stay with the trusted host in network play.
+Every legal move returns a new state. A numeric seed and a deal number make each shuffle repeatable. A saved game is loaded by replaying its moves, not by trusting a stored copy of the state. The view functions return only a seat’s own hand and public information. The full game object contains every hand, so in network play keep it on a trusted server.
 
-## Separate presentation
+## Separate entry points
 
-SVG designs, backs, element layouts, sound, React and solitaires have named entries. A rules-only application can import one game without mounting a DOM view. Development-only docs tools add no runtime package dependency.
+Card designs, backs, elements, sound, React and the solitaires have their own entry points. If you only need the rules, you can import one game without any DOM code. The documentation tools are development dependencies only.
 
-## Preserve detailed references
+## Reference
 
-[Rules API](../RULES-API.md), [all games](../games.md) and [the public API tables](../API.md) retain the existing detailed descriptions. Namespace reference pages list the members of their named game entry.
+See the [rules API](../RULES-API.md), [all games](../games.md) and [the API tables](../API.md) for details. The reference page of each namespace lists the exports of that game’s entry point.

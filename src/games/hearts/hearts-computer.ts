@@ -43,7 +43,7 @@ export type HeartsView = {
 
 /** The part of the game the seat to play can see, which is all its computer is given.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The part of the game the seat to play can see, which is all its computer is given.
  *
  * @example
@@ -71,7 +71,7 @@ export function heartsView(game: HeartsGame): HeartsView {
 
 /** The move a computer in the seat to play makes: always one the rules allow.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The move a computer in the seat to play makes: always one the rules allow.
  *
  * @example
@@ -113,10 +113,12 @@ function passWorth(card: CardId, hand: readonly CardId[]): number {
   return height * 2 + (count <= 3 ? 30 - count * 5 : 0);
 }
 
-/** The three cards a computer passes from a hand of Hearts: the queen of spades and the high spades that catch her, high hearts, and cards from a short suit.
+/**
+ * Chooses the three cards a computer passes in Hearts: the queen of spades and the higher spades
+ * that can force it to take her, high hearts, and cards from a short suit.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
- * @returns The three cards a computer passes from a hand of Hearts: the queen of spades and the high spades that catch her, high hearts, and cards from a short suit.
+ * @param hand - The cards in the hand.
+ * @returns The three cards.
  *
  * @example
  * ```ts

@@ -53,10 +53,11 @@ export function encodeMove(move: KlondikeMove): string {
   return `${move.from}${move.to}`;
 }
 
-/** A list of moves written as text, one after another with nothing between.
+/**
+ * Encodes a list of moves as one string, with no separators.
  *
  * @param moves - The ordered native moves to replay.
- * @returns A list of moves written as text, one after another with nothing between.
+ * @returns The encoded moves.
  *
  * @example
  * ```ts
@@ -148,15 +149,13 @@ export function dealOf(deck: readonly number[]): string {
 }
 
 /**
- * A game played out from its deal: every table it passed through, the first
- * the deal, or null where the deal is not a deck or a move is one the rules
- * refuse. The one reader of a move list, for the table, a kept run, the
- * check and a finished game's page alike.
+ * Replays a game from its deal. It returns every table state, starting with the deal, or null if
+ * the deal is not a valid deck or a move is illegal. All readers of a move list use this function.
  *
  * @param deal - The deal number or dealing specification.
  * @param rules - The game-specific rules or solver rules.
  * @param moves - The ordered native moves to replay.
- * @returns A game played out from its deal: every table it passed through, the first the deal, or null where the deal is not a deck or a move is one the rules refuse. The one reader of a move list, for the table, a kept run, the check and a finished game's page alike.
+ * @returns The table states, or null.
  *
  * @example
  * ```ts

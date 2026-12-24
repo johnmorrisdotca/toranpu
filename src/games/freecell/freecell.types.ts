@@ -6,7 +6,7 @@
  * objects because the solver makes and compares a great many tables.
  */
 
-/** A game of FreeCell as it stands: the columns, the free cells and the foundations.
+/** The state of a FreeCell game: the columns, the free cells and the foundations.
  *
  * @example
  * ```ts
@@ -59,10 +59,9 @@ export type FreeCellPile =
   | "C";
 
 /**
- * One move: `count` cards carried from one pile to another. Only a column to
- * a column ever carries more than one, and then the cards are the top of the
- * column, in order, and as many as the free cells and empty columns could
- * carry one at a time (`mostCarried`).
+ * One move: `count` cards from one pile to another. Only a move between columns can take more than
+ * one card. They are the top cards of the column, in order, and no more than the free cells and
+ * empty columns would allow you to move one at a time (`mostCarried`).
  *
  * @example
  * ```ts

@@ -9,18 +9,18 @@ import { VERSION } from "./version.ts";
 import { gameName, moveText, namesList } from "./words.ts";
 
 /**
- * A GAME WRITTEN OUT AND READ BACK, whichever of the ten it is: as JSON with
- * a format number, as the short code each game's own `encode` writes, as a
- * record in words for a person, and as CSV for a spreadsheet.
+ * Saving and loading games: as JSON with a format number, as the short code from each game's
+ * `encode`, as readable text and as CSV.
  *
- * What is written is never a hand: it is the table (the game, how long it
- * lasts, the names, which seats a computer plays), the seed and every move.
- * What is read is never trusted: the game is started from its table and seed
- * and every move is played through the rules again, so the answer is exactly
- * the game those moves make, or nothing.
+ * Saved data never contains a hand. It contains the setup (game, length, names and computer seats),
+ * the seed and every move. Loading does not trust the data: it starts the game from the setup and
+ * seed and replays every move under the rules, so you get exactly the game that those moves
+ * produce, or null.
  */
 
-/** The shape of the JSON this package writes. It goes up only when a reader of the old shape would be wrong about the new one.
+/**
+ * The version of the saved JSON format. It changes only when an older reader would misread the new
+ * format.
  *
  * @example
  * ```ts
@@ -94,7 +94,7 @@ const kept = <K extends CardGameKind>(game: GameOf<K>) => game as unknown as Kep
 /** A game as the object `toJSON` writes: its table, its seed and its moves.
  *
  * @param kind - The named card game or sound kind.
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns A game as the object `toJSON` writes: its table, its seed and its moves.
  *
  * @example
@@ -122,7 +122,7 @@ export function savedGame<K extends CardGameKind>(kind: K, game: GameOf<K>): Sav
 /** A game as JSON, two spaces deep, with the format's number first. `fromJSON` reads it back.
  *
  * @param kind - The named card game or sound kind.
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns A game as JSON, two spaces deep, with the format's number first. `fromJSON` reads it back.
  *
  * @example
@@ -137,11 +137,13 @@ export function toJSON<K extends CardGameKind>(kind: K, game: GameOf<K>): string
   return `${JSON.stringify(savedGame(kind, game), null, 2)}\n`;
 }
 
-/** A game as its code: the one line its own rules' `encode` writes. Shorter than the JSON, and what Itsutsu keeps.
+/**
+ * Encodes a game as one line, using the game's own `encode`. It is shorter than the JSON. Itsutsu
+ * stores this form.
  *
  * @param kind - The named card game or sound kind.
- * @param game - The current native game; applying a move returns a new state.
- * @returns A game as its code: the one line its own rules' `encode` writes. Shorter than the JSON, and what Itsutsu keeps.
+ * @param game - The current game. It is not modified.
+ * @returns The encoded game.
  *
  * @example
  * ```ts
@@ -160,14 +162,12 @@ function isKind(value: unknown): value is CardGameKind {
 }
 
 /**
- * A game from text that `toJSON` or `toCode` wrote, whichever game it is.
- * Nothing in it is trusted: every move is played through the rules again, and
- * a move the rules refuse means the text is not a game. Null for text that is
- * not JSON, names no game, is of a later format than this version reads, or
- * cannot be played out.
+ * Reads text written by `toJSON` or `toCode`, for any of the games. It does not trust the data: it
+ * replays every move under the rules. Returns null if the text is not JSON, names no known game,
+ * uses a later format than this version reads, or contains an illegal move.
  *
  * @param text - The notation, encoded state or saved text to read.
- * @returns A game from text that `toJSON` or `toCode` wrote, whichever game it is. Nothing in it is trusted: every move is played through the rules again, and a move the rules refuse means the text is not a game. null for text that is not JSON, names no game, is of a later format than this version reads, or cannot be played out.
+ * @returns The game and its kind, or null.
  *
  * @example
  * ```ts
@@ -215,13 +215,12 @@ export function fromJSON(text: string): ReadGame | null {
 export const fromCode = fromJSON;
 
 /**
- * Every move of a game with the seat that made it, in order, found by playing
- * the game through again from its seed. Null if the moves do not play out,
- * which a game the rules made never does.
+ * Lists every move of a game with the seat that made it, in order, by replaying the game from its
+ * seed.
  *
  * @param kind - The named card game or sound kind.
- * @param game - The current native game; applying a move returns a new state.
- * @returns Every move of a game with the seat that made it, in order, found by playing the game through again from its seed. null if the moves do not play out, which a game the rules made never does.
+ * @param game - The current game. It is not modified.
+ * @returns The moves, or null if they do not replay (which cannot happen for a game made by the rules).
  *
  * @example
  * ```ts
@@ -247,16 +246,14 @@ export function recordOf<K extends CardGameKind>(kind: K, game: GameOf<K>): Reco
 }
 
 /**
- * A game as a record a person can read: a heading, a numbered line a move
- * with who made it, and how it stands. In English unless said.
- *
- * It names every card, the ones passed face down too. It is a record for
- * afterwards, not something to show a player while the game is on.
+ * Formats a game as readable text: a heading, a numbered line for each move with the player who
+ * made it, and the current result. The default language is English. It names every card, including
+ * cards passed face down, so do not show it to players during a game.
  *
  * @param kind - The named card game or sound kind.
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param language - English, Japanese or French for the displayed words.
- * @returns A game as a record a person can read: a heading, a numbered line a move with who made it, and how it stands. In English unless said. It names every card, the ones passed face down too. It is a record for afterwards, not something to show a player while the game is on.
+ * @returns The text.
  *
  * @example
  * ```ts
@@ -318,7 +315,7 @@ function field(text: string): string {
  * as RFC 4180 has it. It is for reading, and is not read back.
  *
  * @param kind - The named card game or sound kind.
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns A game's moves as CSV for a spreadsheet: a header, then a row a move, with its number from 1, the seat from 1 and its player, the kind of move (`play`, `bid`, `pass`…), the cards it names as two-letter ids with spaces between, the move itself as JSON, and the move in English. Lines end CRLF, as RFC 4180 has it. It is for reading, and is not read back.
  *
  * @example

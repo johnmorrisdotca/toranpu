@@ -15,7 +15,9 @@ import type { CrazyEightsGame, CrazyEightsMove } from "./crazy-eights.types.ts";
  * follow and how many cards each player holds, and nothing else.
  */
 
-/** What one seat can see of a game of Crazy Eights: its own hand, the table, and what has been said and shown.
+/**
+ * The part of a game of Crazy Eights that one seat can see: its own hand, the table and everything
+ * public.
  *
  * @example
  * ```ts
@@ -39,7 +41,7 @@ export type CrazyEightsView = {
 
 /** The part of the game the seat to play can see, which is all its computer is given.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The part of the game the seat to play can see, which is all its computer is given.
  *
  * @example
@@ -63,10 +65,12 @@ export function crazyEightsView(game: CrazyEightsGame): CrazyEightsView {
   };
 }
 
-/** The suit this hand holds most of, eights aside; clubs first among equals so the choice is always the same.
+/**
+ * The suit with the most cards in the hand, not counting eights. A tie goes to clubs first, so the
+ * choice is always the same.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
- * @returns The suit this hand holds most of, eights aside; clubs first among equals so the choice is always the same.
+ * @param hand - The cards in the hand.
+ * @returns The suit.
  *
  * @example
  * ```ts
@@ -83,7 +87,7 @@ export function longestSuit(hand: readonly CardId[]): CardSuit {
 
 /** The move a computer in the seat to play makes: always one the rules allow.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The move a computer in the seat to play makes: always one the rules allow.
  *
  * @example

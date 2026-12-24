@@ -5,7 +5,8 @@ import { euchreMoves, euchreWinners, playEuchre, startEuchre } from "./euchre.ts
 import type { EuchreGame, EuchreMove } from "./euchre.types.ts";
 import { euchreComputer } from "./euchre-computer.ts";
 
-/** Euchre, kept as its table, seed and moves (`cardGameCodec`), and everything a table asks of its rules. */
+/**
+ * The Euchre rules, saved as setup, seed and moves (`cardGameCodec`). */
 
 function isEuchreMove(value: unknown): value is EuchreMove {
   if (typeof value !== "object" || value === null) return false;
@@ -20,10 +21,11 @@ function isEuchreMove(value: unknown): value is EuchreMove {
 }
 
 const codec = cardGameCodec<EuchreGame, EuchreMove>("euchre", startEuchre, playEuchre, isEuchreMove);
-/** A game of Euchre as text: its table, its seed and its moves, never a hand.
+/**
+ * Encodes a game of Euchre as text: the setup, the seed and the moves. Hands are not stored.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns A game of Euchre as text: its table, its seed and its moves, never a hand.
+ * @param game - The current game. It is not modified.
+ * @returns The encoded game.
  *
  * @example
  * ```ts
@@ -53,7 +55,8 @@ export const encodeEuchre = codec.encode;
  */
 export const decodeEuchre = codec.decode;
 
-/** Euchre as one `CardGameRules`: everything a table asks of the game.
+/**
+ * The rules of Euchre as a `CardGameRules` object.
  *
  * @example
  * ```ts

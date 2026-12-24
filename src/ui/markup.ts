@@ -46,13 +46,14 @@ export function safeImageUrl(url: unknown): string | null {
 }
 
 /**
- * SVG markup with what could run or fetch taken out: scripts, `foreignObject`, frames, animation elements and
- * styles, every `on…` handler, and any `href` that is not a picture or a `#fragment` of the drawing itself. Anything
- * else is kept as it was written. This is a guard for markup that came from a page's own code, not a sanitiser for
- * strangers' files: never hand it what a visitor typed.
+ * Removes anything that could run code or fetch a resource from SVG markup: scripts,
+ * `foreignObject`, frames, animation elements, styles, every `on…` handler, and any `href` that is
+ * not an image or a `#fragment` of the drawing. The rest is unchanged. Use it for markup from your
+ * own page's code. It is not a sanitizer for untrusted files, so never pass it text that a visitor
+ * typed.
  *
  * @param markup - Untrusted drawing markup to sanitize.
- * @returns SVG markup with what could run or fetch taken out: scripts, `foreignObject`, frames, animation elements and styles, every `on…` handler, and any `href` that is not a picture or a `#fragment` of the drawing itself. Anything else is kept as it was written. This is a guard for markup that came from a page's own code, not a sanitiser for strangers' files: never hand it what a visitor typed.
+ * @returns The cleaned markup.
  *
  * @example
  * ```ts

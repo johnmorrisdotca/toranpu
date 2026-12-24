@@ -72,10 +72,11 @@ export function crazyHandSize(seats: number): number {
   return seats === 2 ? 7 : 5;
 }
 
-/** A hand as a player holds it: eights last, the rest by suit and rank.
+/**
+ * Sorts a hand for display: by suit and rank, eights last.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
- * @returns A hand as a player holds it: eights last, the rest by suit and rank.
+ * @param hand - The cards in the hand.
+ * @returns The sorted hand.
  *
  * @example
  * ```ts
@@ -116,14 +117,17 @@ function dealHand(
   };
 }
 
-/** A new game of Crazy Eights for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table Crazy Eights is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+/**
+ * Starts a game of Crazy Eights, with one player name for each seat. `dealt` is the seed, and
+ * `computers` has one flag for each seat, true for a computer. The third argument is unused.
+ * Returns null if Crazy Eights does not support that number of players or that size.
  *
- * @param size - The game’s length or size, as defined by its table specification.
+ * @param size - The game length, one of the sizes in its table.
  * @param players - The player names in seat order.
  * @param _language - An unused legacy language argument retained for compatibility.
  * @param dealt - The numeric seed used to deal the game.
  * @param computers - Flags by seat: true where a computer controls that seat.
- * @returns A new game of Crazy Eights for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table Crazy Eights is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+ * @returns The new game, or null for an unsupported setup.
  *
  * @example
  * ```ts
@@ -157,7 +161,7 @@ export function startCrazyEights(
 
 /** The card on top of the discard pile.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The card on top of the discard pile.
  *
  * @example
@@ -176,7 +180,7 @@ export function crazyTop(game: CrazyEightsGame): CardId {
 
 /** Whether this card may go on the pile now: an eight always; otherwise the suit to follow or the top card's rank.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param card - The physical card or card id to read, draw or play.
  * @returns Whether this card may go on the pile now: an eight always; otherwise the suit to follow or the top card's rank.
  *
@@ -201,7 +205,7 @@ function canDraw(game: CrazyEightsGame): boolean {
 
 /** The cards the player to move may play now: after drawing, only the card drawn.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The cards the player to move may play now: after drawing, only the card drawn.
  *
  * @example
@@ -229,7 +233,7 @@ export function crazyPlayable(game: CrazyEightsGame): CardId[] {
 
 /** Every move the seat to play may make now; none once the game is over.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns Every move the seat to play may make now; none once the game is over.
  *
  * @example
@@ -309,11 +313,13 @@ function pass(game: CrazyEightsGame, seat: number): CrazyEightsGame | null {
   );
 }
 
-/** The game after that move, with the move added to its record, or null for a move the rules refuse.
+/**
+ * Plays a move. Returns the next game, with the move added to its record, or null if the move is
+ * illegal.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param move - The native move to validate or apply.
- * @returns The game after that move, with the move added to its record, or null for a move the rules refuse.
+ * @returns The next game, or null if the move is illegal.
  *
  * @example
  * ```ts
@@ -341,7 +347,7 @@ export function playCrazyEights(game: CrazyEightsGame, move: CrazyEightsMove): C
 
 /** The highest score wins, once somebody reaches the game's size; level on it shares the win.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The highest score wins, once somebody reaches the game's size; level on it shares the win.
  *
  * @example

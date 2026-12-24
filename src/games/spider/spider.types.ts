@@ -22,7 +22,7 @@
  */
 export type SpiderColumn = { down: number; cards: readonly number[] };
 
-/** A game of Spider as it stands: the columns, the cards still to deal, and the runs sent home.
+/** The state of a Spider game: the columns, the cards still to deal, and the runs sent home.
  *
  * @example
  * ```ts
@@ -44,9 +44,8 @@ export type SpiderTable = {
 };
 
 /**
- * One move: deal a card from the stock onto every column (`deal`), or carry
- * `count` cards from the top of one column onto another. Columns are named
- * `0` to `9`, from the left.
+ * One move: deal a card from the stock onto every column (`deal`), or move `count` cards from the
+ * top of one column to another. Columns are numbered `0` to `9` from the left.
  *
  * @example
  * ```ts

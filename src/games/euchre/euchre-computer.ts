@@ -55,7 +55,7 @@ export type EuchreView = {
 
 /** The part of the game the seat to play can see, which is all its computer is given.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The part of the game the seat to play can see, which is all its computer is given.
  *
  * @example
@@ -85,11 +85,12 @@ export function euchreView(game: EuchreGame): EuchreView {
   };
 }
 
-/** How much a hand is worth with this suit as trumps, roughly in tricks.
+/**
+ * Estimates how many tricks a hand is worth with this suit as trumps.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
+ * @param hand - The cards in the hand.
  * @param trump - The current trump suit.
- * @returns How much a hand is worth with this suit as trumps, roughly in tricks.
+ * @returns The estimate.
  *
  * @example
  * ```ts
@@ -123,7 +124,7 @@ const MAKE = 2.1;
 
 /** The move a computer in the seat to play makes: always one the rules allow.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The move a computer in the seat to play makes: always one the rules allow.
  *
  * @example
@@ -164,11 +165,13 @@ function choose(view: EuchreView): EuchreMove {
   return { play: chooseCard(view) };
 }
 
-/** After picking the turned card up: the lowest card outside trumps, from the shortest suit, never an ace.
+/**
+ * Chooses the discard after the dealer takes the turned card: the lowest card that is not a trump,
+ * from the shortest suit, never an ace.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
+ * @param hand - The cards in the hand.
  * @param trump - The current trump suit.
- * @returns After picking the turned card up: the lowest card outside trumps, from the shortest suit, never an ace.
+ * @returns The card.
  *
  * @example
  * ```ts

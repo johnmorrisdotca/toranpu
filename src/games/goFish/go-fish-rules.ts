@@ -5,7 +5,8 @@ import { goFishMoves, goFishWinners, playGoFish, startGoFish } from "./go-fish.t
 import type { GoFishGame, GoFishMove } from "./go-fish.types.ts";
 import { goFishComputer } from "./go-fish-computer.ts";
 
-/** Go Fish, kept as its table, seed and moves (`cardGameCodec`), and everything a table asks of its rules. */
+/**
+ * The Go Fish rules, saved as setup, seed and moves (`cardGameCodec`). */
 
 function isGoFishMove(value: unknown): value is GoFishMove {
   if (typeof value !== "object" || value === null) return false;
@@ -14,10 +15,11 @@ function isGoFishMove(value: unknown): value is GoFishMove {
 }
 
 const codec = cardGameCodec<GoFishGame, GoFishMove>("goFish", startGoFish, playGoFish, isGoFishMove);
-/** A game of Go Fish as text: its table, its seed and its moves, never a hand.
+/**
+ * Encodes a game of Go Fish as text: the setup, the seed and the moves. Hands are not stored.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns A game of Go Fish as text: its table, its seed and its moves, never a hand.
+ * @param game - The current game. It is not modified.
+ * @returns The encoded game.
  *
  * @example
  * ```ts
@@ -47,7 +49,8 @@ export const encodeGoFish = codec.encode;
  */
 export const decodeGoFish = codec.decode;
 
-/** Go Fish as one `CardGameRules`: everything a table asks of the game.
+/**
+ * The rules of Go Fish as a `CardGameRules` object.
  *
  * @example
  * ```ts

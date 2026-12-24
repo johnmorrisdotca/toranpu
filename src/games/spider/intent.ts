@@ -39,11 +39,13 @@ export function spiderColumnOf(pile: string): number | null {
   return /^[0-9]$/.test(pile) ? Number(pile) : null;
 }
 
-/** The cards a person can take hold of from a spot: a face-up card with the run of its own suit, in order, on top of it.
+/**
+ * The cards a person can pick up from a spot: a face-up card together with the run of its own suit
+ * on top of it.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param spot - The source or destination card location.
- * @returns The cards a person can take hold of from a spot: a face-up card with the run of its own suit, in order, on top of it.
+ * @returns The cards, or an empty list.
  *
  * @example
  * ```ts
@@ -63,7 +65,7 @@ export function spiderLiftable(table: SpiderTable, spot: SpiderSpot): readonly n
 
 /** The move that carries the cards held at `from` onto the column `to`, if the rules allow exactly those cards there.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param from - The source position or source state specified by this API.
  * @param to - The destination position or state specified by this API.
  * @returns The legal run carry, or null when the selected run cannot move onto that column.
@@ -86,13 +88,13 @@ export function spiderMoveFor(table: SpiderTable, from: SpiderSpot, to: string):
 }
 
 /**
- * What a double tap does in Spider, where no card goes home by itself: the run
- * carried to the best column that takes it — one whose top is its own suit,
- * else any card one higher, else an empty column.
+ * The move for a double tap in Spider, which has no automatic moves to a foundation. It moves the
+ * run to the best column: one topped by the same suit, otherwise any card one rank higher,
+ * otherwise an empty column.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param spot - The source or destination card location.
- * @returns A legal carry to the preferred receiving column, or null when no receiving column is available.
+ * @returns The move, or null if no column can take the run.
  *
  * @example
  * ```ts
@@ -116,10 +118,11 @@ export function spiderBestMove(table: SpiderTable, spot: SpiderSpot): SpiderMove
   return best === undefined ? null : spiderMoveFor(table, spot, String(best.to));
 }
 
-/** What a press on the stock does: deal, or nothing while a column is empty or the stock is spent.
+/**
+ * The move for a click or tap on the stock: deal, unless a column is empty or the stock is used up.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
- * @returns The next deal move, or null when a column is empty or the stock is spent.
+ * @param table - The solitaire table. It is not modified.
+ * @returns The move, or null.
  *
  * @example
  * ```ts
@@ -134,12 +137,11 @@ export function spiderDealMove(table: SpiderTable): SpiderMove | null {
 }
 
 /**
- * THE GAME PLAYS ITSELF OUT once every card is dealt and face up: the moves
- * that make the runs left, found by the solver on a small budget, or null
- * while a card is hidden or no way is found — then the player goes on.
+ * AUTO-FINISH. Once every card is dealt and face up, this returns the moves that complete the
+ * remaining runs. It uses the solver with a small budget.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
- * @returns THE GAME PLAYS ITSELF OUT once every card is dealt and face up: the moves that make the runs left, found by the solver on a small budget, or null while a card is hidden or no way is found — then the player goes on.
+ * @param table - The solitaire table. It is not modified.
+ * @returns The moves, or null while a card is hidden or no solution is found.
  *
  * @example
  * ```ts
@@ -156,7 +158,7 @@ export function spiderFinishingMoves(table: SpiderTable): SpiderMove[] | null {
 
 /** Whether nothing can be done but give up: no card can move and the stock cannot deal.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @returns Whether nothing can be done but give up: no card can move and the stock cannot deal.
  *
  * @example

@@ -3,8 +3,8 @@ import type { CardId } from "../card-games.types.ts";
 import type { ClimbMove, ClimbTrick } from "../climbing/climbing.types.ts";
 
 /**
- * A GAME OF BIG TWO: its table and moves (what is kept), and the deal they
- * have reached. `size` is how many deals the game lasts: 1, 3 or 5.
+ * A game of Big Two: the saved setup and moves, and the current deal that they produce. `size` is
+ * the number of deals: 1, 3 or 5.
  *
  * @example
  * ```ts

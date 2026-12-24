@@ -7,7 +7,7 @@ import type { WarGame, WarMove } from "./war.types.ts";
 
 /** The move a computer makes: the only one War has.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The move a computer makes: the only one War has.
  *
  * @example

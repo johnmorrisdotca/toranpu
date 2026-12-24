@@ -33,11 +33,12 @@ import { solveKlondike } from "./solve.ts";
  */
 export type TableSpot = { pile: KlondikePile; index: number };
 
-/** The cards of a pile, bottom first, as the table holds them.
+/**
+ * The cards of a pile, bottom first.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param pile - The pile to inspect or arrange.
- * @returns The cards of a pile, bottom first, as the table holds them.
+ * @returns The cards.
  *
  * @example
  * ```ts
@@ -58,13 +59,12 @@ export function pileCards(table: KlondikeTable, pile: KlondikePile): readonly nu
 }
 
 /**
- * The cards a person can take hold of from a spot, the one held and every one
- * on it, or none: the waste's top card, a foundation's top card, or any
- * face-up card of a column with the run on top of it.
+ * The cards a person can pick up from a spot: the top card of the waste or a foundation, or a
+ * face-up column card together with the run on top of it.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param spot - The source or destination card location.
- * @returns The cards a person can take hold of from a spot, the one held and every one on it, or none: the waste's top card, a foundation's top card, or any face-up card of a column with the run on top of it.
+ * @returns The cards, or an empty list.
  *
  * @example
  * ```ts
@@ -83,15 +83,15 @@ export function liftable(table: KlondikeTable, spot: TableSpot): readonly number
 }
 
 /**
- * The move that carries the cards held at `from` to `to`, if the rules allow
- * exactly those cards there. A column gives up the one run that fits, so the
- * card held must be that run's foot: holding the 7 of a 9-8-7 and letting it
- * go on an 8 carries the 7, never the 9 that happens to fit somewhere.
+ * The move that takes the picked-up cards from `from` to `to`, if the rules allow exactly those
+ * cards there. A column moves only the run that fits, so the card you pick up must be the bottom of
+ * that run: picking up the 7 of 9-8-7 and dropping it on an 8 moves the 7, not another card that
+ * would fit.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param from - The source position or source state specified by this API.
  * @param to - The destination position or state specified by this API.
- * @returns The matching legal carry, or null when exactly the held cards cannot move to that destination.
+ * @returns The move, or null if exactly those cards cannot go there.
  *
  * @example
  * ```ts
@@ -110,7 +110,7 @@ export function moveFor(table: KlondikeTable, from: TableSpot, to: KlondikePile)
 
 /** The move that sends a top card home, if it can go: what a double tap does.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param spot - The source or destination card location.
  * @returns The legal move to a foundation, or null when the selected top card cannot go home.
  *
@@ -128,10 +128,12 @@ export function homeMove(table: KlondikeTable, spot: TableSpot): KlondikeMove | 
   return moveFor(table, spot, foundationPileOf(held[0]));
 }
 
-/** What a press on the stock does: turn it, or turn the waste back over, or nothing once the passes are spent.
+/**
+ * The move for a click or tap on the stock: draw, or recycle the waste, or none when no passes are
+ * left.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
- * @returns The legal stock or recycle move, or null when no stock action is available.
+ * @param table - The solitaire table. It is not modified.
+ * @returns The move, or null.
  *
  * @example
  * ```ts
@@ -147,13 +149,11 @@ export function stockMove(table: KlondikeTable): KlondikeMove | null {
 }
 
 /**
- * THE GAME PLAYS ITSELF OUT once every card on the columns is face up: the
- * moves that bring the rest home, found by the solver on a small budget (a
- * table with nothing hidden is solved in a handful of tables), or null while a
- * card is still face down or no way home is found — then the player goes on.
+ * AUTO-FINISH. Once every column card is face up, this returns the moves that send the remaining
+ * cards to the foundations. It uses the solver with a small budget.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
- * @returns THE GAME PLAYS ITSELF OUT once every card on the columns is face up: the moves that bring the rest home, found by the solver on a small budget (a table with nothing hidden is solved in a handful of tables), or null while a card is still face down or no way home is found — then the player goes on.
+ * @param table - The solitaire table. It is not modified.
+ * @returns The moves, or null while a card is face down or no solution is found.
  *
  * @example
  * ```ts
@@ -169,13 +169,11 @@ export function finishingMoves(table: KlondikeTable): KlondikeMove[] | null {
 }
 
 /**
- * Whether nothing can be done but give up: no card can move anywhere, and the
- * stock can be neither turned nor turned back. With passes left a person may
- * still turn the stock for a card they need, so this is only ever said of the
- * one table where it is certainly true.
+ * Whether the game is certainly stuck: no card can move, and the stock can be neither turned nor
+ * recycled. With passes left, turning the stock may still help, so this returns false.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
- * @returns Whether nothing can be done but give up: no card can move anywhere, and the stock can be neither turned nor turned back. With passes left a person may still turn the stock for a card they need, so this is only ever said of the one table where it is certainly true.
+ * @param table - The solitaire table. It is not modified.
+ * @returns True if the game is stuck.
  *
  * @example
  * ```ts

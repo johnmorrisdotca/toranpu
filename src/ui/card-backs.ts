@@ -67,9 +67,9 @@ export type CardBackOptions = {
   paper?: string;
   /** Words in the middle, such as a site's name or mark ("五つ", "一つ"), in place of the back's own ornament. */
   mark?: string;
-  /** The width to draw at, in pixels; the height is 1.4 times it. Unless said, the drawing has no size and fills what holds it. */
+  /** The width to draw at, in pixels; the height is 1.4 times it. Without it, the drawing fills its container. */
   width?: number;
-  /** What a screen reader says for it. Unless said (or said as ""), the back is decoration and says nothing. */
+  /** What a screen reader says for it. Without it (or with ""), screen readers ignore the back. */
   title?: string;
   /**
    * Your own artwork for the whole back: SVG markup drawn in the 100 by 140 box, over the paper, in place of the lattice and
@@ -88,7 +88,7 @@ export type CardBackOptions = {
    * Over the lattice it sits on a plate of the paper's colour; over your own `art` or `image` it sits as it is.
    */
   logo?: string;
-  /** How wide the logo is drawn, in units of the 100 wide card. Unless said, 34; at most 80. */
+  /** How wide the logo is drawn, in units of the 100 wide card. Default: 34; at most 80. */
   logoSize?: number;
 };
 
@@ -108,9 +108,10 @@ export const CARD_BACK_PROPERTIES = {
 
 const isBack = (name: unknown): name is CardBackName => (CARD_BACKS as readonly unknown[]).includes(name);
 
-/** The backs a page may ask for by name: the package's own, and any the page registered (`registerCardBack`).
+/**
+ * The names of the available backs: the built-in ones and any registered with `registerCardBack`.
  *
- * @returns The backs a page may ask for by name: the package's own, and any the page registered (`registerCardBack`).
+ * @returns The names.
  *
  * @example
  * ```ts
@@ -160,17 +161,15 @@ function marked(cx: number, cy: number, words: string, field: string, paper: str
 }
 
 /**
- * A back as a whole SVG document, 100 by 140. `name` is one of `CARD_BACKS`
- * (an unknown name draws the classic red); the options recolour it, put words
- * in its middle, size it and name it.
- *
- * Drawn into a page, a back takes its colours from the CSS custom properties
- * `--toranpu-back`, `--toranpu-back-ink` and `--toranpu-back-paper` where they
- * are set and no colour is given here; as an image, it keeps its own.
+ * Draws a card back as a complete SVG document, 100 by 140. `name` is one of `CARD_BACKS` or a
+ * registered name; an unknown name draws the classic red. The options change its colours, put text
+ * in the middle, set its size and give it a title. Inline in a page, it takes its colours from the
+ * CSS custom properties `--toranpu-back`, `--toranpu-back-ink` and `--toranpu-back-paper`, if they
+ * are set and no colour option is given. As an image, it keeps its own colours.
  *
  * @param name - The registered card design or card-back name.
  * @param given - Explicit card-back settings to override the defaults.
- * @returns A back as a whole SVG document, 100 by 140. `name` is one of `CARD_BACKS` (an unknown name draws the classic red); the options recolour it, put words in its middle, size it and name it. Drawn into a page, a back takes its colours from the CSS custom properties `--toranpu-back`, `--toranpu-back-ink` and `--toranpu-back-paper` where they are set and no colour is given here; as an image, it keeps its own.
+ * @returns The SVG markup.
  *
  * @example
  * ```ts

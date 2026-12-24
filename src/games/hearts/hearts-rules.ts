@@ -5,7 +5,8 @@ import { heartsMoves, heartsWinners, playHearts, startHearts } from "./hearts.ts
 import type { HeartsGame, HeartsMove } from "./hearts.types.ts";
 import { heartsComputer } from "./hearts-computer.ts";
 
-/** Hearts, kept as its table, seed and moves (`cardGameCodec`), and everything a table asks of its rules. */
+/**
+ * The Hearts rules, saved as setup, seed and moves (`cardGameCodec`). */
 
 function isHeartsMove(value: unknown): value is HeartsMove {
   if (typeof value !== "object" || value === null) return false;
@@ -14,10 +15,11 @@ function isHeartsMove(value: unknown): value is HeartsMove {
 }
 
 const codec = cardGameCodec<HeartsGame, HeartsMove>("hearts", startHearts, playHearts, isHeartsMove);
-/** A game of Hearts as text: its table, its seed and its moves, never a hand.
+/**
+ * Encodes a game of Hearts as text: the setup, the seed and the moves. Hands are not stored.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns A game of Hearts as text: its table, its seed and its moves, never a hand.
+ * @param game - The current game. It is not modified.
+ * @returns The encoded game.
  *
  * @example
  * ```ts
@@ -47,7 +49,8 @@ export const encodeHearts = codec.encode;
  */
 export const decodeHearts = codec.decode;
 
-/** Hearts as one `CardGameRules`: everything a table asks of the game.
+/**
+ * The rules of Hearts as a `CardGameRules` object.
  *
  * @example
  * ```ts

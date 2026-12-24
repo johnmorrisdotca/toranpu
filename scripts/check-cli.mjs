@@ -106,7 +106,7 @@ check("a file that is not there is exit code 1", ["check", `${file}.missing`], {
 check(
   "a game that has been changed is exit code 1",
   ["check", "--stdin"],
-  { code: 1, out: "", err: "toranpu: that is not a saved game: the rules cannot play it out\n" },
+  { code: 1, out: "", err: "toranpu: that is not a valid saved game: it cannot be replayed under the rules\n" },
   { input: saved.out.replace('"seed": 7', '"seed": 8') },
 );
 check("empty standard input is exit code 1", ["check", "--stdin"], { code: 1, out: "" }, { input: "" });

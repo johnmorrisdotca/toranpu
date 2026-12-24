@@ -28,11 +28,11 @@ console.log(game.phase, game.moves.length);
 console.log(next?.phase, next?.moves.length);
 ```
 
-A move may be a pass, a bid or a discard before ordinary card play begins. Ask the native rules for the current choices. `play` returns a new game and leaves the input unchanged; null means the move was refused.
+Before card play begins, a move may be a pass, a bid or a discard. `rules.moves` lists the current choices. `play` returns a new game and does not modify the input. It returns null for an illegal move.
 
 ## Pick an entry
 
-The [main entry](entry:main) offers twelve games by key, shared words and exports. Each game also has its own named entry and a root namespace such as `hearts`. The [deck entry](entry:deck) offers card objects for games of your own. Solitaires have separate entries.
+The [main entry](entry:main) has all twelve games by key, plus the shared translations and save functions. Each game also has its own entry point and a namespace in the main entry, such as `hearts`. The [deck entry](entry:deck) has card objects for your own games. The solitaires have separate entry points.
 
 ## Next steps
 

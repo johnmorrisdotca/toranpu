@@ -43,7 +43,8 @@ export type CardSuit = "C" | "D" | "H" | "S";
  */
 export type CardRank = Rank;
 
-/** Who sits in each seat: the name the set-up gave, and whether a computer plays it.
+/**
+ * The players: the name of each seat, and whether a computer plays it.
  *
  * @example
  * ```ts
@@ -60,18 +61,13 @@ export type CardSeats = {
 };
 
 /**
- * WHAT EVERY CARD GAME'S RULES ANSWER, whatever the game. `S` is a game in
- * progress and `M` one move in it; both are plain data, so a game can be
- * kept, sent or compared as it is.
+ * THE RULES INTERFACE of every card game. `S` is a game in progress and `M` is a move. Both are
+ * plain data, so you can save, send and compare them.
  *
- * Every function is pure: it returns a new game and leaves the one it was
- * given alone.
- *
- * `computer` sees what the player in that seat could see and nothing more:
- * their own hand, the cards on the table and everything said aloud (the moves
- * so far). Each game's computer reads a view built for it (`<game>View`), so
- * a player cannot be beaten by a program that looked at their hand; the tests
- * beside each computer hold that.
+ * - Every function is pure: it returns a new game and does not modify its input.
+ * - `computer` sees only what the player in that seat could see: their own hand, the cards on the
+ *   table and the moves so far. Each game's computer gets its own view (`<game>View`), so it
+ *   cannot look at your hand. Tests check this.
  *
  * @example
  * ```ts
@@ -84,13 +80,11 @@ export type CardSeats = {
  */
 export type CardGameRules<S, M> = {
   /**
-   * A new game for these players (one name a seat) at this size, or null for
-   * a table the game is not offered for. `size` is how long the game lasts in
-   * its own terms (`CARD_GAME_TABLES`). The deal is shuffled from `seed`, so a
-   * seed and the moves make the same game again anywhere; `computers` says,
-   * one a seat, which seats a computer plays. The third argument is unused and
-   * reserved: it keeps the signature of a table of games that are played in a
-   * language (a word game), so these rules sit in such a table unchanged.
+   * Starts a game with one player name for each seat, or returns null if the game does not support
+   * that number of players or that size. `size` is the game length (`CARD_GAME_TABLES`). The deal
+   * is shuffled from `seed`, so the same seed and moves always give the same game. `computers` has
+   * one flag for each seat. The third argument is unused. It is reserved so that these rules fit
+   * the same signature as word games, which are played in a language.
    */
   start: (
     size: number,
@@ -99,28 +93,27 @@ export type CardGameRules<S, M> = {
     seed?: number,
     computers?: readonly boolean[],
   ) => S | null;
-  /** Every move the player to move may make now; none once the game is over. */
+  /** Every legal move for the player whose turn it is. Empty when the game is over. */
   moves: (game: S) => readonly M[];
-  /** The game after that move, or null for a move that may not be made. */
+  /** The game after the move, or null if the move is illegal. */
   play: (game: S, move: M) => S | null;
   over: (game: S) => boolean;
-  /** On a game that is over, every seat that won: more than one for a partnership or a tie. */
+  /** The winning seats of a finished game. A partnership or a tie has more than one. */
   winners: (game: S) => readonly number[];
-  /** The game as text: its table, seed and moves, never a hand (`cardGameCodec`). */
+  /** Encodes the game as text: the setup, seed and moves, but no hands (`cardGameCodec`). */
   encode: (game: S) => string;
-  /** Text read back into the game it records, or null for anything these rules cannot play out again. */
+  /** Decodes a saved game, or returns null if its moves cannot be replayed under these rules. */
   decode: (text: string | null) => S | null;
-  /** The seat to move, or null once the game is over. */
+  /** The seat whose turn it is, or null when the game is over. */
   toPlay: (game: S) => number | null;
-  /** The move a computer in the seat to move makes: always one of `moves(game)`. */
+  /** The computer's move for the current seat. It is always one of `moves(game)`. */
   computer: (game: S) => M;
-  /** Who sits where, and which seats a computer plays. */
+  /** The player names and which seats are computers. */
   seats: (game: S) => CardSeats;
   /**
-   * For a game a player choosing uniformly at random would almost never
-   * finish (Gin Rummy, where random play rarely knocks), a random move a
-   * sensible player might make, for tests and simulations. Always one of
-   * `moves(game)`. Absent where random play ends by itself.
+   * A random but reasonable move, for tests and simulations of games that uniformly random play
+   * would almost never finish (in Gin Rummy, random players rarely knock). It is always one of
+   * `moves(game)`. Games that random play can finish do not define it.
    */
   sensible?: (game: S, random: () => number) => M;
 };

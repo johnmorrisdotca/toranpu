@@ -113,14 +113,17 @@ function newRound(
   return { ...game, ...freshTrick(held.map(sortPresident), owed[0].from), phase: "exchange", out: [], owed, swaps };
 }
 
-/** A new game of President for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table President is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+/**
+ * Starts a game of President, with one player name for each seat. `dealt` is the seed, and
+ * `computers` has one flag for each seat, true for a computer. The third argument is unused.
+ * Returns null if President does not support that number of players or that size.
  *
- * @param size - The game’s length or size, as defined by its table specification.
+ * @param size - The game length, one of the sizes in its table.
  * @param players - The player names in seat order.
  * @param _language - An unused legacy language argument retained for compatibility.
  * @param dealt - The numeric seed used to deal the game.
  * @param computers - Flags by seat: true where a computer controls that seat.
- * @returns A new game of President for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table President is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+ * @returns The new game, or null for an unsupported setup.
  *
  * @example
  * ```ts
@@ -155,7 +158,7 @@ export function startPresident(
 
 /** Whether these cards may be played now by the seat to play: one rank, one to four of it, higher than the table's and as many.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param cards - The cards in their current order.
  * @returns Whether these cards may be played now by the seat to play: one rank, one to four of it, higher than the table's and as many.
  *
@@ -180,7 +183,7 @@ export function presidentMayPlay(game: PresidentGame, cards: readonly CardId[]):
 
 /** Every move the seat to play may make now; none once the game is over.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns Every move the seat to play may make now; none once the game is over.
  *
  * @example
@@ -249,11 +252,13 @@ function climb(game: PresidentGame, seat: number, move: ClimbMove): PresidentGam
   return seatsIn(next).length <= 1 ? endRound(next) : afterTurn(next, seat);
 }
 
-/** The game after that move, with the move added to its record, or null for a move the rules refuse.
+/**
+ * Plays a move. Returns the next game, with the move added to its record, or null if the move is
+ * illegal.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param move - The native move to validate or apply.
- * @returns The game after that move, with the move added to its record, or null for a move the rules refuse.
+ * @returns The next game, or null if the move is illegal.
  *
  * @example
  * ```ts
@@ -280,7 +285,7 @@ export function playPresident(game: PresidentGame, move: PresidentMove): Preside
 
 /** The most points wins; level on the most shares it.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The most points wins; level on the most shares it.
  *
  * @example

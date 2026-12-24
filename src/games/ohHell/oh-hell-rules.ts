@@ -5,7 +5,8 @@ import { ohHellMoves, ohHellWinners, playOhHell, startOhHell } from "./oh-hell.t
 import type { OhHellGame, OhHellMove } from "./oh-hell.types.ts";
 import { ohHellComputer } from "./oh-hell-computer.ts";
 
-/** Oh Hell, kept as its table, seed and moves (`cardGameCodec`), and everything a table asks of its rules. */
+/**
+ * The Oh Hell rules, saved as setup, seed and moves (`cardGameCodec`). */
 
 function isOhHellMove(value: unknown): value is OhHellMove {
   if (typeof value !== "object" || value === null) return false;
@@ -14,10 +15,11 @@ function isOhHellMove(value: unknown): value is OhHellMove {
 }
 
 const codec = cardGameCodec<OhHellGame, OhHellMove>("ohHell", startOhHell, playOhHell, isOhHellMove);
-/** A game of Oh Hell as text: its table, its seed and its moves, never a hand.
+/**
+ * Encodes a game of Oh Hell as text: the setup, the seed and the moves. Hands are not stored.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns A game of Oh Hell as text: its table, its seed and its moves, never a hand.
+ * @param game - The current game. It is not modified.
+ * @returns The encoded game.
  *
  * @example
  * ```ts
@@ -47,7 +49,8 @@ export const encodeOhHell = codec.encode;
  */
 export const decodeOhHell = codec.decode;
 
-/** Oh Hell as one `CardGameRules`: everything a table asks of the game.
+/**
+ * The rules of Oh Hell as a `CardGameRules` object.
  *
  * @example
  * ```ts

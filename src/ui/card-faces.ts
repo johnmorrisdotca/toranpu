@@ -37,7 +37,8 @@ export const CARD_DESIGNS = ["plain", "four-colour", "english", "realistic"] as 
  */
 export type CardDesignName = (typeof CARD_DESIGNS)[number];
 
-/** The two jokers' ids: the red joker and the black. No game here plays with them; a table of your own may.
+/**
+ * The ids of the red and black jokers. No built-in game uses them.
  *
  * @example
  * ```ts
@@ -58,13 +59,13 @@ export const JOKERS = ["RJ", "BJ"] as const;
  * ```
  */
 export type CardFaceOptions = {
-  /** `"plain"` (unless said), `"four-colour"`, a design handed in, such as `ENGLISH_PATTERN`, or the name of a design the page has registered (`registerCardDesign`). */
+  /** `"plain"` (default), `"four-colour"`, a design handed in, such as `ENGLISH_PATTERN`, or the name of a design the page has registered (`registerCardDesign`). */
   design?: "plain" | "four-colour" | CardDesign | (string & {});
-  /** The width to draw at, in pixels; the height is 1.4 times it. Unless said, the drawing fills what holds it. */
+  /** The width to draw at, in pixels; the height is 1.4 times it. Without it, the drawing fills its container. */
   width?: number;
-  /** What a screen reader says. Unless said, the card's name in `language`, "queen of spades". An empty string makes it decoration. */
+  /** What a screen reader says. Default: the card's name in `language`, "queen of spades". An empty string makes it decoration. */
   title?: string;
-  /** The language of the card's name, and of a joker's corner word: `"en"` (unless said), `"ja"` or `"fr"`. */
+  /** The language of the card's name, and of a joker's corner word: `"en"` (default), `"ja"` or `"fr"`. */
   language?: Language;
 };
 
@@ -105,10 +106,9 @@ const RANK_SHOWN: Record<string, string> = { A: "A", T: "10", J: "J", Q: "Q", K:
 const RED = new Set(["H", "D"]);
 
 /**
- * THE EXTRAS OF A REAL DECK, which no game here deals but a hand on a page may hold, as a wild
- * card or for the look of it: the two jokers, the two rules cards a pack is sold with (`R1`,
- * the rules of Hearts; `R2`, of Spades), and a blank (`BL`). A hand holds at most
- * `EXTRA_LIMITS` of each kind (`readHand`).
+ * Extra cards of a real deck, which no built-in game deals: two jokers, two rules cards (`R1` for
+ * Hearts, `R2` for Spades) and a blank (`BL`). A hand can have at most `EXTRA_LIMITS` of each
+ * (`readHand`).
  *
  * @example
  * ```ts
@@ -118,7 +118,9 @@ const RED = new Set(["H", "D"]);
  */
 export const EXTRA_CARDS = ["RJ", "BJ", "R1", "R2", "BL"] as const;
 
-/** The most of each kind of extra one hand holds: four jokers, as some packs have; two rules cards; two blanks.
+/**
+ * The maximum number of each extra card in one hand: four jokers (some packs have four), two rules
+ * cards and two blanks.
  *
  * @example
  * ```ts
@@ -337,7 +339,7 @@ function court(rank: string, suit: CardSuitLetter, ink: string): string {
   ].join("");
 }
 
-/** The design an option names: a design handed in as it is, a registered one by its name, and the two drawn here as their names. */
+/** The design that an option refers to: a design object, a registered name, or a built-in name. */
 export function designOf(design: CardFaceOptions["design"]): "plain" | "four-colour" | CardDesign {
   if (typeof design === "object" && design !== null) return design;
   return registeredDesign(design) ?? (design === "four-colour" ? "four-colour" : "plain");
@@ -361,19 +363,16 @@ function designed(design: CardDesign, card: string, language: Language): string 
 }
 
 /**
- * A card's face as a whole SVG document, 100 by 140: `QS`, `TD`, a joker
- * (`RJ`, `BJ`), a rules card (`R1`, `R2`) or the blank (`BL`). `null` for anything that is not a card. The plain design
- * unless another is asked for; a design handed in that has no drawing for the
- * card draws it plain.
- *
- * Drawn into a page, the plain and four-colour faces take their colours from
- * `--toranpu-card`, `--toranpu-card-ink`, `--toranpu-card-red`,
- * `--toranpu-card-blue` and `--toranpu-card-green` where they are set; as an
- * image they keep their own.
+ * Draws a card face as a complete SVG document, 100 by 140: a card such as `QS` or `TD`, a joker
+ * (`RJ`, `BJ`), a rules card (`R1`, `R2`) or the blank (`BL`). The design is plain unless you
+ * choose another. A card that your design does not include is drawn plain. Inline in a page, the
+ * plain and four-colour faces take their colours from `--toranpu-card`, `--toranpu-card-ink`,
+ * `--toranpu-card-red`, `--toranpu-card-blue` and `--toranpu-card-green`, if set. As an image, they
+ * keep their own colours.
  *
  * @param card - The physical card or card id to read, draw or play.
  * @param options - Options for this call; omitted fields retain their documented defaults.
- * @returns A card's face as a whole SVG document, 100 by 140: `QS`, `TD`, a joker (`RJ`, `BJ`), a rules card (`R1`, `R2`) or the blank (`BL`). `null` for anything that is not a card. The plain design unless another is asked for; a design handed in that has no drawing for the card draws it plain. Drawn into a page, the plain and four-colour faces take their colours from `--toranpu-card`, `--toranpu-card-ink`, `--toranpu-card-red`, `--toranpu-card-blue` and `--toranpu-card-green` where they are set; as an image they keep their own.
+ * @returns The SVG markup, or null for something that is not a card.
  *
  * @example
  * ```ts
@@ -436,14 +435,14 @@ export function cardFaceSvg(card: string, options: CardFaceOptions = {}): string
 }
 
 /**
- * A card's face from artwork of your own: `art` is SVG markup (or a whole `<svg>` document) drawn on the card's paper in
- * a box 100 by 140, or in `box`, fitted to the card's height and centred; a whole `<svg>` is used as it is. It is how a
- * page draws a card no deck has, for one card, with no design registered. `frame: "none"` leaves the paper out for art that
- * fills the card. Scripts, handlers and foreign objects are taken out of the markup.
+ * Draws one card face from your own artwork, without registering a design. `art` is SVG markup,
+ * drawn on the card paper in a 100 by 140 box (or in `box`), scaled to the card height and centred.
+ * A complete `<svg>` document is used as it is. `frame: "none"` omits the paper, for art that fills
+ * the card. Scripts, event handlers and foreign objects are removed from the markup.
  *
  * @param art - SVG markup for the face artwork.
  * @param options - Options for this call; omitted fields retain their documented defaults.
- * @returns A card's face from artwork of your own: `art` is SVG markup (or a whole `<svg>` document) drawn on the card's paper in a box 100 by 140, or in `box`, fitted to the card's height and centred; a whole `<svg>` is used as it is. It is how a page draws a card no deck has, for one card, with no design registered. `frame: "none"` leaves the paper out for art that fills the card. Scripts, handlers and foreign objects are taken out of the markup.
+ * @returns The SVG markup.
  *
  * @example
  * ```ts
@@ -514,13 +513,12 @@ export function faceName(card: string, language: Language = "en", design?: CardD
 }
 
 /**
- * A design by its name, loaded when it is first asked for: `"english"` fetches
- * the English pattern (about 700 kB, 200 kB compressed) only then. `"plain"`
- * and `"four-colour"` are drawn here and need no loading; they give `null`. A
- * design the page registered under the name is given as it is.
+ * Loads a design by name, the first time it is needed. `"english"` fetches the English pattern
+ * (about 695 kB, 165 kB gzipped) and `"realistic"` fetches the realistic design. `"plain"` and
+ * `"four-colour"` are built in and return null. A name registered by the page returns that design.
  *
  * @param name - The registered card design or card-back name.
- * @returns A design by its name, loaded when it is first asked for: `"english"` fetches the English pattern (about 700 kB, 200 kB compressed) only then. `"plain"` and `"four-colour"` are drawn here and need no loading; they give `null`. A design the page registered under the name is given as it is.
+ * @returns The design, or null.
  *
  * @example
  * ```ts

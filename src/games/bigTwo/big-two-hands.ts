@@ -81,10 +81,11 @@ export function bigTwoCard(card: CardId): number {
   return bigTwoRank(card) * 4 + SUIT_ORDER[suitOf(card)];
 }
 
-/** Cards in Big Two's order, lowest first: how a hand is held.
+/**
+ * Sorts cards in Big Two order, lowest first.
  *
  * @param cards - The cards in their current order.
- * @returns Cards in Big Two's order, lowest first: how a hand is held.
+ * @returns The sorted cards.
  *
  * @example
  * ```ts
@@ -158,10 +159,11 @@ export function bigTwoBeats(play: BigTwoValue, table: BigTwoValue): boolean {
 /** A play's key, the same for the same cards in any order. */
 const keyOf = (cards: readonly CardId[]) => sortBigTwo(cards).join(" ");
 
-/** Every play this hand could make, each once, lowest cards first within a kind.
+/**
+ * Lists every play this hand can make, each once, lowest cards first within each kind.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
- * @returns Every play this hand could make, each once, lowest cards first within a kind.
+ * @param hand - The cards in the hand.
+ * @returns The plays.
  *
  * @example
  * ```ts

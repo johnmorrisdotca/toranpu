@@ -14,6 +14,12 @@ All notable changes to this project are written here. The format follows
 ### Changed
 
 - Japanese writes "computer" as コンピューター everywhere, with the long mark, as the sister packages do. 日本語の「コンピューター」の書き方をそろえました。
+- The README, the guides, the reference pages, the demo, the command line help and the package description are in plainer English. Some command line and page messages are worded differently, so update any code that matches on their text. README やガイド、デモなどの英語を、わかりやすく書き直しました。コマンドラインとデモのメッセージは、日本語も一部変えています。メッセージの文字列を比べているコードは、直してください。
+
+### Fixed
+
+- Statements in the docs that did not match the code: the sizes of the bundles and the card designs, the twelve games of the table element, the realistic design missing from several lists, and the browsers the package is built for (ES2022). ドキュメントで、コードと合っていなかった数字や一覧などを直しました。
+- The docs say what loading a saved game checks: it replays every move and rejects an illegal one, but it cannot detect every change. 保存データを読み込むときに何を確かめるかについて、説明を直しました。読み込むときは、すべての手をルールどおりに進め直し、ルール上できない手を含むデータは受け付けません。ただし、書き換えをすべて見つけられるわけではありません。
 
 ## [2.19.0] - 2026-12-22
 

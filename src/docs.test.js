@@ -434,7 +434,7 @@ describe("the README on one card", () => {
   });
 
   it("gives the sizes the element draws, and the elements' custom properties as their stylesheet has them", () => {
-    expect(readme).toContain("`small` (46 pixels wide), `medium` (70, unless said) or `large` (104)");
+    expect(readme).toContain("`small` (46 pixels wide), `medium` (70, the default) or `large` (104)");
     expect(element.ELEMENT_SIZES).toEqual({ small: 46, medium: 70, large: 104 });
     const style = readFileSync("src/ui/card-element.ts", "utf8");
     for (const [property, , fallback] of table("| Custom property | Sizes or times |")) {
@@ -477,9 +477,9 @@ describe("the README on a hand", () => {
   });
 
   it("the gap it gives is the one the hand takes, and the bundle shows as many cards as it says", () => {
-    expect(readme).toContain("`gap` milliseconds apart (110 unless said)");
+    expect(readme).toContain("`gap` milliseconds apart (default 110)");
     expect(readFileSync("src/ui/hand-element.ts", "utf8")).toContain("options.gap ?? 110");
-    expect(readme).toContain("one bundle of three cards whatever the hand");
+    expect(readme).toContain("It always shows three cards, so it does not reveal the hand's size");
     expect(element.BUNDLE_BACKS).toBe(3);
   });
 });
@@ -494,7 +494,7 @@ describe("the README on piles", () => {
     expect(source).toContain('this.#number("messiness", 0.3)');
     expect(source).toContain('this.#number("seed", 1)');
     expect(source).toContain('this.#number("depth", 10)');
-    expect(readme).toContain("unless said, `0.3`");
+    expect(readme).toContain("Default `0.3`");
   });
 
   it("the words a screen reader hears are the package's own", () => {
@@ -720,9 +720,7 @@ describe("the README's tables", () => {
   });
 
   it("the sizes it quotes are about right", () => {
-    expect(readme).toContain(
-      "a game of Hearts to 100 is about six hundred\nmoves and nine thousand characters of code",
-    );
+    expect(readme).toContain("A game of Hearts to 100 is about 600 moves and\n9,000 characters of code.");
   });
 });
 

@@ -32,7 +32,8 @@ export type ClimbPlay = { seat: number; cards: CardId[] };
  */
 export type ClimbMove = { play: CardId[] } | { pass: true };
 
-/** The part of a climbing game's state the trick machinery moves: every climbing game carries these.
+/**
+ * The state that the shared trick logic of climbing games (Big Two and President) uses.
  *
  * @example
  * ```ts

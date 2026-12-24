@@ -3,9 +3,9 @@
 The file-by-file tree of Toranpu's source, from [the README's Architecture section](../README.md#architecture--構成). A test holds this tree to the files under `src/`, so it cannot fall behind the code.
 
 Each game is a folder of its own under `src/games/`: its rules as pure
-functions, its types, its computer player, and the code that keeps a table as
+functions, its types, its computer player, and the code that saves a game as
 text. The twelve card games and three solitaires share the deck, the saving and
-the words. Drawing sits apart under `ui/`, so the rules run with no DOM, and
+the translated strings. The drawing code is separate, under `ui/`, so the rules run without a DOM. Also,
 every game and every browser part is an entry point of its own, so a page
 loads only what it uses.
 
@@ -164,8 +164,8 @@ src/
 └── words.ts
 ```
 
-Tests sit beside the code they test (`*.test.ts`). `bin/` is the few lines
-that hand the command line the real process, `scripts/` builds the demo, the
-sounds, card designs and bilingual documentation, and checks the package as npm packs it, `sounds/`
-holds the recorded sources, `demo/` is the page published on GitHub Pages and
-`e2e/` taps it in real browsers.
+Tests are next to the code they test (`*.test.ts`). `bin/` has the few lines that
+connect the command line to the process. `scripts/` builds the demo, sounds,
+card designs and bilingual documentation, and checks the packed package.
+`sounds/` has the source recordings, `demo/` is the page published on GitHub
+Pages, and `e2e/` tests it in real browsers.

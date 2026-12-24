@@ -43,8 +43,8 @@ export type GoFishEvent =
   | { kind: "book"; seat: number; rank: CardRank };
 
 /**
- * A GAME OF GO FISH: its table and moves (what is kept), and what they make.
- * One deal is the game; `size` is 1.
+ * A game of Go Fish: the saved setup and moves, and the state that they produce. A game is one
+ * deal, and `size` is 1.
  *
  * @example
  * ```ts

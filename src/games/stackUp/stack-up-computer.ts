@@ -61,7 +61,7 @@ function keeping(game: StackUpGame, card: CardId): number {
 
 /** The move a computer makes: the best play it has, or else the card it would miss least, put where it does least harm.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The move a computer makes.
  *
  * @example

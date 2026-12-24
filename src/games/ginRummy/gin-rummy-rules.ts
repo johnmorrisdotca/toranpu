@@ -4,7 +4,8 @@ import { ginComputer, ginSensible } from "./gin-computer.ts";
 import { ginMoves, ginWinners, playGin, startGin } from "./gin-rummy.ts";
 import type { GinGame, GinMove } from "./gin-rummy.types.ts";
 
-/** Gin Rummy, kept as its table, seed and moves (`cardGameCodec`), and everything a table asks of its rules. */
+/**
+ * The Gin Rummy rules, saved as setup, seed and moves (`cardGameCodec`). */
 
 function isGinMove(value: unknown): value is GinMove {
   if (typeof value !== "object" || value === null) return false;
@@ -18,10 +19,11 @@ function isGinMove(value: unknown): value is GinMove {
 }
 
 const codec = cardGameCodec<GinGame, GinMove>("ginRummy", startGin, playGin, isGinMove);
-/** A game of Gin Rummy as text: its table, its seed and its moves, never a hand.
+/**
+ * Encodes a game of Gin Rummy as text: the setup, the seed and the moves. Hands are not stored.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns A game of Gin Rummy as text: its table, its seed and its moves, never a hand.
+ * @param game - The current game. It is not modified.
+ * @returns The encoded game.
  *
  * @example
  * ```ts
@@ -51,7 +53,8 @@ export const encodeGin = codec.encode;
  */
 export const decodeGin = codec.decode;
 
-/** Gin Rummy as one `CardGameRules`: everything a table asks of the game.
+/**
+ * The rules of Gin Rummy as a `CardGameRules` object.
  *
  * @example
  * ```ts

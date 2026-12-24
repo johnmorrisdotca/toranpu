@@ -5,7 +5,8 @@ import { playSpades, spadesMoves, spadesWinners, startSpades } from "./spades.ts
 import type { SpadesGame, SpadesMove } from "./spades.types.ts";
 import { spadesComputer } from "./spades-computer.ts";
 
-/** Spades, kept as its table, seed and moves (`cardGameCodec`), and everything a table asks of its rules. */
+/**
+ * The Spades rules, saved as setup, seed and moves (`cardGameCodec`). */
 
 function isSpadesMove(value: unknown): value is SpadesMove {
   if (typeof value !== "object" || value === null) return false;
@@ -14,10 +15,11 @@ function isSpadesMove(value: unknown): value is SpadesMove {
 }
 
 const codec = cardGameCodec<SpadesGame, SpadesMove>("spades", startSpades, playSpades, isSpadesMove);
-/** A game of Spades as text: its table, its seed and its moves, never a hand.
+/**
+ * Encodes a game of Spades as text: the setup, the seed and the moves. Hands are not stored.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns A game of Spades as text: its table, its seed and its moves, never a hand.
+ * @param game - The current game. It is not modified.
+ * @returns The encoded game.
  *
  * @example
  * ```ts
@@ -47,7 +49,8 @@ export const encodeSpades = codec.encode;
  */
 export const decodeSpades = codec.decode;
 
-/** Spades as one `CardGameRules`: everything a table asks of the game.
+/**
+ * The rules of Spades as a `CardGameRules` object.
  *
  * @example
  * ```ts

@@ -5,10 +5,9 @@ import type { GameOf, MoveOf, NewGameOptions } from "./play.ts";
 import { newGame, rulesFor } from "./play.ts";
 
 /**
- * A card game in React state: the game, the moves the person to play may
- * make, and `play` to make one. Computers take their turns by themselves,
- * one move every `computerDelay` milliseconds, so a person can follow them.
- * Drawing the table is yours: this holds the game and nothing else.
+ * A React hook for a card game. It returns the game, the legal moves of the player whose turn it
+ * is, and `play` to make one. Computers move automatically, one move every `computerDelay`
+ * milliseconds, so that a person can follow. It does not draw anything.
  *
  * ```tsx
  * const table = useCardGame("crazyEights", { players: ["You", "Ann"], computers: [false, true] });
@@ -46,12 +45,14 @@ export type CardGameState<K extends CardGameKind> = {
   restart: (options?: Partial<NewGameOptions>) => void;
 };
 
-/** A card game held in React state. See `CardGameState` for what it hands back; `computerDelay` is the milliseconds a computer waits before each move.
+/**
+ * A React hook that holds a card game in state. `CardGameState` describes the result, and
+ * `computerDelay` is the delay in milliseconds before each computer move.
  *
  * @param kind - The named card game or sound kind.
  * @param options - Options for this call; omitted fields retain their documented defaults.
  * @param computerDelay - Milliseconds between computer turns in the React view.
- * @returns A card game held in React state. See `CardGameState` for what it hands back; `computerDelay` is the milliseconds a computer waits before each move.
+ * @returns The game state and its actions.
  *
  * @example
  * ```ts no-run

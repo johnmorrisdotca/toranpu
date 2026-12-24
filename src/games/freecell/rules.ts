@@ -207,10 +207,11 @@ export function cellAt(pile: FreeCellPile): number {
 export function foundationAt(pile: FreeCellPile): number {
   return (FOUNDATION_PILES as readonly string[]).indexOf(pile);
 }
-/** The foundation a card goes to.
+/**
+ * The foundation for a card.
  *
  * @param card - The packed card number from 0 to 51.
- * @returns The foundation a card goes to.
+ * @returns The foundation.
  *
  * @example
  * ```ts
@@ -246,11 +247,12 @@ export function dealFreeCell(deck: readonly number[], cells: number): FreeCellTa
   return { tableau, cells: Array.from({ length: cells }, () => null), foundation: [0, 0, 0, 0] };
 }
 
-/** Whether `upper` may lie on `lower` in a column: one lower, of the other colour.
+/**
+ * Whether `upper` can go on `lower` in a column: one rank lower and the other colour.
  *
  * @param lower - The inclusive lower bound.
  * @param upper - The inclusive upper bound.
- * @returns Whether `upper` may lie on `lower` in a column: one lower, of the other colour.
+ * @returns True if it can.
  *
  * @example
  * ```ts
@@ -280,10 +282,11 @@ export function fitsFoundation(card: number, foundation: readonly number[]): boo
   return foundation[suitOf(card)] === rankOf(card) - 1;
 }
 
-/** How many cards on top of a column are in order, each on the one under it: the most a single carry could ever take.
+/**
+ * The length of the ordered run on top of a column, which is the most that one move could take.
  *
  * @param column - The column index, or its bottom-to-top cards where an array is accepted.
- * @returns How many cards on top of a column are in order, each on the one under it: the most a single carry could ever take.
+ * @returns The number of cards.
  *
  * @example
  * ```ts
@@ -301,13 +304,12 @@ export function runLength(column: readonly number[]): number {
 }
 
 /**
- * The most cards a carry may take, as though moved one at a time: one more
- * than the empty free cells, doubled for every empty column but the one the
- * cards are going to.
+ * The most cards one move can take, as if they were moved one at a time: (empty free cells + 1),
+ * doubled for each empty column other than the destination.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param toEmptyColumn - Whether the destination tableau column is empty.
- * @returns The most cards a carry may take, as though moved one at a time: one more than the empty free cells, doubled for every empty column but the one the cards are going to.
+ * @returns The number of cards.
  *
  * @example
  * ```ts
@@ -323,11 +325,13 @@ export function mostCarried(table: FreeCellTable, toEmptyColumn: boolean): numbe
   return (freeCells + 1) * 2 ** Math.max(0, emptyColumns);
 }
 
-/** The top card of a pile, or undefined where it holds none (a foundation's top is its suit at its count).
+/**
+ * The top card of a pile, or undefined if the pile is empty. The top of a foundation is the card of
+ * its suit at its current count.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param pile - The pile to inspect or arrange.
- * @returns The top card of a pile, or undefined where it holds none (a foundation's top is its suit at its count).
+ * @returns The card, or undefined.
  *
  * @example
  * ```ts
@@ -349,11 +353,12 @@ function replaced<T>(list: readonly T[], index: number, value: T): T[] {
   return list.map((each, at) => (at === index ? value : each));
 }
 
-/** The table after a move, or null where the rules refuse it.
+/**
+ * Plays a move. Returns the new table, or null if the move is illegal.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param move - The native move to validate or apply.
- * @returns The table after a move, or null where the rules refuse it.
+ * @returns The new table, or null if the move is illegal.
  *
  * @example
  * ```ts
@@ -404,14 +409,13 @@ export function playFreeCell(table: FreeCellTable, move: FreeCellMove): FreeCell
 }
 
 /**
- * How many cards a carry from one column to another takes, where it is not
- * the player's to say: onto a card, the one count whose foot fits it. Into an
- * empty column any count up to the most would do, so none is chosen here.
+ * How many cards a move between columns takes when the player does not choose. Onto a card, only
+ * one count fits. Into an empty column any count up to the maximum is legal, so none is chosen.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param from - The source position or source state specified by this API.
  * @param to - The destination position or state specified by this API.
- * @returns The unique legal carried-card count for a nonempty destination, or null when there is no such count or the destination is empty and the player must choose.
+ * @returns The count, or null if there is no single legal count.
  *
  * @example
  * ```ts
@@ -434,7 +438,7 @@ export function countOnto(table: FreeCellTable, from: FreeCellPile, to: FreeCell
 
 /** Whether every card is home.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @returns Whether every card is home.
  *
  * @example
@@ -451,7 +455,7 @@ export function freeCellWon(table: FreeCellTable): boolean {
 
 /** Every move the rules allow from a table, one of each (the longest run into an empty column), for a stuck-game check.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @returns Every move the rules allow from a table, one of each (the longest run into an empty column), for a stuck-game check.
  *
  * @example

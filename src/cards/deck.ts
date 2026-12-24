@@ -147,10 +147,12 @@ export function cardCode(card: Card): CardCode {
   return CARD_ALPHABET[cardIndex(card)];
 }
 
-/** The card a character names, or null for one that names none — a kept string is read, never trusted.
+/**
+ * Decodes a one-character card code. Returns null if the character is not a card code, so always
+ * check the result when you read saved text.
  *
  * @param code - The encoded card or game state.
- * @returns The card a character names, or null for one that names none — a kept string is read, never trusted.
+ * @returns The card, or null for a character that is not a card code.
  *
  * @example
  * ```ts
@@ -171,12 +173,12 @@ const ID_RANKS = "A23456789TJQK";
 const ID_SUITS = "SHDC";
 
 /**
- * "QS", "TH", "AC": the two-character id card players write, rank then suit,
- * with `T` for the ten. For a game that keys its state by a readable id; a
- * kept deal is written with `cardCode`, one character a card.
+ * Returns the two-character id that card players write: rank, then suit, with `T` for ten ("QS",
+ * "TH", "AC"). Use it in a game that keys its state by a readable id. To store a deal, use
+ * `cardCode`, which is one character a card.
  *
  * @param card - The physical card or card id to read, draw or play.
- * @returns "QS", "TH", "AC": the two-character id card players write, rank then suit, with `T` for the ten. For a game that keys its state by a readable id; a kept deal is written with `cardCode`, one character a card.
+ * @returns The two-character id.
  *
  * @example
  * ```ts
@@ -281,10 +283,11 @@ export function cardShortName(card: Card): string {
   return `${RANK_DISPLAY[card.rank].short}${SUIT_DISPLAY[card.suit].symbol}`;
 }
 
-/** "queen of hearts": the name a screen reader says.
+/**
+ * The card's name as a screen reader says it, such as "queen of hearts".
  *
  * @param card - The physical card or card id to read, draw or play.
- * @returns "queen of hearts": the name a screen reader says.
+ * @returns The card's name.
  *
  * @example
  * ```ts
@@ -299,13 +302,13 @@ export function cardName(card: Card): string {
 }
 
 /**
- * Deal one card at a time round the table, as a dealer does: `hands` hands of
- * `each` cards, dealt from the top (the start of the array), and what is left.
+ * Deals `hands` hands of `each` cards, one card at a time round the table, from the top of the deck
+ * (the start of the array).
  *
  * @param deck - The deck in its current order; the input is left unchanged.
  * @param hands - The hands by seat, or the number of hands where numeric.
  * @param each - The number of cards dealt to each hand.
- * @returns Deal one card at a time round the table, as a dealer does: `hands` hands of `each` cards, dealt from the top (the start of the array), and what is left.
+ * @returns The hands and the remaining cards.
  *
  * @example
  * ```ts
@@ -322,11 +325,13 @@ export function dealRound(deck: readonly Card[], hands: number, each: number): {
   return { hands: dealt, rest: deck.slice(hands * each) };
 }
 
-/** Deal the whole deck round the table: the first hands get one more where it does not divide evenly.
+/**
+ * Deals the whole deck round the table. If it does not divide evenly, the first hands get one card
+ * more.
  *
  * @param deck - The deck in its current order; the input is left unchanged.
  * @param hands - The hands by seat, or the number of hands where numeric.
- * @returns Deal the whole deck round the table: the first hands get one more where it does not divide evenly.
+ * @returns The hands.
  *
  * @example
  * ```ts
@@ -344,11 +349,12 @@ export function dealAll(deck: readonly Card[], hands: number): Card[][] {
   return dealt;
 }
 
-/** Take `count` from the top: what was taken, and what is left.
+/**
+ * Takes `count` cards from the top of the deck.
  *
  * @param deck - The deck in its current order; the input is left unchanged.
  * @param count - The requested number of cards, sounds or layout positions.
- * @returns Take `count` from the top: what was taken, and what is left.
+ * @returns The cards taken and the cards left.
  *
  * @example
  * ```ts

@@ -59,10 +59,9 @@ export type OhHellMove = { bid: number } | { play: CardId };
 export type OhHellDealScore = { cards: number; bids: number[]; tricks: number[]; points: number[] };
 
 /**
- * A GAME OF OH HELL: its table and moves (what is kept, `KeptCardGame`), and
- * everything the moves make. Three or four seats, each for itself. `size` is
- * how many deals: 7 (one card, then two, up to seven) or 13 (up to seven and
- * back down to one).
+ * A game of Oh Hell: the saved setup and moves (`KeptCardGame`), and the state that they produce.
+ * Three or four players, each playing alone. `size` is the number of deals: 7 (hands of one card up
+ * to seven) or 13 (up to seven and back down to one).
  *
  * @example
  * ```ts

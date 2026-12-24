@@ -15,7 +15,9 @@ import type { PresidentGame, PresidentMove } from "./president.types.ts";
  * table, how many cards each player holds, and nothing else.
  */
 
-/** What one seat can see of a game of President: its own hand, the table, and what has been said and shown.
+/**
+ * The part of a game of President that one seat can see: its own hand, the table and everything
+ * public.
  *
  * @example
  * ```ts
@@ -39,7 +41,7 @@ export type PresidentView = {
 
 /** The part of the game the seat to play can see, which is all its computer is given.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The part of the game the seat to play can see, which is all its computer is given.
  *
  * @example
@@ -67,7 +69,7 @@ const heldOf = (hand: readonly CardId[], rank: number) => hand.filter((card) => 
 
 /** The move a computer in the seat to play makes: always one the rules allow.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The move a computer in the seat to play makes: always one the rules allow.
  *
  * @example

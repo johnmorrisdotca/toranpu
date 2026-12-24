@@ -41,14 +41,17 @@ function threeHanded(deck: readonly CardId[]): { hands: CardId[][] } {
   return { hands: hands.map((hand, seat) => (seat === holder ? [...hand, ...stock] : hand)) };
 }
 
-/** A new game of Big Two for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table Big Two is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+/**
+ * Starts a game of Big Two, with one player name for each seat. `dealt` is the seed, and
+ * `computers` has one flag for each seat, true for a computer. The third argument is unused.
+ * Returns null if Big Two does not support that number of players or that size.
  *
- * @param size - The game’s length or size, as defined by its table specification.
+ * @param size - The game length, one of the sizes in its table.
  * @param players - The player names in seat order.
  * @param _language - An unused legacy language argument retained for compatibility.
  * @param dealt - The numeric seed used to deal the game.
  * @param computers - Flags by seat: true where a computer controls that seat.
- * @returns A new game of Big Two for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table Big Two is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+ * @returns The new game, or null for an unsupported setup.
  *
  * @example
  * ```ts
@@ -83,7 +86,7 @@ export function startBigTwo(
 
 /** Whether these cards may be played now by the seat to play.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param cards - The cards in their current order.
  * @returns Whether these cards may be played now by the seat to play.
  *
@@ -111,7 +114,7 @@ export function bigTwoMayPlay(game: BigTwoGame, cards: readonly CardId[]): boole
 
 /** Every move the seat to play may make now; none once the game is over.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns Every move the seat to play may make now; none once the game is over.
  *
  * @example
@@ -132,10 +135,12 @@ export function bigTwoMoves(game: BigTwoGame): ClimbMove[] {
   return game.pile === null ? plays : [...plays, { pass: true }];
 }
 
-/** What a hand left in is charged when somebody goes out: a point a card, double for ten or more, treble for thirteen or more.
+/**
+ * The penalty for the cards left when another player goes out: one point a card, doubled for 10 or
+ * more cards and tripled for 13 or more.
  *
  * @param left - The remaining hand or the first comparison value.
- * @returns What a hand left in is charged when somebody goes out: a point a card, double for ten or more, treble for thirteen or more.
+ * @returns The penalty points.
  *
  * @example
  * ```ts
@@ -156,11 +161,13 @@ function endDeal(game: BigTwoGame, winner: number): BigTwoGame {
   return dealBigTwo({ ...finished, deal: game.deal + 1 });
 }
 
-/** The game after that move, with the move added to its record, or null for a move the rules refuse.
+/**
+ * Plays a move. Returns the next game, with the move added to its record, or null if the move is
+ * illegal.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param move - The native move to validate or apply.
- * @returns The game after that move, with the move added to its record, or null for a move the rules refuse.
+ * @returns The next game, or null if the move is illegal.
  *
  * @example
  * ```ts
@@ -190,7 +197,7 @@ export function playBigTwo(game: BigTwoGame, move: ClimbMove): BigTwoGame | null
 
 /** The fewest penalty points wins; level on the fewest shares it.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The fewest penalty points wins; level on the fewest shares it.
  *
  * @example

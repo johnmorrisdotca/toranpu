@@ -64,10 +64,9 @@ export type SpadesDealScore = {
 };
 
 /**
- * A GAME OF SPADES: its table and moves (what is kept, `KeptCardGame`), and
- * everything the moves make, read again from them whenever the game is.
- * Four seats in two partnerships, sitting across from each other: seats 0 and
- * 2 against 1 and 3. `size` is the score that ends the game: 200, 300 or 500.
+ * A game of Spades: the saved setup and moves (`KeptCardGame`), and the state that is recomputed
+ * from them. Four seats in two partnerships: seats 0 and 2 against seats 1 and 3. `size` is the
+ * score that ends the game: 200, 300 or 500.
  *
  * @example
  * ```ts

@@ -1,4 +1,5 @@
-/** What a game's table offers: how many may sit at it, and how long a game may last.
+/**
+ * The options of a game's setup: the number of players and the game lengths.
  *
  * @example
  * ```ts
@@ -23,23 +24,24 @@ export type CardGameTable = {
 };
 
 /**
- * THE CARD GAMES, and the tables each offers. A card game's "size" is how
- * long the game lasts, in its own terms:
+ * The card games and their setup options. A game's "size" is its length, measured in its own way:
  *
- * - Hearts, three or four: the score that ends it, 50 or 100 (the usual game).
- * - Big Two, two to four: how many deals, 1, 3 or 5, the fewest points winning.
- * - President, three to eight: how many rounds, 3, 5 or 7, the most points winning.
- * - Go Fish, two to six: one deal, played until every book is down.
- * - Crazy Eights, two to seven: the score that wins, 50, 100 or 200.
- * - Spades, four in two partnerships: the score that wins, 200, 300 or 500.
- * - Gin Rummy, two: the score that wins, 50, 100 or 150.
- * - Euchre, four in two partnerships: the score that wins, 5 or 10.
- * - Cribbage, for two: the score that wins, 61 (once round the board) or 121.
- * - Oh Hell, three or four each for themselves: how many deals, 7 (one card up to seven) or 13 (and back down).
- * - War, for two: how many turns of the cards it may last, 25, 50, 100, 200 or 1000, the most cards winning when they run out.
+ * - Hearts (3 or 4 players): the score that ends the game, 50 or 100 (the default).
+ * - Big Two (2 to 4): the number of deals, 1, 3 or 5; fewest points wins.
+ * - President (3 to 8): the number of rounds, 3, 5 or 7; most points wins.
+ * - Go Fish (2 to 6): one deal, played until all books are made.
+ * - Crazy Eights (2 to 7): the winning score, 50, 100 or 200.
+ * - Spades (4, two partnerships): the winning score, 200, 300 or 500.
+ * - Gin Rummy (2): the winning score, 50, 100 or 150.
+ * - Euchre (4, two partnerships): the winning score, 5 or 10.
+ * - Cribbage (2): the winning score, 61 (once round the board) or 121.
+ * - Oh Hell (3 or 4): the number of deals, 7 (hands of one to seven cards) or 13 (up and back
+ *   down).
+ * - War (2): the maximum number of turns, 25, 50, 100, 200 or 1000; most cards wins when the turns
+ *   run out.
+ * - Stack Up (2 to 6): the number of cards in each stock pile, 10, 15 or 20.
  *
- * Every seat may be a person's or a computer's, so a table of one person and
- * three computers is a game of Hearts as much as four people round a phone.
+ * Any seat can be played by a person or a computer.
  *
  * @example
  * ```ts
@@ -109,7 +111,8 @@ export const CARD_GAME_LIST: readonly CardGameKind[] = [
   CARD_GAME_KINDS.stackUp,
 ];
 
-/** How long each game lasts, in its own terms (see above).
+/**
+ * The game lengths offered. Each game measures length in its own way, as described above.
  *
  * @example
  * ```ts

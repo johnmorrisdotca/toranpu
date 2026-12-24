@@ -92,8 +92,8 @@ not published again.
 
 Open an issue with the game, the number of players, the seed and what
 happened. A seed and the moves reproduce any game exactly, so the quickest
-report is the demo's address (it carries the game, the players and the seed)
-or the text from `encode`, with a line on what you expected instead.
+report is the demo's URL (it contains the game, the players and the seed)
+or the text from `encode`, plus a line describing what you expected.
 
 ### Commands and rules
 
@@ -115,58 +115,59 @@ TORANPU_TEST_PORT=8951 pnpm test:demo e2e/site-quality.demo.mjs --project=chromi
 
 トランプの `biome.json` は公開済みの共通設定を継承します。スクリーンショットを更新する場合は、CI と同じ Linux arm64 の Playwright イメージで比較用の PNG を再生成し、変更を確認してください。
 
-Two commands remake what is made from outside material, and are run by hand,
-once, not in CI: `node scripts/sounds-cut.mjs <Audio folder>` then
-`pnpm sounds` remake the card sounds from Kenney's Casino Audio pack (on a
-Mac: it uses `afconvert`), and `node scripts/designs.mjs <folder>` remakes the
-English pattern from Dmitry Fomin's files on Wikimedia Commons, and
-`node scripts/designs-realistic.mjs <folder>` the realistic design from Byron
-Knoll's (both need svgo, installed for the run and not kept). Anything new
-from outside must be CC0 or public domain, read at its source, and named in
-[docs/credits.md](./docs/credits.md) with the date it was checked; a test
-holds each file to that page. Nothing GPL or LGPL.
+Some files are built from third-party material. Run these scripts by hand when
+needed; CI does not run them. `node scripts/sounds-cut.mjs <Audio folder>` and
+then `pnpm sounds` rebuild the card sounds from Kenney's Casino Audio pack
+(macOS only, because it uses `afconvert`). `node scripts/designs.mjs <folder>`
+rebuilds the English pattern from Dmitry Fomin's files on Wikimedia Commons,
+and `node scripts/designs-realistic.mjs <folder>` rebuilds the realistic design
+from Byron Knoll's files. Both need svgo, installed temporarily. New
+third-party material must be CC0 or public domain, checked at its source and
+listed in [docs/credits.md](./docs/credits.md) with the date; a test checks
+each file against that page. No GPL or LGPL material.
 
 - **Keep the rules pure.** Every function takes plain data and returns new
-  plain data, leaving what it was given alone. No classes, no mutation, no
+  plain data without modifying its input. No classes, no mutation, no
   timers, no DOM, no dependencies.
 - **Test the rule you change.** Tests sit beside their source as `*.test.ts`.
-  A rule change needs a test that deals the position it is about.
-- **Check the rule against a source, and say so.** `docs/games.md` says which
-  rules each game is played by, in our own words, with a link. A change to a
+  A rule change needs a test that sets up the relevant position.
+- **Check the rule against a source, and cite it.** `docs/games.md` describes
+  the rules of each game in our own words, with a link. A change to a
   rule changes that page in the same pull request, and `src/docs.test.js`
-  holds its figures to the code. Do not copy a rulebook's text.
+  checks its numbers against the code. Do not copy a rulebook's text.
 - **Never break a seed.** A saved game is its seed and its moves, so
   `seededRandom`, `shuffled` and each game's dealing must deal the same cards
-  for the same seed for ever. `random.test.ts` pins the stream, and
+  for the same seed, permanently. `random.test.ts` pins the stream, and
   [Tane's specification](https://github.com/johnmorrisdotca/tane/blob/main/docs/spec.md)
-  has the vectors it must give.
-- **Never break a save.** A game written by an older version must read back.
-  A new shape of save is a new `format`, and the old one is still read.
+  has the test vectors that the output must match.
+- **Never break a save.** A game saved by an older version must still load. A
+  new save structure needs a new `format` number, and the old one stays
+  supported.
 - **A computer sees only its seat.** Each computer reads a view of the game
   built for it (`heartsView` and so on). Never give one another player's hand.
-- **A new game** answers `CardGameRules`, joins `CARD_GAME_RULES`,
+- **A new game** implements `CardGameRules`, is added to `CARD_GAME_RULES`,
   `CARD_GAME_TABLES` and the entry points, and passes the simulation in
   `cardGames.simulation.test.ts`: computers alone finish every table, every
-  seat can win, the computer beats random play, and a save reads back. It
+  seat can win, the computer beats random play, and a saved game loads. It
   also needs its name and its line in `src/strings.data.ts`, its moves in
   `moveText`, and its section in `docs/games.md`.
-- **Nothing played for stakes.** No bets, chips or payouts: children use the
-  site this was built for.
+- **No gambling.** No bets, chips or payouts: children use the site that
+  Toranpu was built for.
 - **Words go in `src/strings.data.ts`**, in English and Japanese, then
   `pnpm docs:make` to bring `docs/strings-ja.md` up to date. Japanese is plain
   and polite, and uses the words Japanese card players use: トリック, 切り札,
   ビッド, 手札, 山札, 捨て札.
-- **Examples in the README are run by `src/docs.test.js`.** Change a number in
-  one and the other has to follow. The framework examples are the components
-  `scripts/check-frameworks.mjs` builds, to the letter.
+- **`src/docs.test.js` runs the README examples.** If a number changes in the
+  code, update the README too. The framework examples are the components
+  `scripts/check-frameworks.mjs` builds, character for character.
 - **Every export gets a doc comment.** A test fails without one, and the API
   reference on the demo site is made from them (`scripts/api.mjs`).
 - **The demo is tested by playing it.** `e2e/*.demo.mjs` are Playwright tests
-  that open the built demo in Chromium and WebKit, at a phone's width by touch
-  and at a desktop's by mouse, and play each game by tapping. After every flow
-  they check that nothing is wider than the screen, nothing to tap is under
-  44px, and the page complained of nothing. The first time,
-  `pnpm exec playwright install chromium webkit` fetches the browsers.
+  that open the built demo in Chromium and WebKit, at phone width with touch
+  and at desktop width with a mouse, and play each game. After every flow
+  they check that nothing is wider than the screen, no tap target is
+  smaller than 44px, and the page logged no errors. Before the first run,
+  install the browsers with `pnpm exec playwright install chromium webkit`.
 
 ## Documentation site
 

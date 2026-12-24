@@ -36,11 +36,12 @@ import {
  */
 export type FreeCellSpot = { pile: FreeCellPile; index: number };
 
-/** The cards of a pile, bottom first, as the table holds them.
+/**
+ * The cards of a pile, bottom first.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param pile - The pile to inspect or arrange.
- * @returns The cards of a pile, bottom first, as the table holds them.
+ * @returns The cards.
  *
  * @example
  * ```ts
@@ -61,13 +62,12 @@ export function freeCellPileCards(table: FreeCellTable, pile: FreeCellPile): rea
 }
 
 /**
- * The cards a person can take hold of from a spot, the one held and every one
- * on it, or none: a free cell's card, or a column's card with the run in order
- * on top of it. A foundation's cards stay home.
+ * The cards a person can pick up from a spot: the free cell's card, or a column card together with
+ * the ordered run on top of it. Cards on a foundation cannot be picked up.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param spot - The source or destination card location.
- * @returns The cards a person can take hold of from a spot, the one held and every one on it, or none: a free cell's card, or a column's card with the run in order on top of it. A foundation's cards stay home.
+ * @returns The cards, or an empty list.
  *
  * @example
  * ```ts
@@ -87,7 +87,7 @@ export function freeCellLiftable(table: FreeCellTable, spot: FreeCellSpot): read
 
 /** The move that carries the cards held at `from` to `to`, if the rules allow exactly those cards there.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param from - The source position or source state specified by this API.
  * @param to - The destination position or state specified by this API.
  * @returns The matching legal carry, or null when the selected cards cannot move there.
@@ -115,7 +115,7 @@ export function freeCellMoveFor(table: FreeCellTable, from: FreeCellSpot, to: Fr
 
 /** The move that sends a top card home, if it can go: what a double tap does.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param spot - The source or destination card location.
  * @returns The legal foundation move, or null when the selected card cannot go home.
  *
@@ -134,12 +134,11 @@ export function freeCellHomeMove(table: FreeCellTable, spot: FreeCellSpot): Free
 }
 
 /**
- * THE GAME PLAYS ITSELF OUT once nothing is left to decide: when every card
- * still out can go home in turn, the lowest first, the moves that take them
- * there — or null while one cannot, and the player goes on.
+ * AUTO-FINISH. Once every remaining card can go to its foundation in turn, lowest first, this
+ * returns the moves that do it.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
- * @returns THE GAME PLAYS ITSELF OUT once nothing is left to decide: when every card still out can go home in turn, the lowest first, the moves that take them there — or null while one cannot, and the player goes on.
+ * @param table - The solitaire table. It is not modified.
+ * @returns The moves, or null if the game cannot be finished automatically yet.
  *
  * @example
  * ```ts
@@ -168,10 +167,11 @@ export function freeCellFinishingMoves(table: FreeCellTable): FreeCellMove[] | n
   return freeCellWon(now) ? moves : null;
 }
 
-/** Whether nothing can be done but give up: no card can move anywhere.
+/**
+ * Whether the game is stuck: no card can move anywhere.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
- * @returns Whether nothing can be done but give up: no card can move anywhere.
+ * @param table - The solitaire table. It is not modified.
+ * @returns True if the game is stuck.
  *
  * @example
  * ```ts

@@ -1,16 +1,15 @@
 # The twelve games, as Toranpu plays them
 
-Every card game is played a little differently from one table to the next.
-This page says which rules Toranpu plays, in our own words, so that you know
-what your players will meet. Each game links to John McLeod's account of it at
-[pagat.com](https://www.pagat.com), which describes the variations as well;
-where a table often does otherwise, "Tables differ" says so.
+Card game rules vary from group to group. This page describes the rules that
+Toranpu uses, so you know what your players will get. Each game links to John
+McLeod's description at [pagat.com](https://www.pagat.com), which also covers
+variations. Common variations are listed under "Tables differ".
 
 The rules were last checked against those pages on 2026-10-01. A test
-(`src/docs.test.js`) holds the figures on this page to the code.
+(`src/docs.test.js`) checks the numbers on this page against the code.
 
-Throughout: the deal is one card at a time round the table, play goes to the
-left, and "size" is how long a game lasts, which you choose when you start it
+In every game, cards are dealt one at a time round the table and play passes to
+the left. "Size" is the length of the game, which you choose when you start it
 (`CARD_GAME_TABLES`).
 
 ## Hearts
@@ -27,16 +26,16 @@ game, 50 or 100. The lowest score wins.**
 - **The play.** Whoever holds the two of clubs leads it. Follow suit if you
   can; if you cannot, play anything. The highest card of the suit led takes
   the trick, ace high, and its winner leads the next. There are no trumps.
-- **Two restraints.** No heart and no queen of spades may be played to the
-  first trick, unless your hand is nothing else. Hearts may not be led until
+- **Two restrictions.** No heart and no queen of spades may be played to the
+  first trick, unless your hand contains nothing else. Hearts may not be led until
   one has been played ("broken"), unless you hold nothing else.
 - **The score.** Each heart taken is one point and the queen of spades is
-  thirteen: twenty-six in a deal. Take all twenty-six and you have shot the
-  moon: you score nothing and everybody else scores twenty-six.
-- **The end.** When a score reaches the size, the lowest score wins. Players
-  level on the lowest share the win.
+  thirteen: twenty-six in a deal. If you take all twenty-six, you have shot the
+  moon: you score nothing and everyone else scores twenty-six.
+- **The end.** When a score reaches the size, the lowest score wins. Players tied
+  for the lowest score share the win.
 
-**Tables differ** on the pass (some never hold), on whether points may fall on
+**Tables differ** on the pass (some never skip it), on whether points may fall on
 the first trick, on what shooting the moon does (some take twenty-six off the
 shooter instead), and on the jack of diamonds, which some count as minus ten.
 Toranpu plays none of those.
@@ -51,7 +50,7 @@ score that wins, 200, 300 or 500.**
 - **The deal.** Thirteen cards each. The deal passes to the left each time.
 - **The bidding.** From the dealer's left, each player in turn bids once: the
   number of tricks they expect to take, from one to thirteen, or **nil**, which
-  is a promise to take none. A partnership's contract is its two bids added.
+  is a promise to take none. A partnership's contract is the sum of its two bids.
 - **The play.** The dealer's left leads. Follow suit if you can; if you
   cannot, play anything. Spades are trumps: the highest spade takes the trick,
   or else the highest card of the suit led. Spades may not be led until one
@@ -61,10 +60,10 @@ score that wins, 200, 300 or 500.**
   **bag**, and every tenth bag costs a hundred points. A partnership that
   falls short loses ten points for each trick bid.
 - **Nil.** A nil bidder who takes no trick wins a hundred for the
-  partnership; one who takes a trick loses a hundred. Tricks a failed nil took
-  do not count towards the partner's contract, and do count as bags.
-- **The end.** The first partnership to the size wins, or, if one sinks to
-  minus the size, the other does. If the scores are level at that moment,
+  partnership; one who takes a trick loses a hundred. Tricks taken by a failed
+  nil bidder count as bags but not towards the partner's contract.
+- **The end.** The first partnership to the size wins. If one drops to
+  minus the size, the other wins. If the scores are level at that moment,
   another deal is played.
 
 **Tables differ** on blind nil, on passing cards with a nil, and on minimum
@@ -91,14 +90,14 @@ score that wins, 5 or 10.**
   a trump in every way and not as a card of its own suit. Then ace, king,
   queen, ten, nine.
 - **The play.** The dealer's left leads. Follow suit if you can, the left
-  bower being a trump; if you cannot, play anything. The highest trump takes
+  bower counting as a trump; if you cannot, play anything. The highest trump takes
   the trick, or else the highest card of the suit led.
 - **The score.** The partnership that made trumps scores one point for three
   or four tricks and two for all five. If it takes two or fewer it is
   **euchred**, and the other partnership scores two.
 
 **Tables differ** on going alone, which many play and Toranpu does not: all
-four play every hand. Without stick the dealer, a hand that everybody passes
+four play every hand. Without stick the dealer, a hand that everyone passes
 twice is thrown in.
 
 Source: [pagat.com/euchre/euchre.html](https://www.pagat.com/euchre/euchre.html)
@@ -107,19 +106,19 @@ Source: [pagat.com/euchre/euchre.html](https://www.pagat.com/euchre/euchre.html)
 
 **Two players. Size: the score that wins, 61 or 121. Six-card cribbage.**
 
-- **The deal.** Six cards each. Each player lays two away, face down, to the
+- **The deal.** Six cards each. Each player puts two cards face down into the
   **crib**, which belongs to the dealer. Then the top of the pack is turned as
   the **starter**. If it is a jack, the dealer scores two ("his heels"). The
   deal alternates.
-- **The pegging.** The non-dealer plays first. The players lay their cards in
-  turn, adding up their values (an ace is one, a court card ten), and the
-  count may not pass thirty-one. A player who cannot play says "go", and the
+- **The pegging.** The non-dealer plays first. The players take turns to play
+  cards, adding up their values (an ace is one, a court card ten). The count
+  may not pass thirty-one. A player who cannot play says "go", and the
   other plays on while they can. The last to play scores one for the go, or
-  two if the count is exactly thirty-one, and the count starts again from
-  nought. The last card of all scores one.
+  two if the count is exactly thirty-one. The count then starts again from
+  zero. The last card of all scores one.
 - **Pegging scores.** Making the count fifteen scores two. Matching the rank
-  of the card before scores two for a pair, six for three alike and twelve for
-  four. Cards that make a run of three or more, in any order, score a point a
+  of the previous card scores two for a pair, six for three of a kind and twelve
+  for four. Cards that make a run of three or more, in any order, score a point a
   card.
 - **The show.** Each hand of four is counted with the starter as a fifth
   card: two for every combination that adds to fifteen, two for every pair, a
@@ -128,8 +127,8 @@ Source: [pagat.com/euchre/euchre.html](https://www.pagat.com/euchre/euchre.html)
   suit ("his nobs"). The non-dealer counts first, then the dealer, then the
   dealer counts the crib. The crib scores a flush only when all five cards are
   one suit.
-- **The end.** The first to the size wins, at the moment they reach it, in
-  the pegging or in the show.
+- **The end.** The first player to reach the size wins immediately, whether
+  during pegging or the show.
 
 **Tables differ** on muggins (taking points an opponent missed) and on
 skunks; Toranpu counts every hand itself and plays neither.
@@ -148,8 +147,8 @@ Source: [pagat.com/adders/crib6.html](https://www.pagat.com/adders/crib6.html)
   trumps.
 - **The bidding.** From the dealer's left, each player bids how many tricks
   they will take, from none to all of them. The dealer bids last, and may not
-  make the bid that would bring the bids to the number of tricks there are
-  ("the hook"): somebody has to miss.
+  make a bid that would make the total bids equal the number of tricks
+  ("the hook"), so at least one player must miss.
 - **The play.** The dealer's left leads. Follow suit if you can; if you
   cannot, play anything. The highest trump takes the trick, or else the
   highest card of the suit led, ace high.
@@ -159,7 +158,7 @@ Source: [pagat.com/adders/crib6.html](https://www.pagat.com/adders/crib6.html)
   it share the win.
 
 **Tables differ** on almost everything here: how many cards, whether the hook
-is played, and the scoring, of which this is the simplest.
+is played, and the scoring. This is the simplest scoring.
 
 Source: [pagat.com/exact/ohhell.html](https://www.pagat.com/exact/ohhell.html)
 
@@ -185,9 +184,9 @@ Source: [pagat.com/exact/ohhell.html](https://www.pagat.com/exact/ohhell.html)
   passes, and if every player passes in turn the hand is **blocked**.
 - **The score.** The first player out wins the hand and scores for the cards
   the others still hold: fifty for an eight, ten for a king, queen or jack,
-  one for an ace, and the number for the rest. A blocked hand goes to
-  whoever holds the fewest points, who scores what the others hold; players
-  level on the fewest each score it.
+  one for an ace, and the number for the rest. A blocked hand is won by the
+  player holding the fewest points, who scores what the others hold. If players
+  tie for fewest, each of them scores it.
 - **The end.** The first to the size wins.
 
 **Tables differ** on drawing (some draw until they can play) and on cards with
@@ -204,7 +203,7 @@ books wins.**
 - **The deal.** Seven cards each for two or three players, five each for
   four or more. The rest is the pond, face down.
 - **Asking.** On your turn, ask one other player for a rank that you hold at
-  least one card of. If they have any, they hand over every one, and you ask
+  least one card of. If they have any, they give you all of them, and you ask
   again, the same player or another.
 - **Go fish.** If they have none, you draw the top card of the pond. If it is
   the rank you asked for, you show it and ask again. If not, your turn is
@@ -213,7 +212,7 @@ books wins.**
 - **Running out.** A player with no cards draws one from the pond when their
   turn comes. Once the pond is empty too, they sit out.
 - **The end.** The game goes on until all thirteen books are down. The most
-  books wins; players level on the most share the win.
+  books wins; players tied for the most share the win.
 
 **Tables differ** on the deal, on whether you must name a particular card
 rather than a rank, and on when the game stops (some stop when the pond is
@@ -239,17 +238,17 @@ or 5. The fewest points wins.**
   kind with any fifth card, or a straight flush. A straight is five ranks in
   a row from 3-4-5-6-7 up to 10-J-Q-K-A; a two is never part of one.
 - **Beating.** Each player in turn beats what is on the table with the same
-  number of cards, stronger, or passes. A five-card hand of a higher kind
+  number of cards, ranked higher, or passes. A five-card hand of a higher kind
   beats any of a lower kind. Pairs, triples, straights and flushes of the
   same kind are compared by their highest card; full houses by their three of
   a kind; fours of a kind by the four.
 - **Passing.** Once you pass you are out of that trick. When everybody else
   has passed, the last player to play leads anything.
-- **The score.** The first player out of cards wins the deal. Everybody else
-  is charged a point for each card left, doubled for ten or more cards and
+- **The score.** The first player out of cards wins the deal. Everyone else
+  scores a penalty point for each card left, doubled for ten or more cards and
   trebled for thirteen or more.
-- **The end.** After the last deal the fewest points wins; players level on
-  the fewest share the win.
+- **The end.** After the last deal the fewest points wins; players tied for
+  fewest share the win.
 
 **Tables differ** on whether a straight may wrap through the ace and two, on
 how flushes are compared, and on whether a player who has passed may come
@@ -264,7 +263,7 @@ Source: [pagat.com/climbing/bigtwo.html](https://www.pagat.com/climbing/bigtwo.h
 
 - **The cards.** Twos are the highest and threes the lowest: three, four, and
   so on up to king, ace, two. Suits do not matter.
-- **The deal.** The whole pack is dealt round, so some hands may hold one
+- **The deal.** The whole pack is dealt, so some hands may have one
   card more than others.
 - **The play.** In the first round, whoever holds the three of clubs leads.
   The lead is one card, or two, three or four cards of one rank. Each player
@@ -275,8 +274,8 @@ Source: [pagat.com/climbing/bigtwo.html](https://www.pagat.com/climbing/bigtwo.h
 - **The titles.** The first player out is the President and the second the
   Vice-President. The last is the Beggar, and the one before the Vice-Beggar.
   Anybody between is a Citizen.
-- **The exchange.** From the second round, before play, the Beggar hands the
-  President their two highest cards, and the President gives back any two
+- **The exchange.** From the second round, before play, the Beggar gives the
+  President their two highest cards, and the President returns any two
   cards they choose. With four or more players the Vice-Beggar and the
   Vice-President exchange one card the same way. With three players only one
   card changes hands each way, between the Beggar and the President. Then the
@@ -284,7 +283,7 @@ Source: [pagat.com/climbing/bigtwo.html](https://www.pagat.com/climbing/bigtwo.h
 - **The score.** Each round, you score a point for every player who went out
   after you: with four players, three for the President, two, one, and
   nothing for the Beggar.
-- **The end.** After the last round the most points wins; players level on
+- **The end.** After the last round the most points wins; players tied for
   the most share the win.
 
 **Tables differ** more here than in any other game: on who leads, on whether
@@ -302,13 +301,13 @@ and for the Japanese game [pagat.com/climbing/daifugo.html](https://www.pagat.co
   discard pile, and the rest is the stock. The first to play alternates hand
   by hand.
 - **A turn.** Take one card, the top of the stock or the top of the discard
-  pile, and then throw one card onto the discard pile. A card just taken from
-  the discard pile may not be thrown straight back.
+  pile, and then throw one card onto the discard pile. You may not discard the card
+  you just took from the discard pile.
 - **Melds.** Three or four cards of one rank, or three or more cards in a row
   in one suit. The ace is low: ace-two-three is a run and queen-king-ace is
   not.
-- **Deadwood.** Every card in no meld counts against you: an ace one, a king,
-  queen or jack ten, and the rest their number.
+- **Deadwood.** Every card that is not in a meld counts against you: an ace one,
+  a king, queen or jack ten, and other cards their number.
 - **Knocking.** If, after throwing a card, your deadwood would be ten or
   less, you may **knock** with that throw, ending the hand. The other player
   then lays down their own melds, and may **lay off** cards onto your melds.
@@ -337,27 +336,26 @@ Source: [pagat.com/rummy/ginrummy.html](https://www.pagat.com/rummy/ginrummy.htm
   puts them under their pile. The ace is high and suits do not matter.
 - **War.** If the two cards are the same rank, it is war. Each player lays
   three cards face down and turns the next one up, and the higher of those two
-  takes every card on the table. If those tie as well, the war goes on, three
-  more face down and one more up, as many times as it takes.
+  takes every card on the table. If those tie too, the war continues with three
+  more face down and one more up, as often as needed.
 - **A war you cannot finish.** A war needs four cards from each player. A
   player who has fewer cannot finish it and loses, and the other takes every
-  card. If neither can, the one who runs out first, with fewer cards, loses;
-  with the same number each, the game is a draw.
+  card. If neither player can finish, the one with fewer cards loses. If they
+  have the same number, the game is a draw.
 - **The winnings.** The cards a player wins go under their pile shuffled, so
-  that a game never runs round in a circle for ever. The shuffle comes from the
-  seed, so a saved game plays out the same again.
+  that a game cannot loop forever. The shuffle comes from the seed, so a saved
+  game replays the same way.
 - **The end.** The game ends when one player has every card, or when the turns
-  it was set up for run out: then the player holding more cards wins, and
-  equal piles share the win. Taking a turn is the only move there is, so a
-  computer's move is the same as a person's, and a table of computers plays
-  itself.
+  chosen for it run out. Then the player with more cards wins, and equal piles
+  share the win. Turning the cards is the only move, so a computer's move is the
+  same as a person's, and a table of computers plays itself.
 
 **Tables differ** on how many cards go face down in a war: one is the usual
 rule in most books, and three is how children play it in many places, which is
-the rule Toranpu plays. Some tables let a player short of cards fight the war
-with what they have left, and some let the winner pick the order the winnings
-go back in. Toranpu plays the plain game, and the turn limit is its own, so
-that a game can end.
+the rule Toranpu uses. Some tables let a player short of cards fight the war
+with what they have left, and some let the winner choose the order in which the
+won cards go back. Toranpu plays the plain game and adds a turn limit, so that
+a game can end.
 
 Source: [pagat.com/war/war.html](https://www.pagat.com/war/war.html)
 
@@ -365,14 +363,14 @@ Source: [pagat.com/war/war.html](https://www.pagat.com/war/war.html)
 
 **Two to six players. Size: the cards in each stock pile, 10, 15 or 20.**
 
-- **The deck.** Its own: 162 cards, twelve of each number from 1 to 12 and
+- **The deck.** A special deck of 162 cards, twelve of each number from 1 to 12 and
   eighteen wilds (`n01` to `n12`, and `nw`). It is not the standard deck.
-- **The deal.** Each player gets a stock pile of the size chosen, face down
-  but for the top card. What is left is the draw pile.
+- **The deal.** Each player gets a stock pile of the chosen size, face down
+  except for the top card. The remaining cards are the draw pile.
 - **The building piles.** Four piles in the middle start empty and are built
-  up one card at a time, 1, 2, 3 and so on to 12. A wild stands for whatever
-  number the pile wants next. A pile that reaches 12 is set aside, and the set
-  aside piles are shuffled back in when the draw pile runs out.
+  up one card at a time, 1, 2, 3 and so on to 12. A wild stands for the next
+  number the pile needs. A pile that reaches 12 is set aside. Set-aside piles
+  are shuffled back in when the draw pile runs out.
 - **A turn.** Draw up to five cards. Then lay cards on the building piles as
   you like: from your hand, from the top of your stock, or from the top of any
   of your four discard piles. If you lay the last card of your hand, draw five
@@ -381,16 +379,16 @@ Source: [pagat.com/war/war.html](https://www.pagat.com/war/war.html)
   discard piles. Those piles are yours alone, and only their top cards may be
   played. The next player draws up and goes.
 - **The end.** The first player to play the last card of their stock pile wins.
-  If no card can be drawn and nobody has played anything for a whole round, the
-  game ends there and the player with the fewest stock cards left wins; equal
+  If no card can be drawn and nobody has played a card for a whole round, the
+  game ends and the player with the fewest stock cards left wins; equal
   counts share the win.
 
 **Tables differ** on the size of the stock pile (many use 30), on whether the
 deck holds twelve or more wilds, and on whether a player may look through their
-discard piles. Toranpu plays the plain game with its own deck, and the stalemate
-ending is its own, so that a game can end.
+discard piles. Toranpu plays the plain game with its own deck, and adds a stalemate rule so
+that a game can end.
 
-Source: [pagat.com/patience/spite.html](https://www.pagat.com/patience/spite.html), the game this one is a kind of.
+Source: [pagat.com/patience/spite.html](https://www.pagat.com/patience/spite.html), the family of games that Stack Up belongs to.
 
 ## Trademarks
 

@@ -18,24 +18,24 @@ import { pileLayout, readHand } from "./layout.ts";
 const MOST_IN_A_PILE = 1000;
 
 /**
- * A PILE OF CARDS ON ANY PAGE: `<toranpu-pile>`, a stock to draw from or a
- * discard pile, its top card on top and the cards under it showing as a
- * stack, from neatly squared to very messy. Seeded, so the same pile always
- * looks the same, and a card put on top moves none of those under it.
+ * A pile of cards on any page: `<toranpu-pile>`, a stock or a discard pile, with the top card on
+ * top and the cards under it showing as a stack, from neat to very messy. The layout comes from a
+ * seed, so a pile always looks the same, and adding a card does not move the others.
  *
  * ```html
  * <toranpu-pile count="24" face-down messiness="0.4" seed="7"></toranpu-pile>
  * <toranpu-pile cards="3C 9D QS 7H" messiness="0.6"></toranpu-pile>
  * ```
  *
- * Attributes, all optional:
- *   cards       the pile from the bottom up, its top card last: ids separated by spaces or commas, or one-letter codes
- *   count       for a face-down pile, how many cards, with no need to say which
+ * Attributes (all optional):
+ *   cards       the pile from the bottom up, top card last: ids or one-letter codes
+ *   count       the number of cards in a face-down pile, instead of naming them
  *   face-down   every card shows its back, and no face is in the page
- *   messiness   from 0 (squared up neatly) to 1 (very messy); unless said, 0.3
- *   seed        the pile's own seed, a whole number; unless said, 1
- *   depth       how many cards under the top are drawn at most; unless said, 10
- *   design, back, back-colour, mark, size, width, lang   as on `<toranpu-card>`
+ *   messiness   from 0 (neat) to 1 (very messy); default 0.3
+ *   seed        a whole number; default 1
+ *   depth       the maximum number of cards drawn under the top one; default 10
+ *   design, back, back-colour, mark, size, width, lang   as for `<toranpu-card>`
+ *
  * @example
  * ```ts
  * import { ToranpuPile } from "@johnmorrisdotca/toranpu/element";

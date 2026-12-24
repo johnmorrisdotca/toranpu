@@ -2,10 +2,10 @@
 title: Embed in an iframe
 section: how-to
 order: 20
-description: Show a hand on a page that cannot run your script, with one iframe of the embed page.
+description: Show a hand on a page that cannot run your scripts, with an iframe of the embed page.
 ---
 
-An iframe of the embed page needs no code of your own. It shows one hand, and keeps it apart from your page's styles.
+To use an iframe you do not need to write any code. It shows one hand, unaffected by your page's styles.
 
 ```html
 <!doctype html>
@@ -30,18 +30,18 @@ An iframe of the embed page needs no code of your own. It shows one hand, and ke
 
 ## The address
 
-| Key | Values | Without it |
+| Parameter | Values | Default |
 | --- | --- | --- |
 | `hand` | card ids, such as `AS+KH+10D` | five cards |
 | `card` | one card id, instead of `hand` | none |
 | `size` | `small`, `medium`, `large` | `medium` |
 | `lang` | `en`, `ja`, `fr` | the reader's language |
-| `design`, `back`, `back-colour`, `mark` | the look of the cards | the element's own |
+| `design`, `back`, `back-colour`, `mark` | the look of the cards | the element's defaults |
 | `face-down`, `flip` | `true`, `false` | `false` |
 
-[Elements](../ELEMENTS.md#embed-a-hand) lists every key and the messages the frame sends.
+[Elements](../ELEMENTS.md#embed-a-hand) lists every parameter and the messages that the frame sends.
 
 ## Notes
 
-- Give the frame a `title` and a size. A height of 160, 200 or 360 fits five cards at `small`, `medium` or `large` in a frame 360 pixels wide, with the credit line.
+- Give the frame a `title` and a size. In a frame 360 pixels wide, a height of 160, 200 or 360 fits five cards at `small`, `medium` or `large`, including the credit line.
 - The frame stores nothing and loads nothing from another site.

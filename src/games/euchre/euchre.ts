@@ -152,11 +152,13 @@ export function euchreHeight(card: CardId, trump: CardSuit | null): number {
   return rank === 1 ? 14 : rank;
 }
 
-/** A hand sorted as a player holds it: by suit (trumps last once made), high cards to the right.
+/**
+ * Sorts a hand for display: by suit, with trumps last once they are chosen, and high cards on the
+ * right.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
+ * @param hand - The cards in the hand.
  * @param trump - The current trump suit.
- * @returns A hand sorted as a player holds it: by suit (trumps last once made), high cards to the right.
+ * @returns The sorted hand.
  *
  * @example
  * ```ts
@@ -195,14 +197,17 @@ function dealEuchre(
   };
 }
 
-/** A new game of Euchre for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table Euchre is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+/**
+ * Starts a game of Euchre, with one player name for each seat. `dealt` is the seed, and `computers`
+ * has one flag for each seat, true for a computer. The third argument is unused. Returns null if
+ * Euchre does not support that number of players or that size.
  *
- * @param size - The game’s length or size, as defined by its table specification.
+ * @param size - The game length, one of the sizes in its table.
  * @param players - The player names in seat order.
  * @param _language - An unused legacy language argument retained for compatibility.
  * @param dealt - The numeric seed used to deal the game.
  * @param computers - Flags by seat: true where a computer controls that seat.
- * @returns A new game of Euchre for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table Euchre is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+ * @returns The new game, or null for an unsupported setup.
  *
  * @example
  * ```ts
@@ -235,10 +240,12 @@ export function startEuchre(
   });
 }
 
-/** The cards the seat to play may lay on the trick: the suit led (the left bower counting as a trump) if it holds any.
+/**
+ * The cards the seat to play can play: cards of the suit led if it has any. The left bower counts
+ * as a trump.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns The cards the seat to play may lay on the trick: the suit led (the left bower counting as a trump) if it holds any.
+ * @param game - The current game. It is not modified.
+ * @returns The cards.
  *
  * @example
  * ```ts
@@ -291,7 +298,7 @@ export function euchreTrickWinner(trick: readonly EuchrePlay[], trump: CardSuit)
 
 /** Every move the seat to play may make now; none once the game is over.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns Every move the seat to play may make now; none once the game is over.
  *
  * @example
@@ -410,11 +417,13 @@ function endHand(game: EuchreGame): EuchreGame {
   return dealEuchre({ ...finished, deal: game.deal + 1 });
 }
 
-/** The game after that move, with the move added to its record, or null for a move the rules refuse.
+/**
+ * Plays a move. Returns the next game, with the move added to its record, or null if the move is
+ * illegal.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param move - The native move to validate or apply.
- * @returns The game after that move, with the move added to its record, or null for a move the rules refuse.
+ * @returns The next game, or null if the move is illegal.
  *
  * @example
  * ```ts
@@ -438,7 +447,7 @@ export function playEuchre(game: EuchreGame, move: EuchreMove): EuchreGame | nul
 
 /** The partnership with the higher score wins, both its seats.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The partnership with the higher score wins, both its seats.
  *
  * @example

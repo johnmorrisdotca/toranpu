@@ -39,7 +39,7 @@ export type CribbageView = {
 
 /** The part of the game the seat to play can see, which is all its computer is given.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The part of the game the seat to play can see, which is all its computer is given.
  *
  * @example
@@ -85,11 +85,13 @@ export function throwWorth([a, b]: readonly [CardId, CardId]): number {
   return worth;
 }
 
-/** The two cards to lay away: the four kept worth most on average with every starter, the crib counted for or against.
+/**
+ * Chooses two cards for the crib. It keeps the four with the best average show over every possible
+ * starter, and counts the other two for or against the player, depending on whose crib it is.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
+ * @param hand - The cards in the hand.
  * @param ownCrib - Whether the crib belongs to this player.
- * @returns The two cards to lay away: the four kept worth most on average with every starter, the crib counted for or against.
+ * @returns The two cards.
  *
  * @example
  * ```ts
@@ -118,10 +120,12 @@ export function chooseCrib(hand: readonly CardId[], ownCrib: boolean): [CardId, 
   return best;
 }
 
-/** The card to peg: most points now, then a count kept off five and twenty-one, a low lead that is not a five.
+/**
+ * Chooses the card to peg: the most points now, then a count that is not 5 or 21, and a low lead
+ * that is not a five.
  *
  * @param view - The player-visible game information used by a computer.
- * @returns The card to peg: most points now, then a count kept off five and twenty-one, a low lead that is not a five.
+ * @returns The card.
  *
  * @example
  * ```ts
@@ -155,7 +159,7 @@ export function choosePeg(view: CribbageView): CardId {
 
 /** The move a computer in the seat to play makes: always one the rules allow.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The move a computer in the seat to play makes: always one the rules allow.
  *
  * @example

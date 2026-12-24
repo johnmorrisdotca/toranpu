@@ -39,10 +39,11 @@ export function encodeMove(move: SpiderMove): string {
   return move.kind === "deal" ? DEAL_CODE : `${move.from}${move.to}${move.count.toString(36)}`;
 }
 
-/** A list of moves written as text, one after another with nothing between.
+/**
+ * Encodes a list of moves as one string, with no separators.
  *
  * @param moves - The ordered native moves to replay.
- * @returns A list of moves written as text, one after another with nothing between.
+ * @returns The encoded moves.
  *
  * @example
  * ```ts
@@ -126,15 +127,13 @@ export function spiderDeckOf(deal: string, suits: number): number[] | null {
 }
 
 /**
- * A game played out from its deal: every table it passed through, the first
- * the deal, or null where the deal is not two decks or a move is one the rules
- * refuse. The one reader of a move list, for the table, a kept run, the check
- * and a finished game's page alike.
+ * Replays a game from its deal. It returns every table state, starting with the deal, or null if
+ * the deal is not two decks or a move is illegal. All readers of a move list use this function.
  *
  * @param deal - The deal number or dealing specification.
  * @param suits - The allowed suits.
  * @param moves - The ordered native moves to replay.
- * @returns A game played out from its deal: every table it passed through, the first the deal, or null where the deal is not two decks or a move is one the rules refuse. The one reader of a move list, for the table, a kept run, the check and a finished game's page alike.
+ * @returns The table states, or null.
  *
  * @example
  * ```ts

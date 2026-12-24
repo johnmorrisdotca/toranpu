@@ -263,13 +263,13 @@ describe("check", () => {
     expect(run("check --stdin", { stdin: tampered })).toEqual({
       code: 1,
       out: "",
-      err: "toranpu: that is not a saved game: the rules cannot play it out\n",
+      err: "toranpu: that is not a valid saved game: it cannot be replayed under the rules\n",
     });
     expect(run("check --stdin", { stdin: "hello" }).code).toBe(1);
     expect(run("check --stdin", { stdin: "" }).code).toBe(1);
     expect(JSON.parse(run("check --stdin --json", { stdin: "hello" }).out)).toMatchObject({ ok: false });
     expect(run("check --stdin --lang ja", { stdin: "hello" }).err).toBe(
-      "toranpu: 保存したゲームではありません。ルールどおりに再現できません\n",
+      "toranpu: 正しい保存データではありません。ルールどおりに再現できません\n",
     );
   });
 
@@ -302,7 +302,7 @@ describe("what is refused", () => {
 
   it("a wrong command is exit code 2, with where to look", () => {
     wrong("--bogus", "unknown option --bogus");
-    wrong("shuffle", "“shuffle” is not a command. There are games, deal, play and check");
+    wrong("shuffle", "“shuffle” is not a command. The commands are games, deal, play and check");
     wrong("deal --seed", "--seed needs a value");
     wrong("deal --seed 0", "--seed takes a whole number from 1 to 2147483647");
     wrong("deal --seed x", "--seed takes a whole number from 1 to 2147483647");
@@ -312,7 +312,7 @@ describe("what is refused", () => {
     wrong("play hearts -p 5 -s 1", "Hearts is played by 3 to 4");
     wrong("play hearts --size 75 -s 1", "Hearts is played to one of: 50 / 100");
     wrong("games --lang de", "--lang takes en, ja or fr");
-    wrong("games --json --csv", "--json and --csv are one or the other");
+    wrong("games --json --csv", "use --json or --csv, not both");
   });
 
   it("a game nobody has heard of is exit code 1", () => {

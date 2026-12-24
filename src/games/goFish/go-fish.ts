@@ -39,10 +39,11 @@ export function goFishHandSize(seats: number): number {
   return seats <= 3 ? 7 : 5;
 }
 
-/** A hand as a player holds it: grouped by rank, ace to king.
+/**
+ * Sorts a hand for display: grouped by rank, ace to king.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
- * @returns A hand as a player holds it: grouped by rank, ace to king.
+ * @param hand - The cards in the hand.
+ * @returns The sorted hand.
  *
  * @example
  * ```ts
@@ -108,14 +109,17 @@ function turnTo(game: GoFishGame, seat: number): GoFishGame {
   return { ...game, phase: "over", toPlay: null };
 }
 
-/** A new game of Go Fish for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table Go Fish is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+/**
+ * Starts a game of Go Fish, with one player name for each seat. `dealt` is the seed, and
+ * `computers` has one flag for each seat, true for a computer. The third argument is unused.
+ * Returns null if Go Fish does not support that number of players or that size.
  *
- * @param size - The game’s length or size, as defined by its table specification.
+ * @param size - The game length, one of the sizes in its table.
  * @param players - The player names in seat order.
  * @param _language - An unused legacy language argument retained for compatibility.
  * @param dealt - The numeric seed used to deal the game.
  * @param computers - Flags by seat: true where a computer controls that seat.
- * @returns A new game of Go Fish for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table Go Fish is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+ * @returns The new game, or null for an unsupported setup.
  *
  * @example
  * ```ts
@@ -155,10 +159,12 @@ export function startGoFish(
   return turnTo(game, 0);
 }
 
-/** The players the seat to move may ask: everybody else holding cards, or, when nobody else does, anybody else.
+/**
+ * The players the seat to move can ask: every other player with cards, or every other player if
+ * none has cards.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns The players the seat to move may ask: everybody else holding cards, or, when nobody else does, anybody else.
+ * @param game - The current game. It is not modified.
+ * @returns The seats.
  *
  * @example
  * ```ts
@@ -177,10 +183,11 @@ export function goFishTargets(game: GoFishGame): number[] {
   return holding.length > 0 ? holding : others;
 }
 
-/** The ranks the seat to move may ask for: those it holds.
+/**
+ * The ranks the seat to move can ask for: the ranks it has.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns The ranks the seat to move may ask for: those it holds.
+ * @param game - The current game. It is not modified.
+ * @returns The ranks.
  *
  * @example
  * ```ts
@@ -199,7 +206,7 @@ export function goFishRanks(game: GoFishGame): CardRank[] {
 
 /** Every move the seat to play may make now; none once the game is over.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns Every move the seat to play may make now; none once the game is over.
  *
  * @example
@@ -218,11 +225,13 @@ export function goFishMoves(game: GoFishGame): GoFishMove[] {
   return goFishTargets(game).flatMap((ask) => ranks.map((rank) => ({ ask, rank })));
 }
 
-/** The game after that move, with the move added to its record, or null for a move the rules refuse.
+/**
+ * Plays a move. Returns the next game, with the move added to its record, or null if the move is
+ * illegal.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param move - The native move to validate or apply.
- * @returns The game after that move, with the move added to its record, or null for a move the rules refuse.
+ * @returns The next game, or null if the move is illegal.
  *
  * @example
  * ```ts
@@ -273,7 +282,7 @@ export function playGoFish(game: GoFishGame, move: GoFishMove): GoFishGame | nul
 
 /** The most books wins; level on the most shares it.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The most books wins; level on the most shares it.
  *
  * @example

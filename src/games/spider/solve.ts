@@ -81,11 +81,14 @@ function distance(table: SpiderTable): number {
   return (8 - table.done.length) * 80 + down * 6 + breaks * 4 + table.stock.length * 2 - empty * 12;
 }
 
-/** A winning line from this table, or null when none was found within `budget` tables.
+/**
+ * Searches for a solution from this table. The result lists every move, including the automatic
+ * moves to the foundations. `budget` limits the number of table states searched, not the time, so
+ * every browser gets the same result.
  *
  * @param start - The initial game or state before the recorded moves.
  * @param budget - Limits on the solver’s search work.
- * @returns A winning line from this table, or null when none was found within `budget` tables.
+ * @returns The moves, or null if none is found within the budget.
  *
  * @example
  * ```ts no-run

@@ -47,7 +47,7 @@ document.querySelector("#toranpu")!.append(hand);
 
 ## webpack
 
-The entry. It makes its element with the DOM, so no HTML is needed.
+The entry script. It creates the element with the DOM API, so no HTML is needed.
 
 ```js no-check
 import "@johnmorrisdotca/toranpu/element/define";

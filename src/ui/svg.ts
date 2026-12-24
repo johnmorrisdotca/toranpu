@@ -42,7 +42,10 @@ export const escapeXml = (text: string): string =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
-/** A colour a person may hand in: a hex colour, a name, or rgb()/hsl()/oklch() with plain numbers. Anything else is refused, so nothing can be written into the drawing through it. */
+/**
+ * An accepted colour: a hex colour, a name, or rgb(), hsl() or oklch() with plain numbers. Other
+ * values are rejected, so a colour cannot inject markup into the drawing.
+ */
 export function isColour(text: unknown): text is string {
   return (
     typeof text === "string" &&
@@ -51,9 +54,9 @@ export function isColour(text: unknown): text is string {
 }
 
 /**
- * A paint: the colour given when one is, and otherwise a CSS custom property
- * with the drawing's own colour behind it, so that a drawing put into a page
- * takes the page's theme, and the same drawing in an <img> keeps its own.
+ * A paint value: the given colour, or a CSS custom property with the built-in colour as its
+ * fallback. Inline SVG then follows the page theme, and the same SVG in an `<img>` keeps its own
+ * colours.
  */
 export function paint(kind: "fill" | "stroke", property: string, given: string | undefined, fallback: string): string {
   if (given !== undefined && isColour(given)) return ` ${kind}="${escapeXml(given.trim())}"`;
@@ -75,7 +78,7 @@ export function svgDataUrl(svg: string): string {
 }
 
 /**
- * What every card drawing carries on its root, so its letters and pips can never be highlighted
- * by a drag or a long press: a card is a picture to play with, not text to copy.
+ * Attributes on the root of every card drawing, so that a drag or a long press cannot select its
+ * letters and pips.
  */
 export const UNSELECTABLE = ` style="user-select:none;-webkit-user-select:none"`;

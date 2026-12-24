@@ -102,26 +102,27 @@ const YOU = "\u0000you";
 const NAMES = [YOU, "Aiko", "Ben", "Chloé", "Dev", "Emi", "Finn", "Grace"];
 
 /**
- * <toranpu-table>: ANY OF THE ELEVEN GAMES, READY TO PLAY. The seats round the felt, what lies on the table (the
- * trick, the pile to beat, the stock and the discard as `<toranpu-pile>`), the hand of whoever is to play, the
- * moves they may make, and computers in every other seat, playing their turns after a short pause.
+ * `<toranpu-table>`: any of the twelve games, ready to play. It shows the seats, the cards on the
+ * table (the trick, the pile to beat, the stock and the discard pile), the hand of the current
+ * player and their legal moves. Computers play the other seats after a short pause.
  *
  *   <toranpu-table game="crazy-eights" players="3" cloth="blue" messiness="0.4"></toranpu-table>
  *
  * Attributes:
- *   game        any of the twelve, by its key or in kebab case: hearts (unless said), spades, euchre, cribbage,
- *               oh-hell, crazy-eights, go-fish, big-two, president, gin-rummy, war
- *   players     how many sit at the table, within the game's own range (its usual number unless said)
- *   people      how many of the seats are people's, the first ones; the rest are computers (1 unless said)
- *   names       the seats' names, separated by commas; the first is "You" unless said
- *   seed        the deal: the same seed deals the same cards (a new one each game unless said)
- *   cloth       the felt: green (unless said), blue, red, black or wood
- *   messiness   how untidy the stock and the discard lie, 0 to 1 (0.3 unless said)
- *   delay       how long a computer thinks before it plays, in milliseconds (550 unless said)
- *   design, back, back-colour, back-image, back-logo, mark, size, width, lang, sound   as on `<toranpu-card>`
+ *   game        a game's key or kebab-case name: hearts (default), spades, euchre, cribbage, oh-hell,
+ *               crazy-eights, go-fish, big-two, president, gin-rummy, war, stack-up
+ *   players     the number of players, within the game's range; default: the game's usual number
+ *   people      how many seats, from the first, belong to people; default 1
+ *   names       the players' names, separated by commas; the first defaults to "You"
+ *   seed        the same seed deals the same cards; default: a new seed for each game
+ *   cloth       green (default), blue, red, black or wood
+ *   messiness   how messy the stock and discard pile look, from 0 to 1; default 0.3
+ *   delay       milliseconds a computer waits before it plays; default 550
+ *   design, back, back-colour, back-image, back-logo, mark, size, width, lang, sound   as for `<toranpu-card>`
  *
- * `deal()` deals again, with a new seed unless one is given; the `game` property is the game as it stands.
- * Each move is a `toranpu-table` event that bubbles, its detail `{ seat, move, over, winners }`.
+ * `deal()` starts a new deal, with a new seed unless you give one. The `game` property is the
+ * current game. Each move fires a bubbling `toranpu-table` event with `{ seat, move, over, winners
+ * }` as its detail.
  *
  * @example
  * ```ts no-run
