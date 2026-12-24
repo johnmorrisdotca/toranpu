@@ -269,8 +269,8 @@ each change, `{ toranpu: "hand", faceDown, scrunched, open, turned, parted }` or
 
 The tag is the element of [Hand controls](#hand-controls), so it takes every
 attribute listed there. [The demo](https://johnmorrisdotca.github.io/toranpu/#embed-panel)
-writes both for any hand typed into it, in the look chosen there, and shows
-the iframe as it will be framed.
+writes the code for any hand typed into it, in the design and back chosen there, for a script tag,
+a module, React, Vue, Angular, Svelte or an iframe, and shows the hand as it will be drawn.
 
 ## A whole table on a page
 

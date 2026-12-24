@@ -1,10 +1,9 @@
 // The documents that are made from the source, or that quote it, checked against it.
 // Plain JavaScript, so that reading files needs no Node types. `pnpm docs:make` rewrites what is made.
-import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import { describe, expect, it } from "vitest";
-import { FAMILY, familyRepo } from "../scripts/family-template.mjs";
 
 import * as cardBacks from "./card-backs.ts";
 import * as cardFaces from "./card-faces.ts";
@@ -509,7 +508,7 @@ describe("the README on piles", () => {
 
 describe("the README on embedding", () => {
   it("gives the heights the demo writes, and the card widths the sizes draw", () => {
-    const panel = readFileSync("demo/embeds.js", "utf8");
+    const panel = readFileSync("demo/snippets.js", "utf8");
     const heights = JSON.parse(/FRAME_HEIGHTS = (\{[^}]+\})/.exec(panel)[1].replace(/(\w+):/g, '"$1":'));
     const rows = table("| Size | The iframe shows |");
     expect(rows.map((row) => row[0].replaceAll("`", ""))).toEqual(Object.keys(heights));
@@ -1026,20 +1025,7 @@ for (const [code, name] of [
   });
 
 describe("the family's look", () => {
-  const css = readFileSync("demo/family.css", "utf8");
-  const FAMILY_CSS = "c1e392564a7fd94d0bb5cfaefb6d4fedfd147fc3e27f3a7afd8d8dac8c94a227";
-  const FAMILY_TEMPLATE = "fcc192026cf284303344e108b20e6181126607c670a881a6b3bf8479da26ab03";
-
-  it("demo/family.css and scripts/family-template.mjs are the family's files, byte for byte: never edit them here", () => {
-    const [first, ...rest] = css.split("\n");
-    const hash = createHash("sha256").update(rest.join("\n")).digest("hex");
-    expect(first).toBe(`/* sha256 of every line after this one: ${hash} */`);
-    expect(hash).toBe(FAMILY_CSS);
-    expect(createHash("sha256").update(readFileSync("scripts/family-template.mjs")).digest("hex")).toBe(
-      FAMILY_TEMPLATE,
-    );
-  });
-
+  const css = readFileSync(familyCssPath(), "utf8");
   it("the site script uses the family's header and footer, and its own stylesheet after the family's", () => {
     const site = readFileSync("scripts/site.mjs", "utf8");
     for (const part of ["familyHead(", "familyHeader(", "familyUnreviewed(", "familyFooter(", "FAMILY_SCRIPT"])
@@ -1121,53 +1107,6 @@ describe("the README's promises", () => {
         .replace(/\s/g, "-");
     const made = new Set([...front.matchAll(/^#{1,6} (.+)$/gm)].map((match) => slug(match[1])));
     for (const link of front.matchAll(/\]\(#([^)]+)\)/g)) expect(made.has(link[1]), link[1]).toBe(true);
-  });
-
-  it("lists every package of the family, with its kana, as the demo's footer does", () => {
-    const family = FAMILY;
-    expect(family.length).toBeGreaterThanOrEqual(16);
-    const block = readme.slice(
-      readme.indexOf("### The family"),
-      readme.indexOf("\n## ", readme.indexOf("### The family")),
-    );
-    for (const { id, name, kana } of family) expect(block, id).toContain(`- [${name}](${familyRepo(id)}) (${kana}`);
-    const words = [
-      "zero",
-      "one",
-      "two",
-      "three",
-      "four",
-      "five",
-      "six",
-      "seven",
-      "eight",
-      "nine",
-      "ten",
-      "eleven",
-      "twelve",
-      "thirteen",
-      "fourteen",
-      "fifteen",
-      "sixteen",
-      "seventeen",
-      "eighteen",
-      "nineteen",
-      "twenty",
-      "twenty-one",
-      "twenty-two",
-      "twenty-three",
-      "twenty-four",
-      "twenty-five",
-      "twenty-six",
-      "twenty-seven",
-      "twenty-eight",
-      "twenty-nine",
-      "thirty",
-      "thirty-one",
-      "thirty-two",
-    ];
-    expect(block).toContain(`one of ${words[family.length]} packages`);
-    expect([...block.matchAll(/^- \[/gm)]).toHaveLength(family.length);
   });
 
   it("says Node 22 or later everywhere it names a Node, and `engines` agrees", () => {

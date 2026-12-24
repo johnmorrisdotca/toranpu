@@ -55,10 +55,33 @@ const ANCHORS = {
 const SEED_MOST = 2147483647;
 
 // The page's words are the package's own table, under the names the shared header and footer ask for.
+// The words of this page alone, beside the package's own table.
+const PAGE = {
+  en: {
+    pitch: "Pick a card game and play a hand against the computer.",
+    pageEmbed: "Put it in your page",
+    pageEmbedNote:
+      "Write a hand in the card codes and take the code for your page: a script tag, your own code, or an iframe. It uses the design and back chosen above.",
+    embedShow: "Show",
+    embedFaceDown: "Face down",
+    embedFlip: "Tap to turn over",
+    pageApi: "API",
+  },
+  ja: {
+    pitch: "カードゲームを選んで、コンピュータと勝負してみましょう。",
+    pageEmbed: "自分のページに入れる",
+    pageEmbedNote:
+      "カードの記号で手札を入力すると、ページに入れるコードをコピーできます。script タグ、自分のコード、iframe から選べます。デザインと裏面は、上で選んだものを使います。",
+    embedShow: "表示",
+    embedFaceDown: "裏向き",
+    embedFlip: "タップで裏返す",
+    pageApi: "API",
+  },
+};
 const words = (lang) => ({
   ...STRINGS[lang],
   pageDocs: lang === "ja" ? "ドキュメント" : "Docs",
-  pitch: STRINGS[lang].pagePitch,
+  ...PAGE[lang],
   name: STRINGS[lang].pageName,
   nameLink: STRINGS[lang].pageNameLink,
   foot: STRINGS[lang].pageFoot,
@@ -73,7 +96,7 @@ const language = familyLanguage({
     for (const redraw of afterLanguage) redraw();
   },
 });
-const t = () => STRINGS[language.lang];
+const t = () => ({ ...STRINGS[language.lang], ...PAGE[language.lang] });
 
 const asked = new URLSearchParams(location.search);
 const whole = (text, least, most) =>

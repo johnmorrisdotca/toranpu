@@ -1,9 +1,9 @@
 {
-  "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
+  "measured": "esbuild 0.28.2, bundled with splitting, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
       "minified": 148259,
-      "gzip": 46317
+      "gzip": 46319
     },
     "./deck": {
       "minified": 3123,
@@ -14,8 +14,14 @@
       "gzip": 28754
     },
     "./card-sounds": {
-      "minified": 71233,
-      "gzip": 42950
+      "minified": 3156,
+      "gzip": 1610,
+      "chunks": {
+        "count": 1,
+        "minified": 67860,
+        "gzip": 40974,
+        "largestGzip": 40974
+      }
     },
     "./sounds": {
       "minified": 67860,
@@ -26,8 +32,14 @@
       "gzip": 3492
     },
     "./card-faces": {
-      "minified": 855119,
-      "gzip": 192888
+      "minified": 75287,
+      "gzip": 22723,
+      "chunks": {
+        "count": 3,
+        "minified": 779642,
+        "gzip": 169860,
+        "largestGzip": 164136
+      }
     },
     "./card-faces/english": {
       "minified": 694426,
@@ -38,20 +50,44 @@
       "gzip": 169740
     },
     "./element": {
-      "minified": 964325,
-      "gzip": 248197
+      "minified": 116260,
+      "gzip": 35168,
+      "chunks": {
+        "count": 5,
+        "minified": 848000,
+        "gzip": 211148,
+        "largestGzip": 164136
+      }
     },
     "./element/define": {
-      "minified": 964330,
-      "gzip": 248208
+      "minified": 116265,
+      "gzip": 35171,
+      "chunks": {
+        "count": 5,
+        "minified": 848000,
+        "gzip": 211148,
+        "largestGzip": 164136
+      }
     },
     "./table": {
-      "minified": 1036306,
-      "gzip": 271175
+      "minified": 188241,
+      "gzip": 58132,
+      "chunks": {
+        "count": 5,
+        "minified": 848000,
+        "gzip": 211148,
+        "largestGzip": 164136
+      }
     },
     "./table/define": {
-      "minified": 1036311,
-      "gzip": 271179
+      "minified": 188246,
+      "gzip": 58131,
+      "chunks": {
+        "count": 5,
+        "minified": 848000,
+        "gzip": 211148,
+        "largestGzip": 164136
+      }
     },
     "./hearts": {
       "minified": 8967,

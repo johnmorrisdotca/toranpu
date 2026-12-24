@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 
 import { CARD_SOUND_KINDS } from "../dist/card-sounds.js";
 import { newGame, playComputers, rulesFor, STRINGS } from "../dist/index.js";
-import { at, make, open, settled, sound, tap } from "./demo.mjs";
+import { at, make, open, settled, sound, speak, tap } from "./demo.mjs";
 
 /** Count every audio context made, every sound started and every recording decoded. */
 async function listen(page) {
@@ -93,7 +93,7 @@ test("the sounds speak Japanese, and the switch keeps its size in either languag
   await settled(page);
   const width = () => page.locator(at("sound")).evaluate((button) => Math.round(button.getBoundingClientRect().width));
   const english = await width();
-  await tap(page, '[data-lang="ja"]');
+  await speak(page, "ja");
   await expect(page.locator(`${at("sound")} [data-say]`)).toHaveText("音");
   await expect(page.locator(at("sound-flip"))).toHaveText("めくる");
   expect(await width()).toBe(english);

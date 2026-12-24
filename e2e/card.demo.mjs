@@ -2,7 +2,7 @@
 import { expect, test } from "@playwright/test";
 
 import { cardFaceSvg } from "../dist/card-faces.js";
-import { at, open, serve, sound, tap } from "./demo.mjs";
+import { at, open, serve, sound, speak, tap } from "./demo.mjs";
 
 /** A page holding only what is given, with the elements registered from the built package. */
 async function bare(page, html, { lang = "en" } = {}) {
@@ -107,7 +107,7 @@ test("on the demo: the card takes the look chosen above, turns on a tap, and its
   );
   await sound(page, errors);
 
-  await tap(page, '[data-lang="ja"]');
+  await speak(page, "ja");
   await expect(page.locator(`${at("one-card-pick")} option[value="JD"]`)).toHaveText("ダイヤのジャック");
   await expect(page.locator(at("one-card"))).toHaveAttribute("aria-label", "伏せたカード");
   await sound(page, errors);

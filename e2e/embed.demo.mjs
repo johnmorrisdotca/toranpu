@@ -92,41 +92,54 @@ test("framed by another site, the page tells it its height and each change", asy
     .toEqual([{ toranpu: "hand", faceDown: true, scrunched: false, open: 1, turned: [], parted: null }]);
 });
 
-test("the demo's panel writes the iframe and the tag for the hand typed, at the size chosen", async ({ page }) => {
+test("Put it in your page: the hand typed and the choices reach the code, the picture and the embed page", async ({
+  page,
+}) => {
   const errors = await open(page, "?seed=1&back=classic-blue");
+  const panel = page.locator(at("embed-code"));
+  const code = panel.locator('[part="code"]');
+  await panel.scrollIntoViewIfNeeded();
   await page.locator(at("embed-cards")).fill("10h jd qs");
   await tap(page, at("embed-large"));
   await expect(page.locator(at("embed-large"))).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(at("embed-frame-code"))).toContainText(
-    'src="https://johnmorrisdotca.github.io/toranpu/embed/?hand=TH+JD+QS&size=large&back=classic-blue"',
-  );
-  await expect(page.locator(at("embed-frame-code"))).toContainText('height="360"');
-  await expect(page.locator(at("embed-tag-code"))).toContainText(
-    '<toranpu-hand cards="TH JD QS" size="large" back="classic-blue"></toranpu-hand>',
-  );
-  await expect(page.locator(at("embed-frame"))).toHaveAttribute(
-    "src",
-    "embed/?hand=TH+JD+QS&size=large&back=classic-blue",
-  );
-  await expect(page.frameLocator(at("embed-frame")).locator("toranpu-hand")).toHaveAttribute("cards", "TH JD QS");
+  await expect(code).toContainText('cards="TH JD QS"');
+  await expect(code).toContainText('size="large"');
+  await expect(code).toContainText('back="classic-blue"');
+  await expect(panel.locator("toranpu-hand")).toHaveAttribute("cards", "TH JD QS");
+  await tap(page, at("embed-face-down"));
+  await expect(code).toContainText('face-down="true"');
+  await tap(page, at("embed-face-down"));
+  await panel.getByRole("tab", { name: "iframe" }).click();
+  await expect(code).toContainText("embed/?hand=TH+JD+QS&amp;size=large&amp;back=classic-blue&amp;lang=en");
+  await expect(code).toContainText('height="360"');
+  await expect(panel.frameLocator("iframe").locator("toranpu-hand")).toHaveAttribute("cards", "TH JD QS");
 
   await page.locator(at("embed-cards")).fill("not cards");
   await expect(page.locator(at("embed-error"))).toHaveText(
     "Those are not cards. Write them as AS KH 10D (and JOKER, RULES or BLANK), or in the deck's one-letter codes. A hand holds at most four jokers, two rules cards and two blanks.",
   );
   await expect(page.locator(at("embed-cards"))).toHaveAttribute("aria-invalid", "true");
+  // The code of the last hand that was one stays.
+  await expect(code).toContainText("TH+JD+QS");
   await page.locator(at("embed-cards")).fill("AS");
   await expect(page.locator(at("embed-error"))).toHaveText("");
   // A joker, the way it is written on the box: the hand takes it, with the rules card and the blank a pack is sold with.
+  await panel.getByRole("tab", { name: "HTML" }).click();
   await page.locator(at("embed-cards")).fill("AS KH QD JC JOKER");
-  await expect(page.locator(at("embed-error"))).toHaveText("");
-  await expect(page.locator(at("embed-tag-code"))).toContainText('cards="AS KH QD JC RJ"');
+  await expect(code).toContainText('cards="AS KH QD JC RJ"');
   await page.locator(at("embed-cards")).fill("JOKER JOKER RULES BLANK");
-  await expect(page.frameLocator(at("embed-frame")).locator("toranpu-hand")).toHaveAttribute(
+  await expect(panel.locator("toranpu-hand")).toHaveAttribute(
     "aria-label",
     /red joker, black joker, rules card, Hearts(,| and) blank card/,
   );
   await page.locator(at("embed-cards")).fill("JOKER JOKER JOKER JOKER JOKER");
   await expect(page.locator(at("embed-cards"))).toHaveAttribute("aria-invalid", "true");
   await sound(page, errors);
+});
+
+test("the page and its embed page carry a credit line", async ({ page }) => {
+  await open(page, "?seed=1");
+  await expect(page.locator("kazoku-page-credits")).toContainText("drawn for Toranpu");
+  await page.goto("http://toranpu.test/embed/?hand=AS+KH&lang=en");
+  await expect(page.locator("kazoku-page-credits")).toContainText("Cards from the Toranpu package");
 });

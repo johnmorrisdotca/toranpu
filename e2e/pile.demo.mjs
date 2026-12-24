@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 import { faceName } from "../dist/card-faces.js";
 import { cardId, shuffledDeck } from "../dist/deck.js";
 import { pileLayout } from "../dist/element.js";
-import { at, open, sound, tap } from "./demo.mjs";
+import { at, open, sound, speak, tap } from "./demo.mjs";
 
 const read = (page, id) =>
   page.locator(at(id)).evaluate((pile) => {
@@ -103,7 +103,7 @@ test("a pile keeps its size as cards come and go, and says so in Japanese", asyn
   const width = (await read(page, "discard-demo")).width;
   for (let draws = 0; draws < 4; draws++) await tap(page, at("draw-card"));
   expect((await read(page, "discard-demo")).width).toBe(width);
-  await tap(page, '[data-lang="ja"]');
+  await speak(page, "ja");
   await expect(page.locator(at("stock-demo"))).toHaveAttribute("aria-label", "伏せた山（45枚）");
   await sound(page, errors);
 });

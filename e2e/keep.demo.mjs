@@ -2,7 +2,7 @@
 import { expect, test } from "@playwright/test";
 import { cardId, shuffledDeck, writeCards } from "../dist/deck.js";
 import { newGame, playComputers, rulesFor, STRINGS, toCode, toCSV, toJSON, toText } from "../dist/index.js";
-import { at, open, settled, sound, state, tap } from "./demo.mjs";
+import { at, open, settled, sound, speak, state, tap } from "./demo.mjs";
 
 const finished = (kind, players, seed) =>
   playComputers(kind, newGame(kind, { players, seed, computers: players.map(() => true) })).game;
@@ -113,14 +113,18 @@ test("the chooser switches every word, the device remembers, and the address win
   const errors = await open(page, "?game=go-fish&seed=2026");
   await settled(page);
   let s = await state(page);
-  expect(s).toMatchObject({ lang: "en", pitch: STRINGS.en.pagePitch, unreviewed: false });
+  expect(s).toMatchObject({
+    lang: "en",
+    pitch: "Pick a card game and play a hand against the computer.",
+    unreviewed: false,
+  });
   const english = s.moves;
 
-  await tap(page, '[data-lang="ja"]');
+  await speak(page, "ja");
   s = await state(page);
   expect(s).toMatchObject({
     lang: "ja",
-    pitch: STRINGS.ja.pagePitch,
+    pitch: "カードゲームを選んで、コンピュータと勝負してみましょう。",
     unreviewed: true,
     status: "あなたの番です。",
     blurb: STRINGS.ja.saysGoFish,
@@ -184,7 +188,7 @@ test("changing language moves nothing below the header", async ({ page }) => {
     }));
   const english = await top();
   const englishParts = await parts();
-  await tap(page, '[data-lang="ja"]');
+  await speak(page, "ja");
   expect(await top(), JSON.stringify({ english: englishParts, japanese: await parts() })).toEqual(english);
   await sound(page, errors);
 });
@@ -209,6 +213,8 @@ test("the existing API index keeps every entry and export anchor and leads back 
   await expect(page.locator("pre").filter({ hasText: "function newGame" }).first()).toContainText(
     "options: NewGameOptions",
   );
+  // The documentation's own pages list the languages under one button.
+  await page.locator("header .lang-opener").click();
   await page.locator('header .lang a[data-lang="ja"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator("h1")).toContainText("newGame");

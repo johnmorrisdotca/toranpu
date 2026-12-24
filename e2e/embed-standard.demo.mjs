@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { serve } from "./demo.mjs";
+import { serve, speak } from "./demo.mjs";
 
 test("the shared builder previews a hand, card and pile and writes host formats", async ({ page }) => {
   const errors = [];
@@ -20,7 +20,7 @@ test("the shared builder previews a hand, card and pile and writes host formats"
     await expect(page.locator("#bld-code")).not.toHaveText("");
   }
   await expect(page.locator("#bld-code")).toContainText("/embed/pile/");
-  await page.locator('[data-lang="ja"]').click();
+  await speak(page, "ja");
   await expect(page.locator("#bld-maker-says")).toContainText("山札や捨て札の山");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);

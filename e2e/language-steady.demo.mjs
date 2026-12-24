@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
+import { speak } from "./demo.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const TYPES = {
@@ -64,12 +65,12 @@ for (const width of [390, 828, 1280])
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`http://steady.test/${PAGE}`);
     await expect(page.locator(BOARD).first()).toBeVisible();
-    await page.locator('[data-lang="en"]').first().click();
+    await speak(page, "en");
     const english = await places(page);
-    await page.locator('[data-lang="ja"]').first().click();
+    await speak(page, "ja");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     const japanese = await places(page);
-    await page.locator('[data-lang="en"]').first().click();
+    await speak(page, "en");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     const back = await places(page);
     for (const [name, one] of [

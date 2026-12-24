@@ -5,8 +5,8 @@ From [the README's Theming section](../README.md#theming--テーマの設定): t
 ## The demo's table
 
 The demo's table is themed, and is the worked example. It wears the family's
-one stylesheet, [`demo/family.css`](../demo/family.css), which is the same file
-byte for byte on every sibling's site (a test holds it to its hash), and one
+one stylesheet, from [Kazoku UI](https://www.npmjs.com/package/@johnmorrisdotca/kazoku-ui), the same
+on every sibling's site, and one
 of its own for the cards and the table, [`demo/toranpu.css`](../demo/toranpu.css).
 Every colour and size in both is a CSS custom property on `:root`:
 
@@ -14,7 +14,7 @@ Every colour and size in both is a CSS custom property on `:root`:
 | --- | --- | --- | --- |
 | `--page` | the page behind everything | `#f4efe4` | `#141614` |
 | `--ink` | text, and a pressed button | `#1f2320` | `#ece8dc` |
-| `--muted` | notes and labels | `#6b6f68` | `#a09d93` |
+| `--muted` | notes and labels | `#666a63` | `#a09d93` |
 | `--rule` | borders and rules | `#ddd6c6` | `#3a3d38` |
 | `--surface` | panels, fields and buttons | `#fbf8f1` | `#1d201e` |
 | `--felt`, `--felt-deep` | the table | `#2f5d4a`, `#1f4135` | `#214337`, `#152c24` |
@@ -26,7 +26,7 @@ Every colour and size in both is a CSS custom property on `:root`:
 | `--font`, `--mono` | the type: the system's own, and its monospace | | |
 | `--card`, `--card-ink`, `--card-red` | a card's face, its black suits and its red | `#fffdf8`, `#1b1b1b`, `#c2272d` | the same |
 | `--card-w`, `--card-h` | a card's size (46px by 68px on a phone) | `58px`, `84px` | |
-| `--intro-room`, `--intro-room-wide` | room kept for the header's words, so that changing language moves nothing | `11.5rem`, `7rem` | |
+| `--intro-room`, `--intro-room-wide` | room kept for the header's words, so that changing language moves nothing | `8rem`, `5.25rem` | |
 
 The page follows the device's light or dark setting; `data-theme="light"` or
 `"dark"` on `<html>` forces one. To give a copy of the table another look, set
