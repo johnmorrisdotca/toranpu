@@ -446,7 +446,7 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
   toranpu deal --seed 42            シードでシャッフルして13枚ずつ4人に配ります
   toranpu deal -n 2 -e 5 -s 42      5枚ずつ2人に配り、残りも表示します
   toranpu deal hearts --seed 42     そのゲームの最初の配り方を席ごとに表示します
-  toranpu play euchre --seed 42     コンピュータ同士で1ゲーム行い、勝者を表示します
+  toranpu play euchre --seed 42     コンピューター同士で1ゲーム行い、勝者を表示します
   toranpu play hearts -s 42 --text  同じゲームを、すべての手を言葉で表示します
   toranpu check saved.json          保存したゲームかどうか確かめます（--stdin も可）
 
@@ -491,7 +491,7 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
     cliSavedGoing: "{game}（{n}人）、シード {seed}、{moves}手。進行中: 次は{player}の番です",
     cliPlayed: "{game}（{n}人）、シード {seed}: {moves}手。勝者は{players}",
     cliScores: "得点: {scores}",
-    pagePitch: "トランプ1組と、コンピュータと遊べる12種類のカードゲームです。ゲームを選んで、1回遊んでみてください。",
+    pagePitch: "トランプ1組と、コンピューターと遊べる12種類のカードゲームです。ゲームを選んで、1回遊んでみてください。",
     pageName: "「トランプ」は、プレイングカードを指すふだんの日本語です。",
     pageNameLink: "名前について（英語）",
     pageFoot:
@@ -502,7 +502,7 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
     pageDeal: "配る",
     pageYourHand: "あなたの手札",
     pageYou: "あなた",
-    pageComputer: "コンピュータ",
+    pageComputer: "コンピューター",
     pageCards: "{n}枚",
     pageScore: "{n}点",
     pageBid: "ビッド {n}",

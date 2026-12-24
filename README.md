@@ -5,7 +5,7 @@
 <p align="center"><strong>A deck of playing cards and twelve card games, each with a computer player.</strong><br>
 Hearts, Spades, Euchre, Cribbage, Oh Hell, Crazy Eights, Go Fish, Big Two, President, Gin Rummy, War and Stack Up: the rules as pure functions, seeded deals, saved games, and a table that runs anywhere, in your own card backs and faces if you like.</p>
 
-<p align="center" lang="ja"><strong>トランプ1組と、コンピュータと遊べる12種類のカードゲームです。</strong><br>
+<p align="center" lang="ja"><strong>トランプ1組と、コンピューターと遊べる12種類のカードゲームです。</strong><br>
 ハーツ、スペード、ユーカー、クリベッジ、オー・ヘル、クレイジーエイト、ゴーフィッシュ、ビッグツー、大富豪、ジン・ラミー、戦争、積み上げ。ルールは純粋関数で、シードからカードを配り、ゲームを保存できます。対戦テーブルはどこでも動き、好みの絵柄の表面や裏面も使えます。</p>
 
 <p align="center">
@@ -20,7 +20,7 @@ Hearts, Spades, Euchre, Cribbage, Oh Hell, Crazy Eights, Go Fish, Big Two, Presi
 
 <p align="center"><a href="https://johnmorrisdotca.github.io/toranpu/"><strong>Play a hand against the computer →</strong></a> · <a href="https://johnmorrisdotca.github.io/toranpu/docs/">Documentation</a> · <a href="https://johnmorrisdotca.github.io/toranpu/docs/guides/getting-started.html">Getting started</a> · <a href="https://johnmorrisdotca.github.io/toranpu/api.html">API reference</a></p>
 
-<p align="center" lang="ja"><a href="https://johnmorrisdotca.github.io/toranpu/"><strong>コンピュータと一局遊ぶ →</strong></a> · <a href="https://johnmorrisdotca.github.io/toranpu/docs/">ドキュメント</a> · <a href="https://johnmorrisdotca.github.io/toranpu/docs/guides/getting-started.html">はじめに</a> · <a href="https://johnmorrisdotca.github.io/toranpu/api.html">API リファレンス</a></p>
+<p align="center" lang="ja"><a href="https://johnmorrisdotca.github.io/toranpu/"><strong>コンピューターと一局遊ぶ →</strong></a> · <a href="https://johnmorrisdotca.github.io/toranpu/docs/">ドキュメント</a> · <a href="https://johnmorrisdotca.github.io/toranpu/docs/guides/getting-started.html">はじめに</a> · <a href="https://johnmorrisdotca.github.io/toranpu/api.html">API リファレンス</a></p>
 
 <table align="center">
 <tr>
@@ -47,13 +47,13 @@ A playing card library and a card game engine for JavaScript and TypeScript:
 a standard 52-card deck with a seeded shuffle, and the full rules of twelve
 classic card games, each with a computer opponent (a bot) for every seat.
 
-JavaScript と TypeScript 向けのトランプライブラリー兼カードゲームエンジンです。標準の52枚をシードでシャッフルでき、定番のカードゲーム12種類のルールをすべて備えています。どのゲームでも、どの席もコンピュータ（ボット）に任せられます。
+JavaScript と TypeScript 向けのトランプライブラリー兼カードゲームエンジンです。標準の52枚をシードでシャッフルでき、定番のカードゲーム12種類のルールをすべて備えています。どのゲームでも、どの席もコンピューター（ボット）に任せられます。
 
 - **What is different.** The games are complete, down to the rules a table
   argues about, and every one answers the same few questions, so one table
   plays all twelve. The computers see only what their seat could see. A game is
   its seed and its moves, so it can be saved, shared, replayed and checked.
-  <br>**ほかと違うところ。** 遊ぶ人の間で意見が分かれる細かなルールまで揃っています。どのゲームも同じ操作で進められるので、1つのテーブルで12種類すべてを遊べます。コンピュータに見えるのは、その席から分かることだけです。ゲームはシードと打った手で表せるので、保存、共有、再生、検証ができます。
+  <br>**ほかと違うところ。** 遊ぶ人の間で意見が分かれる細かなルールまで揃っています。どのゲームも同じ操作で進められるので、1つのテーブルで12種類すべてを遊べます。コンピューターに見えるのは、その席から分かることだけです。ゲームはシードと打った手で表せるので、保存、共有、再生、検証ができます。
 - **What it costs a project.** Nothing: no dependencies, and one import. One
   game on its own is about 8 kB.
   <br>**導入の負担はありません。** 依存パッケージはなく、import は1つだけです。1ゲームだけなら約8 kBです。
@@ -93,10 +93,10 @@ Or with nothing to install, [play a hand in the demo](https://johnmorrisdotca.gi
 
 - **Anybody building a card table.** The rules, the deal, the turn order, the
   scoring and the computer players are done. You draw the cards.
-  <br>**対戦テーブルを作りたい方。** ルール、配り方、手番、得点計算、コンピュータの操作は揃っています。カードの描画は自分で行います。
+  <br>**対戦テーブルを作りたい方。** ルール、配り方、手番、得点計算、コンピューターの操作は揃っています。カードの描画は自分で行います。
 - **Games sites and apps.** Twelve games behind one interface, playable by
   people, computers or any mix, with saves that cannot be tampered with.
-  <br>**ゲームサイトやアプリ。** 1つのインターフェースで12種類のゲームを使えます。人だけでも、コンピュータだけでも、混ざっていても遊べます。保存データは改ざんできません。
+  <br>**ゲームサイトやアプリ。** 1つのインターフェースで12種類のゲームを使えます。人だけでも、コンピューターだけでも、混ざっていても遊べます。保存データは改ざんできません。
 - **Bots and research.** Pure functions over plain data: play a million games
   in a loop, or replay any game from its seed.
   <br>**ボットや研究に。** 単純なデータを扱う純粋関数です。ループで100万局回したり、シードから任意のゲームを再生したりできます。
@@ -122,7 +122,7 @@ The full list of features is in [Features and API overview](docs/guides/features
 
 Each picture is a part of [the demo](https://johnmorrisdotca.github.io/toranpu/), taken with `pnpm screenshots:readme`, in light and dark. The deal is a seed (`?seed=2026`) and the computers answer at once, so the same pictures come again.
 
-各画像は[デモ](https://johnmorrisdotca.github.io/toranpu/)の一部を、`pnpm screenshots:readme` でライトとダークの両方で撮ったものです。配り方はシード（`?seed=2026`）で決まり、コンピュータはすぐに応答するので、撮り直しても同じ画像になります。
+各画像は[デモ](https://johnmorrisdotca.github.io/toranpu/)の一部を、`pnpm screenshots:readme` でライトとダークの両方で撮ったものです。配り方はシード（`?seed=2026`）で決まり、コンピューターはすぐに応答するので、撮り直しても同じ画像になります。
 
 <table>
 <tr>
@@ -277,7 +277,7 @@ plain functions over plain data; **the deck**, for a game of your own; and
 them. The example below is the same small table each time, a game of Go
 Fish against two computers with a button for every move you may make.
 
-Toranpu は、単純なデータを扱う普通の関数でできた**ゲーム**、自作のゲームに使える**デッキ**、ゲームを状態として保持する **React フック**の3つから成り、それぞれを単独で使えます。テーブルの描画は自分で行い、必要に応じて[カードの裏面](docs/guides/ja/deck-sounds-and-designs.md#カードの裏面)と[カードの音](docs/guides/ja/deck-sounds-and-designs.md#カードの音)を使えます。以下の例はどれも同じ小さなテーブルです。コンピュータ2人を相手にゴーフィッシュを遊び、選べる手ごとにボタンがあります。
+Toranpu は、単純なデータを扱う普通の関数でできた**ゲーム**、自作のゲームに使える**デッキ**、ゲームを状態として保持する **React フック**の3つから成り、それぞれを単独で使えます。テーブルの描画は自分で行い、必要に応じて[カードの裏面](docs/guides/ja/deck-sounds-and-designs.md#カードの裏面)と[カードの音](docs/guides/ja/deck-sounds-and-designs.md#カードの音)を使えます。以下の例はどれも同じ小さなテーブルです。コンピューター2人を相手にゴーフィッシュを遊び、選べる手ごとにボタンがあります。
 
 The API on its own and a page in plain HTML are in [More examples](docs/guides/more-examples.md).
 
@@ -314,7 +314,7 @@ one move every `computerDelay` milliseconds (700 unless said, so that a person
 can follow them; 0 here). In Next.js, use it from a client component
 (`"use client"`).
 
-`useCardGame(kind, options, computerDelay)` はゲームを保持し、手番の人が選べる手を示します。コンピュータは `computerDelay` ミリ秒ごとに自動で1手進めます。既定は人が手を追えるよう700ミリ秒で、この例では0です。Next.js ではクライアントコンポーネント（`"use client"`）から使います。
+`useCardGame(kind, options, computerDelay)` はゲームを保持し、手番の人が選べる手を示します。コンピューターは `computerDelay` ミリ秒ごとに自動で1手進めます。既定は人が手を追えるよう700ミリ秒で、この例では0です。Next.js ではクライアントコンポーネント（`"use client"`）から使います。
 
 ### Vue
 
@@ -424,11 +424,11 @@ console.log(cardName({ suit: "hearts", rank: 12 }));        // → queen of hear
 console.log(rest.length, writeCards(shuffledDeck(7)).length);   // → 32 52
 ```
 
-### Let the computers play a whole game / コンピュータ同士で最後まで遊ぶ
+### Let the computers play a whole game / コンピューター同士で最後まで遊ぶ
 
 Every game has its own computer player, which sees only what its seat could see. Four of them play a game of Hearts to 100:
 
-ゲームごとに専用のコンピュータがいて、その席で分かることだけを使います。ここでは4席のコンピュータが、終了点を100点とするハーツを遊びます。
+ゲームごとに専用のコンピューターがいて、その席で分かることだけを使います。ここでは4席のコンピューターが、終了点を100点とするハーツを遊びます。
 
 ```ts
 import { newGame, playComputers, rulesFor, toText } from "@johnmorrisdotca/toranpu";
@@ -589,7 +589,7 @@ every game and every browser part is an entry point of its own, so a page
 loads only what it uses. The file-by-file tree, with where the tests, scripts,
 sounds and demo sit, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-各ゲームには `src/games/` の下に専用のフォルダーがあり、純粋関数で書いたルール、型、コンピュータの操作、テーブルの状態をテキストで保存するコードが入っています。12種類のカードゲームと3種類のソリティアは、デッキ、保存、表示文を共有します。描画は `ui/` に分けてあるので、ルールは DOM なしで動きます。ゲームごと、ブラウザー向けの部分ごとにエントリーポイントがあり、ページは使うものだけを読み込みます。テスト、スクリプト、音、デモの場所も含めたファイル構成は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にあります。
+各ゲームには `src/games/` の下に専用のフォルダーがあり、純粋関数で書いたルール、型、コンピューターの操作、テーブルの状態をテキストで保存するコードが入っています。12種類のカードゲームと3種類のソリティアは、デッキ、保存、表示文を共有します。描画は `ui/` に分けてあるので、ルールは DOM なしで動きます。ゲームごと、ブラウザー向けの部分ごとにエントリーポイントがあり、ページは使うものだけを読み込みます。テスト、スクリプト、音、デモの場所も含めたファイル構成は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にあります。
 
 <a name="the-name"></a>
 

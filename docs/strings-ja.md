@@ -118,7 +118,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `cliSavedGoing` | {game} for {n}, seed {seed}, {moves} moves. Not over: {player} to play. | {game}（{n}人）、シード {seed}、{moves}手。進行中: 次は{player}の番です |
 | `cliPlayed` | {game} for {n}, seed {seed}: {moves} moves. Won by {players}. | {game}（{n}人）、シード {seed}: {moves}手。勝者は{players} |
 | `cliScores` | Scores: {scores} | 得点: {scores} |
-| `pagePitch` | A deck of playing cards and twelve card games, each with a computer player. Pick a game and play a hand. | トランプ1組と、コンピュータと遊べる12種類のカードゲームです。ゲームを選んで、1回遊んでみてください。 |
+| `pagePitch` | A deck of playing cards and twelve card games, each with a computer player. Pick a game and play a hand. | トランプ1組と、コンピューターと遊べる12種類のカードゲームです。ゲームを選んで、1回遊んでみてください。 |
 | `pageName` | Toranpu is the everyday Japanese word for a deck of playing cards. | 「トランプ」は、プレイングカードを指すふだんの日本語です。 |
 | `pageNameLink` | About the name | 名前について（英語） |
 | `pageFoot` | Every deal here comes from its seed, so a seed can be shared. Nothing leaves this device. | 配り方はすべてシードで決まるので、シードを伝えれば同じ配り方になります。データはこの端末の外に出ません。 |
@@ -128,7 +128,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `pageDeal` | Deal | 配る |
 | `pageYourHand` | Your hand | あなたの手札 |
 | `pageYou` | You | あなた |
-| `pageComputer` | computer | コンピュータ |
+| `pageComputer` | computer | コンピューター |
 | `pageCards` | cards: {n} | {n}枚 |
 | `pageScore` | score {n} | {n}点 |
 | `pageBid` | bid {n} | ビッド {n} |
@@ -365,7 +365,7 @@ and in Japanese:
   toranpu deal --seed 42            シードでシャッフルして13枚ずつ4人に配ります
   toranpu deal -n 2 -e 5 -s 42      5枚ずつ2人に配り、残りも表示します
   toranpu deal hearts --seed 42     そのゲームの最初の配り方を席ごとに表示します
-  toranpu play euchre --seed 42     コンピュータ同士で1ゲーム行い、勝者を表示します
+  toranpu play euchre --seed 42     コンピューター同士で1ゲーム行い、勝者を表示します
   toranpu play hearts -s 42 --text  同じゲームを、すべての手を言葉で表示します
   toranpu check saved.json          保存したゲームかどうか確かめます（--stdin も可）
 
