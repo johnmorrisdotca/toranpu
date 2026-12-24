@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [2.20.0] - 2026-12-24
+
 ### Added
 
 - The demo has a page header and credits, and a "Put it in your page" panel with the code for a script tag, a module, React, Vue, Angular, Svelte and an iframe. Each embed page has a credit line. デモに、ページ上部の説明とクレジット、「自分のページに入れる」パネルを加えました。パネルでは、script タグ、モジュール、React、Vue、Angular、Svelte、iframe のコードを選べます。各埋め込みページにもクレジットを加えました。
@@ -617,7 +619,8 @@ as it did, and a game saved by 1.1.0 is read by 1.2.0.
 - A demo where a hand of any game can be played against the computer,
   published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/toranpu/compare/v2.18.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/toranpu/compare/v2.20.0...HEAD
+[2.20.0]: https://github.com/johnmorrisdotca/toranpu/compare/v2.19.0...v2.20.0
 [2.18.0]: https://github.com/johnmorrisdotca/toranpu/compare/v2.17.0...v2.18.0
 [2.17.0]: https://github.com/johnmorrisdotca/toranpu/compare/v2.16.0...v2.17.0
 [2.16.0]: https://github.com/johnmorrisdotca/toranpu/compare/v2.15.1...v2.16.0

@@ -788,10 +788,6 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 [CHANGELOG.md](./CHANGELOG.md) をご覧ください。
 
-The latest release, 2.19.0, adds searching for games by kind, in English, Japanese or French.
-
-最新リリースの2.19.0で、英語、日本語、フランス語の言葉を使って、ゲームを種類で探せるようになりました。
-
 ## Licence / ライセンス
 
 [MIT](./LICENSE) © John Morris. The plain and four-colour faces and the card backs were drawn for Toranpu. The other included artwork and sounds are CC0 or public domain: the English pattern deck is by Dmitry Fomin; in the realistic deck, the number cards and three of the aces are by Byron Knoll and the other cards are Fomin's; and the card sounds are from Kenney's Casino Audio. [docs/credits.md](docs/credits.md) gives the source of each and the date its licence was checked.
