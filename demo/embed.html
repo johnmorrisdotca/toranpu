@@ -18,7 +18,7 @@
       .felt[data-felt="true"] { background: radial-gradient(circle at 50% 40%, var(--felt, #2f5d4a), var(--felt-deep, #1f4135)); }
       .names { margin: 0; font-size: 14px; line-height: 1.4; min-height: 1.4em; }
       button { min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-weight: 600; }
-      .credit { justify-self: end; font-size: 12px; opacity: .7; color: inherit; min-height: 24px; display: inline-flex; align-items: center; }
+      kazoku-page-credits { justify-self: end; }
       .bad { margin: 0; font-size: 14px; }
       button, select, summary, label, input[type="range"], input[type="checkbox"], input[type="radio"] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     </style>
@@ -27,7 +27,8 @@
     <div class="felt" id="felt" data-felt="true"></div>
     <p class="names" id="names" hidden></p>
     <button type="button" id="turn" hidden></button>
-    <a class="credit" href="https://johnmorrisdotca.github.io/toranpu/" target="_blank" rel="noopener">Toranpu</a>
+    <!--frame:credits-->
+    <script type="module" src="../page-frame.js"></script>
     <script type="module">
       import { STRINGS, namesList } from "../dist/index.js";
       import { CARD_DESIGNS, faceName, isCardFace } from "../dist/card-faces.js";
@@ -36,7 +37,7 @@
 
       const q = new URLSearchParams(location.search.length > 1 ? location.search : location.hash.slice(1));
       const legacy = q.has("hand") || q.has("card");
-      if (!legacy) { document.body.style.padding = "4px"; document.getElementById("felt").style.padding = "0"; document.getElementById("felt").dataset.felt = "false"; document.querySelector(".credit").hidden = true; }
+      if (!legacy) { document.body.style.padding = "4px"; document.getElementById("felt").style.padding = "0"; document.getElementById("felt").dataset.felt = "false"; }
       const size = ["small", "medium", "large"].includes(q.get("size")) ? q.get("size") : "medium";
       const on = (name) => q.has(name) && !["off", "0", "false", "no"].includes((q.get(name) ?? "").toLowerCase());
       const asked = (q.get("lang") ?? navigator.language).toLowerCase();

@@ -2,8 +2,8 @@
 // Plain JavaScript, so that reading files needs no Node types. `pnpm docs:make` rewrites what is made.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import { describe, expect, it } from "vitest";
-import { FAMILY, familyRepo } from "@johnmorrisdotca/kazoku-ui/family-template";
 
 import * as cardBacks from "./card-backs.ts";
 import * as cardFaces from "./card-faces.ts";
@@ -508,7 +508,7 @@ describe("the README on piles", () => {
 
 describe("the README on embedding", () => {
   it("gives the heights the demo writes, and the card widths the sizes draw", () => {
-    const panel = readFileSync("demo/embeds.js", "utf8");
+    const panel = readFileSync("demo/snippets.js", "utf8");
     const heights = JSON.parse(/FRAME_HEIGHTS = (\{[^}]+\})/.exec(panel)[1].replace(/(\w+):/g, '"$1":'));
     const rows = table("| Size | The iframe shows |");
     expect(rows.map((row) => row[0].replaceAll("`", ""))).toEqual(Object.keys(heights));
@@ -1025,6 +1025,7 @@ for (const [code, name] of [
   });
 
 describe("the family's look", () => {
+  const css = readFileSync(familyCssPath(), "utf8");
   it("the site script uses the family's header and footer, and its own stylesheet after the family's", () => {
     const site = readFileSync("scripts/site.mjs", "utf8");
     for (const part of ["familyHead(", "familyHeader(", "familyUnreviewed(", "familyFooter(", "FAMILY_SCRIPT"])
