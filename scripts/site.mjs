@@ -55,7 +55,7 @@ const API_HEADER = {
   },
   ja: {
     name: "トランプ Toranpu",
-    what: "API リファレンス",
+    what: "API リファレンス（英語）",
     description: "Toranpu パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。",
   },
 };

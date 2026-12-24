@@ -36,6 +36,12 @@ body {
   }
 }
 
+/* On a narrow window the links take a row of their own in both languages, whichever sentence is longer. */
+@media (max-width: 999px) {
+  header .intro {
+    flex-basis: 100%;
+  }
+}
 kazoku-page-header {
   margin-bottom: 12px;
 }

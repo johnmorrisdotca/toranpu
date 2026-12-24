@@ -65,6 +65,7 @@ const PAGE = {
     embedShow: "Show",
     embedFaceDown: "Face down",
     embedFlip: "Tap to turn over",
+    pageApi: "API",
   },
   ja: {
     pitch: "カードゲームを選んで、コンピュータと勝負してみましょう。",
@@ -74,6 +75,7 @@ const PAGE = {
     embedShow: "表示",
     embedFaceDown: "裏向き",
     embedFlip: "タップで裏返す",
+    pageApi: "API",
   },
 };
 const words = (lang) => ({

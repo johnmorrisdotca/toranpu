@@ -27,7 +27,7 @@ const words = {
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
+    pageApi: "API",
     pitch: "手札、カード、山札を選んで表示を確認し、ページに埋め込むコードをコピーできます。",
     name: "「トランプ」は、日本語でplaying cardsを指す言葉です。",
     nameLink: "名前について",
