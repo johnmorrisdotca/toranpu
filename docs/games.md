@@ -343,7 +343,7 @@ Source: [pagat.com/rummy/ginrummy.html](https://www.pagat.com/rummy/ginrummy.htm
   card. If neither player can finish, the one with fewer cards loses. If they
   have the same number, the game is a draw.
 - **The winnings.** The cards a player wins go under their pile shuffled, so
-  that a game cannot loop for ever. The shuffle comes from the seed, so a saved
+  that a game cannot loop forever. The shuffle comes from the seed, so a saved
   game replays the same way.
 - **The end.** The game ends when one player has every card, or when the turns
   chosen for it run out. Then the player with more cards wins, and equal piles
