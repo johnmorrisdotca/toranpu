@@ -709,8 +709,8 @@ Toranpu は、同じサイトのために作られた 49 個のパッケージ�
 
 **Geography & data / 地理とデータ**
 
-- [Address Plus](https://github.com/johnmorrisdotca/address-plus) (アドレスプラス), [demo](https://johnmorrisdotca.github.io/address-plus/): postal addresses of seven countries.
-  7か国の住所。
+- [Address Plus](https://github.com/johnmorrisdotca/address-plus) (アドレスプラス), [demo](https://johnmorrisdotca.github.io/address-plus/): address parsing and formatting.
+  住所の解析と整形。
 - [Chizu](https://github.com/johnmorrisdotca/chizu) (地図), [demo](https://johnmorrisdotca.github.io/chizu/): maps of the world and its regions.
   世界と各地域の地図。
 - [Hako Devices](https://github.com/johnmorrisdotca/hako-devices) (箱), [demo](https://johnmorrisdotca.github.io/hako-devices/): computer, phone and console drawings.
@@ -787,10 +787,6 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 See [CHANGELOG.md](./CHANGELOG.md).
 
 [CHANGELOG.md](./CHANGELOG.md) をご覧ください。
-
-The latest release, 2.19.0, adds searching for games by kind, in English, Japanese or French.
-
-最新リリースの2.19.0で、英語、日本語、フランス語の言葉を使って、ゲームを種類で探せるようになりました。
 
 ## Licence / ライセンス
 

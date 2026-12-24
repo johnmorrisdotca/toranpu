@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/toranpu",
-  "version": "2.19.0",
+  "version": "2.20.0",
   "description": "Toranpu \u30c8\u30e9\u30f3\u30d7 \u2014 Playing cards, card games and solitaire: Hearts, Spades, Euchre, Cribbage, Oh Hell, Crazy Eights, Go Fish, Big Two, President, Gin Rummy, War and Stack Up; solitaires, seeded deals and computer players. Zero dependencies.",
   "keywords": [
     "big-two",
@@ -263,7 +263,7 @@
     "@angular/platform-browser": "^22.2.4",
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "^1.14.3",
+    "@johnmorrisdotca/kazoku-ui": "^1.17.1",
     "@playwright/test": "^1.63.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@testing-library/dom": "10.4.2",
