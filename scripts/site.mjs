@@ -32,7 +32,7 @@ const HEADER = {
   ja: {
     name: "トランプ Toranpu",
     what: "カードゲーム",
-    description: "トランプ1組と、コンピュータと遊べる12種類のカードゲームです。",
+    description: "トランプ1組と、コンピューターと遊べる12種類のカードゲームです。",
   },
 };
 const BUILDER_HEADER = {
