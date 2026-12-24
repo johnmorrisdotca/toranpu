@@ -13,15 +13,15 @@ import { CARD_GAME_TABLES, fromJSON, newGame, playComputers, rulesFor, toJSON, t
 CARD_GAME_TABLES.euchre;      // { fewestPlayers: 4, mostPlayers: 4, defaultPlayers: 4, sizes: [5, 10], defaultSize: 10 }
 
 const start = newGame("euchre", { players: ["North", "East", "South", "West"], seed: 42, computers: [true, true, true, true] })!;
-const { game, moves } = playComputers("euchre", start);   // computers in every seat play it out
+const { game, moves } = playComputers("euchre", start);   // computers play every seat to the end
 const rules = rulesFor("euchre");
 rules.over(game);             // true
 rules.winners(game);          // [0, 2]: North and South
 game.scores;                  // [11, 6]
 moves.length;                 // 330
 
-const saved = toJSON("euchre", game);    // the table, the seed and the moves; never a hand
-fromJSON(saved)!.kind;                   // "euchre": every move played through the rules again
+const saved = toJSON("euchre", game);    // the setup, seed and moves; no hands
+fromJSON(saved)!.kind;                   // "euchre": every move was replayed under the rules
 toText("euchre", game).split("\n")[0];   // "Euchre for 4, seed 42: North, East, South, West"
 ```
 

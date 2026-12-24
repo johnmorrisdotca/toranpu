@@ -47,7 +47,7 @@ Biome はファミリーの共通設定で整形とリントを検査します�
 pnpm install --frozen-lockfile
 pnpm check             # lint, types, coverage, build, package and source size
 pnpm lint              # Biome formatting and lint checks
-pnpm test:coverage     # Vitest with its coverage floors
+pnpm test:coverage     # Vitest with its coverage thresholds
 pnpm test:cli          # the command line, as a child process
 pnpm test:package      # pack it as npm does, install it and import every entry
 TORANPU_TEST_PORT=8951 pnpm test:demo # Playwright browser tests, screenshots and axe
