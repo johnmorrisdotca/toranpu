@@ -213,7 +213,9 @@ test("the existing API index keeps every entry and export anchor and leads back 
   await expect(page.locator("pre").filter({ hasText: "function newGame" }).first()).toContainText(
     "options: NewGameOptions",
   );
-  await speak(page, "ja");
+  // The documentation's own pages list the languages under one button.
+  await page.locator("header .lang-opener").click();
+  await page.locator('header .lang a[data-lang="ja"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator("h1")).toContainText("newGame");
   await page.getByRole("link", { name: "デモ", exact: true }).click();
