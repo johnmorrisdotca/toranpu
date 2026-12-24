@@ -3,7 +3,7 @@
 import { expect, test } from "@playwright/test";
 import { arrangeCards, handLayout } from "../dist/element.js";
 import { STRINGS } from "../dist/index.js";
-import { at, open, sound, tap } from "./demo.mjs";
+import { at, open, sound, speak, tap } from "./demo.mjs";
 
 /** The hand as the page holds it: what it says, and what is drawn in it. */
 const read = (page, id) =>
@@ -309,7 +309,7 @@ test("a closed hand opens into a fan with a tap, and closes with another; the sl
 
 test("the hands speak Japanese", async ({ page }) => {
   const errors = await open(page, "?seed=1");
-  await tap(page, '[data-lang="ja"]');
+  await speak(page, "ja");
   await tap(page, at("hand-hide"));
   await settled(page, "hide-hand");
   expect((await read(page, "hide-hand")).label).toBe("伏せた手札（7枚）");

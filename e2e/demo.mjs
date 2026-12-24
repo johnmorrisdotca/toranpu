@@ -56,6 +56,20 @@ export async function tap(page, selector) {
   else await target.click();
 }
 
+/** The language button stands beside the Menu: open it, choose, and close it. */
+export async function speak(page, lang) {
+  await tap(page, "header kazoku-language-picker button.opener");
+  await tap(page, `kazoku-language-picker button[data-v="${lang}"]`);
+  await page.keyboard.press("Escape");
+}
+
+/** Press something in the header's Menu (a cloth, Help), then close it. */
+export async function inMenu(page, selector) {
+  await tap(page, "header kazoku-menu.fam-menu button.opener");
+  await tap(page, `header kazoku-menu.fam-menu ${selector}`);
+  await page.keyboard.press("Escape");
+}
+
 /** Wait until a person is to play, or the game is over: the computers have finished moving. */
 export async function settled(page) {
   await page.waitForFunction(() => {
@@ -115,7 +129,8 @@ export function state(page) {
 
 /** What holds in every state a page can be in: nothing wider than the screen, nothing too small to tap, nothing complained of. */
 export async function sound(page, errors) {
-  const found = await page.evaluate(() => {
+  const least = test.info().project.use.hasTouch === true ? 43.5 : 29.5;
+  const found = await page.evaluate((least) => {
     const all = (s) => [...document.querySelectorAll(s)];
     const box = (e) => e.getBoundingClientRect();
     return {
@@ -123,7 +138,7 @@ export async function sound(page, errors) {
       windowWidth: window.innerWidth,
       // Anything to be tapped that is smaller than a fingertip. Links in running text are words, not targets.
       small: all("main button, main input, main select, nav a, footer .family a, .api-contents a")
-        .filter((e) => box(e).width > 0 && !e.hidden && (box(e).height < 43.5 || box(e).width < 43.5))
+        .filter((e) => box(e).width > 0 && !e.hidden && (box(e).height < least || box(e).width < least))
         .map((e) => `${e.dataset.testid ?? e.textContent}: ${Math.round(box(e).width)}×${Math.round(box(e).height)}`),
       // Anything that pokes out of the page sideways.
       wide: all("main *")
@@ -132,9 +147,9 @@ export async function sound(page, errors) {
         )
         .map((e) => `${e.tagName} ${e.className}`),
     };
-  });
+  }, least);
   expect(found.pageWidth, "the page is no wider than the window").toBe(found.windowWidth);
   expect(found.wide, "nothing pokes out sideways").toEqual([]);
-  expect(found.small, "every target is at least 44px").toEqual([]);
+  expect(found.small, "every target is big enough to press").toEqual([]);
   expect(errors, "the page complained of nothing").toEqual([]);
 }

@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 import { cardFaceSvg, JOKERS } from "../dist/card-faces.js";
 import { ENGLISH_PATTERN } from "../dist/designs/english.js";
 import { FULL_DECK } from "../dist/index.js";
-import { at, open, sound, tap } from "./demo.mjs";
+import { at, open, sound, speak, tap } from "./demo.mjs";
 
 const spread = (page) =>
   page.locator(at("design-spread")).evaluate((box) => ({
@@ -73,7 +73,7 @@ test("choose a design: the spread and its code follow, and the English pattern i
 test("in Japanese the cards are named in Japanese, and the jokers say ジョーカー", async ({ page }) => {
   const errors = await open(page, "?seed=1&design=english");
   await expect(page.locator(at("design-spread"))).toHaveAttribute("data-design", "english");
-  await tap(page, '[data-lang="ja"]');
+  await speak(page, "ja");
   await expect(page.locator(`${at("design-spread")} [data-card="KS"] svg`)).toHaveAttribute(
     "aria-label",
     "スペードのキング",

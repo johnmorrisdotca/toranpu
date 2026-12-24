@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 
 import { CARD_BACKS, cardBackSvg } from "../dist/card-backs.js";
 import { STRINGS } from "../dist/index.js";
-import { at, open, sound, tap } from "./demo.mjs";
+import { at, open, sound, speak, tap } from "./demo.mjs";
 
 const shown = (page) => page.locator(`${at("back-show")} svg`).evaluate((svg) => svg.outerHTML);
 
@@ -65,7 +65,7 @@ test("choose a back, colour it and write in its middle: the drawing, the code an
 
 test("the backs' words in Japanese", async ({ page }) => {
   const errors = await open(page, "?seed=1");
-  await tap(page, '[data-lang="ja"]');
+  await speak(page, "ja");
   await expect(page.locator(`${at("back-ink-dots")} span`)).toHaveText(STRINGS.ja.pageBackInkDots);
   await expect(page.locator("#backs-title")).toHaveText(STRINGS.ja.pageBacks);
   await expect(page.locator(at("back-own"))).toHaveText(STRINGS.ja.pageBackOwnColour);
