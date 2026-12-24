@@ -10,3 +10,4 @@ coverage/
 *.tgz
 .readme-examples/
 .docs-examples/
+.usage/
