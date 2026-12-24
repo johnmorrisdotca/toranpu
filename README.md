@@ -6,7 +6,7 @@
 Hearts, Spades, Euchre, Cribbage, Oh Hell, Crazy Eights, Go Fish, Big Two, President, Gin Rummy, War and Stack Up: the rules as pure functions, seeded deals, saved games and a ready-to-use card table. You can use your own card backs and faces.</p>
 
 <p align="center" lang="ja"><strong>トランプ1組と、コンピューターと遊べる12種類のカードゲームです。</strong><br>
-ハーツ、スペード、ユーカー、クリベッジ、オー・ヘル、クレイジーエイト、ゴーフィッシュ、ビッグツー、大富豪、ジン・ラミー、戦争、積み上げ。ルールは純粋関数で、シードからカードを配り、ゲームを保存できます。対戦テーブルはどこでも動き、好みの絵柄の表面や裏面も使えます。</p>
+ハーツ、スペード、ユーカー、クリベッジ、オー・ヘル、クレイジーエイト、ゴーフィッシュ、ビッグツー、大富豪、ジン・ラミー、戦争、積み上げ。ルールは純粋関数で、シードからカードを配り、ゲームを保存できます。すぐに使える対戦テーブルがあり、好みの絵柄の表面や裏面も使えます。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/toranpu/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/toranpu/actions/workflows/ci.yml/badge.svg"></a>
@@ -56,7 +56,7 @@ JavaScript と TypeScript 向けのトランプライブラリー兼カードゲ
   <br>**ほかと違うところ。** 遊ぶ人の間で意見が分かれる細かなルールまで揃っています。どのゲームも同じ操作で進められるので、1つのテーブルで12種類すべてを遊べます。コンピューターに見えるのは、その席から分かることだけです。ゲームはシードと打った手で表せるので、保存、共有、再生、検証ができます。
 - **Small.** No dependencies and one import. A single game is 5 to 10 kB
   minified.
-  <br>**導入の負担はありません。** 依存パッケージはなく、import は1つだけです。1ゲームだけなら最小化後で5〜10 kBです。
+  <br>**軽量です。** 依存パッケージはなく、import は1つだけです。1ゲームだけなら最小化後で5〜10 kBです。
 
 ## In 30 seconds / 30秒で試す
 
@@ -93,10 +93,10 @@ To try it without installing anything, [play a hand in the demo](https://johnmor
 
 - **Anybody building a card table.** The rules, the deal, the turn order, the
   scoring and the computer players are included. You build the interface.
-  <br>**対戦テーブルを作りたい方。** ルール、配り方、手番、得点計算、コンピューターの操作は揃っています。画面は自分で作ります。
+  <br>**対戦テーブルを作りたい方。** ルール、配り方、手番、得点計算、コンピュータープレイヤーは揃っています。画面は自分で作ります。
 - **Games sites and apps.** Twelve games behind one interface, for people,
   computers or a mix. Loading a saved game replays it, so illegal moves are rejected.
-  <br>**ゲームサイトやアプリ。** 1つのインターフェースで12種類のゲームを使えます。人だけでも、コンピューターだけでも、混ざっていても遊べます。保存データを読み込むと手順を再生するので、ルール違反の手は受け付けません。
+  <br>**ゲームサイトやアプリ。** 1つのインターフェースで12種類のゲームを使えます。人だけでも、コンピューターだけでも、混ざっていても遊べます。保存データを読み込むと手順を再生するので、ルール上できない手は受け付けません。
 - **Bots and research.** The rules are pure functions over plain data. Play a
   million games in a loop, or replay any game from its seed and moves.
   <br>**ボットや研究に。** 単純なデータを扱う純粋関数です。ループで100万局回したり、シードと打った手から任意のゲームを再生したりできます。
@@ -401,13 +401,13 @@ packed tarball and tested by `scripts/check-frameworks.mjs` before a release.
 The script opens each one in Chromium and WebKit, taps its buttons until the
 game ends, and checks that the result matches the seed and the taps.
 
-ここに載せた React、Vue、Svelte、Angular の例と、[その他の使用例](docs/guides/ja/more-examples.md#html-だけで使う)の HTML だけのページは、リリースで取り上げる前に `scripts/check-frameworks.mjs` で確かめます。配布用の tarball からビルドし、Chromium と WebKit で開いて、ボタンを押して最後まで遊びます。どの例も、シードとボタンを押した順から決まるゲームと一致する必要があります。
+ここに載せた React、Vue、Svelte、Angular の例と、[その他の使用例](docs/guides/ja/more-examples.md#html-だけで使う)の HTML だけのページは、リリース前に `scripts/check-frameworks.mjs` で確かめます。配布用の tarball からビルドし、Chromium と WebKit で開いて、ボタンを押して最後まで遊びます。どの例も、結果がシードとボタンを押した順から決まるとおりになるかを確認します。
 
 ## Examples / 使用例
 
 Every TypeScript and JavaScript block that can run is type-checked against the built package and run by `pnpm test:readme`, so the output after `// →` is what the code prints. The rules need no DOM, network or clock. A game is defined by its setup, seed and moves.
 
-実行できる TypeScript と JavaScript のコードブロックはすべて、ビルド済みのパッケージに対して型を検査し、`pnpm test:readme` で実行します。`// →` の後に書いてあるのは、コードの実際の出力です。ルールを動かすのにページ、ネットワーク、時計は不要です。ゲームは設定、シード、打った手で表せます。
+実行できる TypeScript と JavaScript のコードブロックはすべて、ビルド済みのパッケージに対して型を検査し、`pnpm test:readme` で実行します。`// →` の後に書いてあるのは、コードの実際の出力です。ルールを動かすのに DOM、ネットワーク、時計は不要です。ゲームは設定、シード、打った手で表せます。
 
 ### Deal from a seed / シードからカードを配る
 
@@ -589,7 +589,7 @@ every game and every browser part is an entry point of its own, so a page
 loads only what it uses. The full file tree, including tests, scripts,
 sounds and demo, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-各ゲームには `src/games/` の下に専用のフォルダーがあり、純粋関数で書いたルール、型、コンピューターの操作、テーブルの状態をテキストで保存するコードが入っています。12種類のカードゲームと3種類のソリティアは、デッキ、保存、表示文を共有します。描画は `ui/` に分けてあるので、ルールは DOM なしで動きます。ゲームごと、ブラウザー向けの部分ごとにエントリーポイントがあり、ページは使うものだけを読み込みます。テスト、スクリプト、音、デモの場所も含めたファイル構成は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にあります。
+各ゲームには `src/games/` の下に専用のフォルダーがあり、純粋関数で書いたルール、型、コンピュータープレイヤー、テーブルの状態をテキストで保存するコードが入っています。12種類のカードゲームと3種類のソリティアは、デッキ、保存、表示文を共有します。描画は `ui/` に分けてあるので、ルールは DOM なしで動きます。ゲームごと、ブラウザー向けの部分ごとにエントリーポイントがあり、ページは使うものだけを読み込みます。テスト、スクリプト、音、デモの場所も含めたファイル構成は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にあります。
 
 <a name="the-name"></a>
 

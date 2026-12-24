@@ -269,7 +269,7 @@ describe("check", () => {
     expect(run("check --stdin", { stdin: "" }).code).toBe(1);
     expect(JSON.parse(run("check --stdin --json", { stdin: "hello" }).out)).toMatchObject({ ok: false });
     expect(run("check --stdin --lang ja", { stdin: "hello" }).err).toBe(
-      "toranpu: 保存したゲームではありません。ルールどおりに再現できません\n",
+      "toranpu: 正しい保存データではありません。ルールどおりに再現できません\n",
     );
   });
 

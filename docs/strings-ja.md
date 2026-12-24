@@ -113,7 +113,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `cliRest` | Left: {cards} | 残り: {cards} |
 | `cliTurned` | Turned up: {cards} | 表にした札: {cards} |
 | `cliNoSave` | there is no saved game to check: name a file, or pipe one in with --stdin | 確かめる保存データがありません。ファイル名を指定するか、--stdin で渡してください |
-| `cliNotSaved` | that is not a valid saved game: it cannot be replayed under the rules | 保存したゲームではありません。ルールどおりに再現できません |
+| `cliNotSaved` | that is not a valid saved game: it cannot be replayed under the rules | 正しい保存データではありません。ルールどおりに再現できません |
 | `cliSavedOver` | {game} for {n}, seed {seed}, {moves} moves. Over: won by {players}. | {game}（{n}人）、シード {seed}、{moves}手。終了: 勝者は{players} |
 | `cliSavedGoing` | {game} for {n}, seed {seed}, {moves} moves. Not over: {player} to play. | {game}（{n}人）、シード {seed}、{moves}手。進行中: 次は{player}の番です |
 | `cliPlayed` | {game} for {n}, seed {seed}: {moves} moves. Won by {players}. | {game}（{n}人）、シード {seed}: {moves}手。勝者は{players} |
@@ -179,7 +179,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `pagePaste` | Read a game back | ゲームを読み込む |
 | `pagePasteHint` | Paste a game's code or its JSON | ゲームのコードか JSON を貼り付けます |
 | `pageRead` | Read | 読み込む |
-| `pageReadBad` | That is not a valid saved game: it cannot be replayed under the rules. | 保存したゲームではありません。ルールどおりに再現できません。 |
+| `pageReadBad` | That is not a valid saved game: it cannot be replayed under the rules. | 正しい保存データではありません。ルールどおりに再現できません。 |
 | `pageApi` | API | API（英語） |
 | `pageApiIntro` | Every export of every entry point, with its signature and doc comment. Generated from the source when the site is built. | すべてのエントリーポイントのすべてのエクスポートを、シグネチャとドキュメントコメント付きで一覧にしています。サイトをビルドするときにソースから作ります。 |
 | `pageBack` | Back to the table | 卓に戻る |
@@ -187,7 +187,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `pageToPlay` | {player} to play. | {player}の番です。 |
 | `pageSound` | Sound | 音 |
 | `pageSounds` | Card sounds | カードの音 |
-| `pageSoundsNote` | Recordings of real cards, played only when you turn them on. Tap a sound to hear it. The Sound button next to Deal plays them at the table during the game. | 本物のカードを録音した音です。卓が求めたときだけ鳴ります。押すと聞けます。「配る」の横の「音」をオンにすると、ゲームの進行に合わせて卓で鳴ります。 |
+| `pageSoundsNote` | Recordings of real cards, played only when you turn them on. Tap a sound to hear it. The Sound button next to Deal plays them at the table during the game. | 本物のカードを録音した音です。鳴るのは自分でオンにしたときだけです。押すと聞けます。「配る」の横の「音」をオンにすると、ゲームの進行に合わせて卓で鳴ります。 |
 | `pageSoundShuffle` | Shuffle | シャッフル |
 | `pageSoundDeal` | Deal | 配る |
 | `pageSoundFlip` | Turn over | めくる |
@@ -212,7 +212,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `rulesSpadesTitle` | SPADES | スペード |
 | `rulesSpades` | Bid the tricks you will take<br>Follow suit if you can<br>Spades are always trumps<br>Make your bid: 10 a trick<br>Fall short: lose your bid | 取るトリック数を宣言<br>同じスートを出す<br>スペードは常に切り札<br>宣言どおり：1トリック10点<br>足りなければ宣言分を失う |
 | `pageBranding` | Your own branding | 独自のブランド |
-| `pageBrandingNote` | Your own card backs, your own faces for the standard cards, and cards that no deck has, all drawn and turned over by Toranpu. The examples were made for this demo: a territory game in which each card shows a place with a soldier, a horse or a cannon. All the artwork was drawn for this demo. | サイト独自の裏面、標準のカードの表面、デッキにないカードを、すべてトランプが描いてめくります。ここにあるのはこのデモのための架空のカードで、兵士・馬・大砲のどれかが描かれた領地のカードです。絵はすべてこのデモ用に描いたものです。 |
+| `pageBrandingNote` | Your own card backs, your own faces for the standard cards, and cards that no deck has, all drawn and turned over by Toranpu. The examples were made for this demo: a territory game in which each card shows a place with a soldier, a horse or a cannon. All the artwork was drawn for this demo. | サイト独自の裏面、標準のカードの表面、デッキにないカードを、すべて Toranpu が描いてめくります。ここにあるのはこのデモのための架空のカードで、兵士・馬・大砲のどれかが描かれた領地のカードです。絵はすべてこのデモ用に描いたものです。 |
 | `pageBrandingTurn` | Turn them over | 裏返す |
 | `pageBrandingTerritories` | Cards no deck has, from a design the page registered | デッキにないカード（ページで登録したデザイン） |
 | `pageBrandingKings` | Faces for the standard cards: only the kings use custom art; the rest are plain | 標準のカードの表面: キングだけが独自で、ほかは標準のまま描かれます |
@@ -236,7 +236,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `handScrunched` | a hand of cards, squared up face down | 伏せてまとめた手札 |
 | `handSquared` | a hand of cards, squared up, {card} on top | まとめた手札（いちばん上は{card}） |
 | `pageHide` | Hand controls | 手札の操作 |
-| `pageHideNote` | Everything you can do with a hand on the page. Turn it face down, all at once or one card at a time, or turn over selected cards. Gather it into a bundle that hides the number of cards, or part it to pull one card out. Sort, group or shuffle it, remove or replace a card, and mark a card so you can follow it while it is face down. | 手札をその場で動かします。全部いっぺんに、または1枚ずつ伏せたり、選んだカードだけ裏返したりできます。枚数のわからない束にまとめたり、1枚を抜き出して見せたりもできます。並べ替え、まとめ方、混ぜる、捨てる、入れ替える、そして伏せたカードを追えるように印をつけることもできます。 |
+| `pageHideNote` | Everything you can do with a hand on the page. Turn it face down, all at once or one card at a time, or turn over selected cards. Gather it into a bundle that hides the number of cards, or part it to pull one card out. Sort, group or shuffle it, remove or replace a card, and mark a card so you can follow it while it is face down. | 手札をその場で動かします。全部いっぺんに、または1枚ずつ伏せたり、選んだカードだけ裏返したりできます。枚数のわからない束にまとめたり、1枚を抜き出して見せたりもできます。並べ替え、グループ分け、混ぜる、捨てる、入れ替えるといった操作ができ、伏せたカードを追えるように印をつけることもできます。 |
 | `pageHideAll` | Face down | 伏せる |
 | `pageHideOneByOne` | One by one | 1枚ずつ伏せる |
 | `pageShowHand` | Face up | 表にする |
@@ -279,7 +279,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `pagePilesNote` | A stock and a discard pile. The cards under the top card show as a stack, from neat to very messy. The seed keeps the layout the same, so when you draw a card, only the top changes. | 引くための山札と捨て札です。いちばん上の下にあるカードが重なって見え、きれいにそろった状態からひどく乱れた状態まで選べます。シードが同じなら山はいつも同じ見た目です。1枚引くと、変わるのはいちばん上だけです。 |
 | `pageMessiness` | Messiness | 乱れ具合 |
 | `pageTablePanel` | A whole table on your page | テーブルごとページに |
-| `pageTablePanelNote` | Any of the games, ready to play, in one tag: the seats, your hand, your legal moves, the stock and discard piles, and computers in the other seats. The table colour follows the swatches above, and the cards and messiness follow your choices on this page. | どのゲームも1行で遊べる状態で置けます。席、手札、出せる手、山札と捨て札、残りの席はコンピューター。テーブルの色は上の見本、カードと乱れ具合は上の選択に従います。 |
+| `pageTablePanelNote` | Any of the games, ready to play, in one tag: the seats, your hand, your legal moves, the stock and discard piles, and computers in the other seats. The table colour follows the swatches above, and the cards and messiness follow your choices on this page. | どのゲームもタグ1つで、遊べる状態で置けます。席、手札、選べる手、山札と捨て札、残りの席はコンピューター。テーブルの色は上の見本、カードと乱れ具合は上の選択に従います。 |
 | `pageTableGame` | Game | ゲーム |
 | `pagePileSeed` | Pile seed | 山のシード |
 | `pageDrawCard` | Draw a card | 1枚引く |
@@ -287,7 +287,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `embedTurn` | Turn over | 裏返す |
 | `embedBad` | Those are not cards. Write them as AS KH 10D (and JOKER, RULES or BLANK), or in the deck's one-letter codes. A hand holds at most four jokers, two rules cards and two blanks. | カードとして読めません。AS KH 10D のように（JOKER、RULES、BLANK も使えます）、またはデッキの1文字のコードで書いてください。1つの手札にはジョーカー4枚、ルールカード2枚、白紙2枚までです。 |
 | `pageEmbed` | Embed a hand | 手札を埋め込む |
-| `pageEmbedNote` | Put a hand of cards on any web page: enter the card ids, choose a size and copy one of the two snippets. The iframe needs no script on your page; the tag needs one script line. | どんな手札でも、どのウェブページにも置けます。カードのコードで書き、大きさを選んで、どちらかをコピーしてください。iframe ならページにスクリプトは要りません。タグならスクリプトを1行加えます。 |
+| `pageEmbedNote` | Put a hand of cards on any web page: enter the card ids, choose a size and copy one of the two snippets. The iframe needs no script on your page; the tag needs one script line. | どんな手札でも、どのウェブページにも置けます。カードIDを入力し、大きさを選んで、どちらかをコピーしてください。iframe ならページにスクリプトは要りません。タグならスクリプトを1行加えます。 |
 | `pageEmbedCards` | Cards | カード |
 | `pageEmbedSize` | Size | 大きさ |
 | `pageSizeSmall` | Small | 小 |

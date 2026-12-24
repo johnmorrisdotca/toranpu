@@ -486,7 +486,7 @@ an invalid saved game), 2 the command line was wrong.
     cliRest: "残り: {cards}",
     cliTurned: "表にした札: {cards}",
     cliNoSave: "確かめる保存データがありません。ファイル名を指定するか、--stdin で渡してください",
-    cliNotSaved: "保存したゲームではありません。ルールどおりに再現できません",
+    cliNotSaved: "正しい保存データではありません。ルールどおりに再現できません",
     cliSavedOver: "{game}（{n}人）、シード {seed}、{moves}手。終了: 勝者は{players}",
     cliSavedGoing: "{game}（{n}人）、シード {seed}、{moves}手。進行中: 次は{player}の番です",
     cliPlayed: "{game}（{n}人）、シード {seed}: {moves}手。勝者は{players}",
@@ -554,7 +554,7 @@ an invalid saved game), 2 the command line was wrong.
     pagePaste: "ゲームを読み込む",
     pagePasteHint: "ゲームのコードか JSON を貼り付けます",
     pageRead: "読み込む",
-    pageReadBad: "保存したゲームではありません。ルールどおりに再現できません。",
+    pageReadBad: "正しい保存データではありません。ルールどおりに再現できません。",
     pageApi: "API（英語）",
     pageApiIntro:
       "すべてのエントリーポイントのすべてのエクスポートを、シグネチャとドキュメントコメント付きで一覧にしています。サイトをビルドするときにソースから作ります。",
@@ -564,7 +564,7 @@ an invalid saved game), 2 the command line was wrong.
     pageSound: "音",
     pageSounds: "カードの音",
     pageSoundsNote:
-      "本物のカードを録音した音です。卓が求めたときだけ鳴ります。押すと聞けます。「配る」の横の「音」をオンにすると、ゲームの進行に合わせて卓で鳴ります。",
+      "本物のカードを録音した音です。鳴るのは自分でオンにしたときだけです。押すと聞けます。「配る」の横の「音」をオンにすると、ゲームの進行に合わせて卓で鳴ります。",
     pageSoundShuffle: "シャッフル",
     pageSoundDeal: "配る",
     pageSoundFlip: "めくる",
@@ -592,7 +592,7 @@ an invalid saved game), 2 the command line was wrong.
       "取るトリック数を宣言\n同じスートを出す\nスペードは常に切り札\n宣言どおり：1トリック10点\n足りなければ宣言分を失う",
     pageBranding: "独自のブランド",
     pageBrandingNote:
-      "サイト独自の裏面、標準のカードの表面、デッキにないカードを、すべてトランプが描いてめくります。ここにあるのはこのデモのための架空のカードで、兵士・馬・大砲のどれかが描かれた領地のカードです。絵はすべてこのデモ用に描いたものです。",
+      "サイト独自の裏面、標準のカードの表面、デッキにないカードを、すべて Toranpu が描いてめくります。ここにあるのはこのデモのための架空のカードで、兵士・馬・大砲のどれかが描かれた領地のカードです。絵はすべてこのデモ用に描いたものです。",
     pageBrandingTurn: "裏返す",
     pageBrandingTerritories: "デッキにないカード（ページで登録したデザイン）",
     pageBrandingKings: "標準のカードの表面: キングだけが独自で、ほかは標準のまま描かれます",
@@ -619,7 +619,7 @@ an invalid saved game), 2 the command line was wrong.
     handSquared: "まとめた手札（いちばん上は{card}）",
     pageHide: "手札の操作",
     pageHideNote:
-      "手札をその場で動かします。全部いっぺんに、または1枚ずつ伏せたり、選んだカードだけ裏返したりできます。枚数のわからない束にまとめたり、1枚を抜き出して見せたりもできます。並べ替え、まとめ方、混ぜる、捨てる、入れ替える、そして伏せたカードを追えるように印をつけることもできます。",
+      "手札をその場で動かします。全部いっぺんに、または1枚ずつ伏せたり、選んだカードだけ裏返したりできます。枚数のわからない束にまとめたり、1枚を抜き出して見せたりもできます。並べ替え、グループ分け、混ぜる、捨てる、入れ替えるといった操作ができ、伏せたカードを追えるように印をつけることもできます。",
     pageHideAll: "伏せる",
     pageHideOneByOne: "1枚ずつ伏せる",
     pageShowHand: "表にする",
@@ -665,7 +665,7 @@ an invalid saved game), 2 the command line was wrong.
     pageMessiness: "乱れ具合",
     pageTablePanel: "テーブルごとページに",
     pageTablePanelNote:
-      "どのゲームも1行で遊べる状態で置けます。席、手札、出せる手、山札と捨て札、残りの席はコンピューター。テーブルの色は上の見本、カードと乱れ具合は上の選択に従います。",
+      "どのゲームもタグ1つで、遊べる状態で置けます。席、手札、選べる手、山札と捨て札、残りの席はコンピューター。テーブルの色は上の見本、カードと乱れ具合は上の選択に従います。",
     pageTableGame: "ゲーム",
     pagePileSeed: "山のシード",
     pageDrawCard: "1枚引く",
@@ -675,7 +675,7 @@ an invalid saved game), 2 the command line was wrong.
       "カードとして読めません。AS KH 10D のように（JOKER、RULES、BLANK も使えます）、またはデッキの1文字のコードで書いてください。1つの手札にはジョーカー4枚、ルールカード2枚、白紙2枚までです。",
     pageEmbed: "手札を埋め込む",
     pageEmbedNote:
-      "どんな手札でも、どのウェブページにも置けます。カードのコードで書き、大きさを選んで、どちらかをコピーしてください。iframe ならページにスクリプトは要りません。タグならスクリプトを1行加えます。",
+      "どんな手札でも、どのウェブページにも置けます。カードIDを入力し、大きさを選んで、どちらかをコピーしてください。iframe ならページにスクリプトは要りません。タグならスクリプトを1行加えます。",
     pageEmbedCards: "カード",
     pageEmbedSize: "大きさ",
     pageSizeSmall: "小",
