@@ -60,7 +60,7 @@ const credits = () =>
 const frame = ({ title, description, links, body, scripts }) => `<!doctype html>
 <html lang="en">
   <head>
-    ${familyHead({ id, title, description, ogTitle: "Toranpu トランプ — Playing cards, card games and solitaire", ogDescription: "A deck of playing cards and eleven card games, each with a computer player." })}
+    ${familyHead({ id, title, description, ogTitle: "Toranpu トランプ — Playing cards, card games and solitaire", ogDescription: "A deck of playing cards and twelve card games, each with a computer player." })}
     <link rel="icon" href="${icon}" />
     <link rel="stylesheet" href="family.css" />
     <link rel="stylesheet" href="toranpu.css" />
@@ -105,7 +105,7 @@ const parts = {
     description:
       "Play a hand of Hearts, Spades, Euchre, Cribbage, Oh Hell, Crazy Eights, Go Fish, Big Two, President, Gin Rummy or War against computer players, all run by the Toranpu TypeScript package. Free and open source.",
     ogTitle: "Toranpu トランプ — Playing cards, card games and solitaire",
-    ogDescription: "A deck of playing cards and eleven card games, each with a computer player.",
+    ogDescription: "A deck of playing cards and twelve card games, each with a computer player.",
   }),
   thumbnail: thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT }),
   icon,
