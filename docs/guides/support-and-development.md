@@ -11,7 +11,7 @@ The games draw nothing: the table looks however you draw it. What Toranpu
 does draw, the card backs, takes the custom properties under
 [The drawings](#the-drawings) below.
 
-The demo's table is themed, and is the worked example: it wears the family's one stylesheet, [`demo/family.css`](../../demo/family.css), and one of its own, [`demo/toranpu.css`](../../demo/toranpu.css), and every colour and size in both is a CSS custom property on `:root`. [The demo's table](../theming.md#the-demos-table) lists each one with its light and dark value, and shows how to give a copy of the table another look.
+The demo's table is themed, and is the worked example: it wears the family's one stylesheet, from [Kazoku UI](https://www.npmjs.com/package/@johnmorrisdotca/kazoku-ui), and one of its own, [`demo/toranpu.css`](../../demo/toranpu.css), and every colour and size in both is a CSS custom property on `:root`. [The demo's table](../theming.md#the-demos-table) lists each one with its light and dark value, and shows how to give a copy of the table another look.
 
 ### The drawings
 
