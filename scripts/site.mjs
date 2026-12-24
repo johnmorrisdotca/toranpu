@@ -35,6 +35,18 @@ const HEADER = {
     description: "トランプ1組と、コンピュータと遊べる12種類のカードゲームです。",
   },
 };
+const BUILDER_HEADER = {
+  en: {
+    name: "Toranpu トランプ",
+    what: "Embed builder",
+    description: "Arrange a hand, card or pile, preview it, and copy the code for your page.",
+  },
+  ja: {
+    name: "トランプ Toranpu",
+    what: "埋め込みコードの作成",
+    description: "手札、カード、山札を選んで表示を確認し、ページに埋め込むコードをコピーできます。",
+  },
+};
 const API_HEADER = {
   en: {
     name: "Toranpu トランプ",
@@ -193,7 +205,7 @@ const builderParts = {
 };
 writeFileSync(
   "site/builder.html",
-  filled("builder.html", builderParts, { header: pageHeaderHtml(HEADER), credits: credits() }),
+  filled("builder.html", builderParts, { header: pageHeaderHtml(BUILDER_HEADER), credits: credits() }),
 );
 
 // Each embed page carries the small credit line.

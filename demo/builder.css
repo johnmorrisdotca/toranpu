@@ -1,7 +1,9 @@
-main {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 24px;
+:root {
+  --intro-room: 8rem;
+  --intro-room-wide: 5.25rem;
+}
+kazoku-page-header {
+  margin-bottom: 12px;
 }
 .family-bld-layout {
   display: grid;
@@ -24,6 +26,9 @@ main {
 .family-bld-stage toranpu-card,
 .family-bld-stage toranpu-pile {
   max-width: 100%;
+}
+.family-bld-preview .fam-actions {
+  margin-top: 12px;
 }
 .family-bld-group {
   margin: 12px 0;
@@ -62,9 +67,6 @@ main {
   overflow-wrap: anywhere;
 }
 @media (max-width: 700px) {
-  main {
-    padding: 16px;
-  }
   .family-bld-layout {
     grid-template-columns: minmax(0, 1fr);
   }
