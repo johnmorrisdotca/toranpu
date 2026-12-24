@@ -120,7 +120,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `cliScores` | Scores: {scores} | 得点: {scores} |
 | `pagePitch` | A deck of playing cards and twelve card games, each with a computer player. Pick a game and play a hand. | トランプ1組と、コンピューターと遊べる12種類のカードゲームです。ゲームを選んで、1回遊んでみてください。 |
 | `pageName` | Toranpu is the everyday Japanese word for a deck of playing cards. | 「トランプ」は、プレイングカードを指すふだんの日本語です。 |
-| `pageNameLink` | About the name | 名前について（英語） |
+| `pageNameLink` | About the name | 名前について |
 | `pageFoot` | Every deal here comes from its seed, so a seed can be shared. Nothing leaves this device. | 配り方はすべてシードで決まるので、シードを伝えれば同じ配り方になります。データはこの端末の外に出ません。 |
 | `pageChoose` | Choose a game | ゲームを選ぶ |
 | `pagePlayers` | Players | 人数 |
