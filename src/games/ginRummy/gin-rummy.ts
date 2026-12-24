@@ -96,10 +96,12 @@ export function deadwoodOf(cards: readonly CardId[]): number {
   return cards.reduce((sum, card) => sum + deadwoodValue(card), 0);
 }
 
-/** A hand sorted as a player holds it: by suit (spades, hearts, clubs, diamonds, as the colours alternate), ace low.
+/**
+ * Sorts a hand for display: by suit (spades, hearts, clubs, diamonds, so that the colours
+ * alternate), ace low.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
- * @returns A hand sorted as a player holds it: by suit (spades, hearts, clubs, diamonds, as the colours alternate), ace low.
+ * @param hand - The cards in the hand.
+ * @returns The sorted hand.
  *
  * @example
  * ```ts
@@ -133,10 +135,11 @@ export function isMeld(cards: readonly CardId[]): boolean {
   return ranks.every((rank, at) => at === 0 || rank === ranks[at - 1] + 1);
 }
 
-/** Every meld that can be made from these cards: each set of three or four, and each run of three or more.
+/**
+ * Lists every possible meld in these cards: sets of three or four, and runs of three or more.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
- * @returns Every meld that can be made from these cards: each set of three or four, and each run of three or more.
+ * @param hand - The cards in the hand.
+ * @returns The melds.
  *
  * @example
  * ```ts
@@ -166,12 +169,11 @@ export function meldsIn(hand: readonly CardId[]): GinMeld[] {
 }
 
 /**
- * The hand laid out to leave the least deadwood: the melds chosen, none
- * sharing a card, and what is left. Searched exhaustively over the cards as
- * a bitmask, which for eleven cards at most is quick.
+ * Finds the melds that leave the least deadwood, with no card used twice. It searches every
+ * combination using a bitmask, which is fast for up to 11 cards.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
- * @returns The hand laid out to leave the least deadwood: the melds chosen, none sharing a card, and what is left. Searched exhaustively over the cards as a bitmask, which for eleven cards at most is quick.
+ * @param hand - The cards in the hand.
+ * @returns The melds, the unused cards and the deadwood.
  *
  * @example
  * ```ts
@@ -209,10 +211,11 @@ export function bestLayout(hand: readonly CardId[]): GinLayout {
   };
 }
 
-/** The deadwood left in a hand at its best.
+/**
+ * The lowest deadwood possible for a hand.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
- * @returns The deadwood left in a hand at its best.
+ * @param hand - The cards in the hand.
+ * @returns The points.
  *
  * @example
  * ```ts
@@ -243,14 +246,17 @@ function dealGin(
   };
 }
 
-/** A new game of Gin Rummy for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table Gin Rummy is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+/**
+ * Starts a game of Gin Rummy, with one player name for each seat. `dealt` is the seed, and
+ * `computers` has one flag for each seat, true for a computer. The third argument is unused.
+ * Returns null if Gin Rummy does not support that number of players or that size.
  *
- * @param size - The game’s length or size, as defined by its table specification.
+ * @param size - The game length, one of the sizes in its table.
  * @param players - The player names in seat order.
  * @param _language - An unused legacy language argument retained for compatibility.
  * @param dealt - The numeric seed used to deal the game.
  * @param computers - Flags by seat: true where a computer controls that seat.
- * @returns A new game of Gin Rummy for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table Gin Rummy is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+ * @returns The new game, or null for an unsupported setup.
  *
  * @example
  * ```ts
@@ -282,11 +288,12 @@ export function startGin(
   });
 }
 
-/** Whether throwing this card, from a hand of eleven, leaves little enough deadwood to knock with.
+/**
+ * Whether discarding this card from an 11-card hand leaves little enough deadwood to knock.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
+ * @param hand - The cards in the hand.
  * @param card - The physical card or card id to read, draw or play.
- * @returns Whether throwing this card, from a hand of eleven, leaves little enough deadwood to knock with.
+ * @returns True if you can knock.
  *
  * @example
  * ```ts
@@ -302,7 +309,7 @@ export function canKnockWith(hand: readonly CardId[], card: CardId): boolean {
 
 /** Every move the seat to play may make now; none once the game is over.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns Every move the seat to play may make now; none once the game is over.
  *
  * @example
@@ -449,11 +456,13 @@ function throwCard(game: GinGame, seat: number, card: CardId, knocking: boolean)
   return { ...thrown, phase: "draw", toPlay: 1 - seat };
 }
 
-/** The game after that move, with the move added to its record, or null for a move the rules refuse.
+/**
+ * Plays a move. Returns the next game, with the move added to its record, or null if the move is
+ * illegal.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param move - The native move to validate or apply.
- * @returns The game after that move, with the move added to its record, or null for a move the rules refuse.
+ * @returns The next game, or null if the move is illegal.
  *
  * @example
  * ```ts
@@ -479,7 +488,7 @@ export function playGin(game: GinGame, move: GinMove): GinGame | null {
 
 /** The first to the game's total wins.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The first to the game's total wins.
  *
  * @example

@@ -69,7 +69,7 @@ test("what is not a game is refused, in words, and the table is left alone", asy
     await page.locator(at("paste")).fill(text);
     await tap(page, at("read"));
     const s = await state(page);
-    expect(s.error, text.slice(0, 20)).toBe("That is not a saved game: the rules cannot play it out.");
+    expect(s.error, text.slice(0, 20)).toBe("That is not a valid saved game: it cannot be replayed under the rules.");
     expect(s.kept).toBe(before.kept);
   }
   await sound(page, errors);

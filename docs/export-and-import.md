@@ -1,7 +1,7 @@
 # Export and import
 
-A game is its table, its seed and its moves, and that is all that is ever
-written. Four forms:
+A saved game contains only the setup, the seed and the moves. There are four
+output formats:
 
 ```ts
 import { fromCode, fromJSON, newGame, rulesFor, toCSV, toCode, toJSON, toText } from "@johnmorrisdotca/toranpu";
@@ -9,13 +9,13 @@ import { fromCode, fromJSON, newGame, rulesFor, toCSV, toCode, toJSON, toText } 
 const players = ["You", "Aiko", "Ben"];
 const game = newGame("goFish", { players, seed: 2026, computers: [false, true, true] })!;
 
-toCode("goFish", game);    // one line: what each game's own `encode` writes
+toCode("goFish", game);    // one line, the output of the game's own `encode`
 toJSON("goFish", game);    // the JSON below
-toText("goFish", game);    // a record in words, a line a move
-toCSV("goFish", game);     // a row a move, for a spreadsheet
+toText("goFish", game);    // a readable record, one line for each move
+toCSV("goFish", game);     // one row for each move, for a spreadsheet
 
 fromJSON(toJSON("goFish", game));   // { kind: "goFish", game }: the same game
-fromCode(toCode("goFish", game));   // the same; either reads either
+fromCode(toCode("goFish", game));   // the same; each function reads both forms
 fromJSON("not a game");             // null
 ```
 
@@ -50,23 +50,22 @@ The JSON:
 
 | Field of the JSON | Holds |
 | --- | --- |
-| `format` | 1. It goes up only when a reader of the old shape would be wrong about the new one |
-| `generator` | what wrote it, for people |
+| `format` | 1. It changes only when an older reader would misread the new format |
+| `generator` | the software that wrote the file, for information |
 | `game` | which of the twelve |
-| `size` | how long the game lasts, in its own terms |
-| `players` | one name a seat |
-| `computers` | one a seat: `true` where a computer plays |
-| `seed` | the seed every deal is shuffled from |
+| `size` | the game length, measured as that game measures it |
+| `players` | one name for each seat |
+| `computers` | one flag for each seat: `true` for a computer |
+| `seed` | the seed for every shuffle |
 | `moves` | every move so far, in order |
 
-**Nothing read is trusted.** `fromJSON` starts the game from its table and
-seed and plays every move through the rules again. A move the rules refuse, a
-table the game is not offered for, a later format or a game it has never
-heard of all give `null`. Hands, piles and scores are never read, because they
-are never written: the moves make them again.
+**Loading validates the data.** `fromJSON` starts the game from its setup and
+seed and replays every move under the rules. It returns `null` for an illegal
+move, an unsupported setup, a later format or an unknown game. Hands, piles and
+scores are not saved; replaying the moves recreates them.
 
-The record in words names every card, the ones passed face down too, so it is
-for afterwards and not for a player in the middle of a game. The CSV's columns
+The text record names every card, including cards passed face down, so do not
+show it to players during a game. The CSV's columns
 are `move`, `seat`, `player`, `action`, `cards`, `detail` (the move as JSON)
-and `text`; its lines end CRLF, and it is not read back.
+and `text`; its lines end with CRLF, and it cannot be loaded.
 

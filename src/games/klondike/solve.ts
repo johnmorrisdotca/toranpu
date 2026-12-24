@@ -154,13 +154,13 @@ function firstEmpty(table: KlondikeTable): KlondikePile | null {
 type Frame = { table: KlondikeTable; tries: KlondikeMove[]; next: number; via: KlondikeMove[] };
 
 /**
- * A winning line from this table — every move, the safe ones home included,
- * that a replay of it makes — or null when none was found within `budget`
- * tables. `budget` is a count, never a time, so every browser agrees.
+ * Searches for a solution from this table. The result lists every move, including the automatic
+ * moves to the foundations. `budget` limits the number of table states searched, not the time, so
+ * every browser gets the same result.
  *
  * @param start - The initial game or state before the recorded moves.
  * @param budget - Limits on the solver’s search work.
- * @returns A winning line from this table — every move, the safe ones home included, that a replay of it makes — or null when none was found within `budget` tables. `budget` is a count, never a time, so every browser agrees.
+ * @returns The moves, or null if none is found within the budget.
  *
  * @example
  * ```ts no-run

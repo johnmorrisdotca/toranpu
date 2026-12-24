@@ -121,7 +121,7 @@ export function newGame<K extends CardGameKind>(kind: K, options: NewGameOptions
  * so a table can show them one at a time.
  *
  * @param kind - The named card game or sound kind.
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns Every computer move due, played in turn until a person is to move or the game is over. Returns the game and the moves the computers made, in order, so a table can show them one at a time.
  *
  * @example

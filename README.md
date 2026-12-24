@@ -3,7 +3,7 @@
 <h1 align="center">Toranpu <sub>トランプ</sub> — Playing cards, card games and solitaire</h1>
 
 <p align="center"><strong>A deck of playing cards and twelve card games, each with a computer player.</strong><br>
-Hearts, Spades, Euchre, Cribbage, Oh Hell, Crazy Eights, Go Fish, Big Two, President, Gin Rummy, War and Stack Up: the rules as pure functions, seeded deals, saved games, and a table that runs anywhere, in your own card backs and faces if you like.</p>
+Hearts, Spades, Euchre, Cribbage, Oh Hell, Crazy Eights, Go Fish, Big Two, President, Gin Rummy, War and Stack Up: the rules as pure functions, seeded deals, saved games and a ready-to-use card table. You can use your own card backs and faces.</p>
 
 <p align="center" lang="ja"><strong>トランプ1組と、コンピューターと遊べる12種類のカードゲームです。</strong><br>
 ハーツ、スペード、ユーカー、クリベッジ、オー・ヘル、クレイジーエイト、ゴーフィッシュ、ビッグツー、大富豪、ジン・ラミー、戦争、積み上げ。ルールは純粋関数で、シードからカードを配り、ゲームを保存できます。対戦テーブルはどこでも動き、好みの絵柄の表面や裏面も使えます。</p>
@@ -43,20 +43,20 @@ Hearts, Spades, Euchre, Cribbage, Oh Hell, Crazy Eights, Go Fish, Big Two, Presi
 </tr>
 </table>
 
-A playing card library and a card game engine for JavaScript and TypeScript:
-a standard 52-card deck with a seeded shuffle, and the full rules of twelve
-classic card games, each with a computer opponent (a bot) for every seat.
+Toranpu is a playing card library and card game engine for JavaScript and
+TypeScript. It has a standard 52-card deck with a seeded shuffle, and the full
+rules of twelve classic card games. A computer player (bot) can take any seat.
 
 JavaScript と TypeScript 向けのトランプライブラリー兼カードゲームエンジンです。標準の52枚をシードでシャッフルでき、定番のカードゲーム12種類のルールをすべて備えています。どのゲームでも、どの席もコンピューター（ボット）に任せられます。
 
-- **What is different.** The games are complete, down to the rules a table
-  argues about, and every one answers the same few questions, so one table
-  plays all twelve. The computers see only what their seat could see. A game is
-  its seed and its moves, so it can be saved, shared, replayed and checked.
+- **What is different.** The games include the rules that players often argue
+  about. All twelve use the same interface, so one table can play any of them.
+  A computer player sees only what its seat could see. A game is stored as its
+  seed and moves, so you can save, share, replay and check it.
   <br>**ほかと違うところ。** 遊ぶ人の間で意見が分かれる細かなルールまで揃っています。どのゲームも同じ操作で進められるので、1つのテーブルで12種類すべてを遊べます。コンピューターに見えるのは、その席から分かることだけです。ゲームはシードと打った手で表せるので、保存、共有、再生、検証ができます。
-- **What it costs a project.** Nothing: no dependencies, and one import. One
-  game on its own is about 8 kB.
-  <br>**導入の負担はありません。** 依存パッケージはなく、import は1つだけです。1ゲームだけなら約8 kBです。
+- **Small.** No dependencies and one import. A single game is 5 to 10 kB
+  minified.
+  <br>**導入の負担はありません。** 依存パッケージはなく、import は1つだけです。1ゲームだけなら最小化後で5〜10 kBです。
 
 ## In 30 seconds / 30秒で試す
 
@@ -77,7 +77,7 @@ moveText("goFish", offered[0], { players });      // "Ask Aiko for fours"
 game = rules.play(game, offered[0])!;             // the game after your move; the old one is untouched
 ```
 
-And from a terminal, on Linux, macOS or Windows:
+You can also use it from a terminal on Linux, macOS or Windows:
 
 Linux、macOS、Windows では、ターミナルからも使えます。
 
@@ -85,26 +85,26 @@ Linux、macOS、Windows では、ターミナルからも使えます。
 npx @johnmorrisdotca/toranpu deal --hands 2 --each 5 --seed 42   # Seat 1: 3♣ 2♥ K♣ 7♠ 10♦ …
 ```
 
-Or with nothing to install, [play a hand in the demo](https://johnmorrisdotca.github.io/toranpu/).
+To try it without installing anything, [play a hand in the demo](https://johnmorrisdotca.github.io/toranpu/).
 
 インストールせずに[デモで一局遊ぶ](https://johnmorrisdotca.github.io/toranpu/)こともできます。
 
 ## Who it is for / こんな方に
 
 - **Anybody building a card table.** The rules, the deal, the turn order, the
-  scoring and the computer players are done. You draw the cards.
-  <br>**対戦テーブルを作りたい方。** ルール、配り方、手番、得点計算、コンピューターの操作は揃っています。カードの描画は自分で行います。
-- **Games sites and apps.** Twelve games behind one interface, playable by
-  people, computers or any mix, with saves that cannot be tampered with.
-  <br>**ゲームサイトやアプリ。** 1つのインターフェースで12種類のゲームを使えます。人だけでも、コンピューターだけでも、混ざっていても遊べます。保存データは改ざんできません。
-- **Bots and research.** Pure functions over plain data: play a million games
-  in a loop, or replay any game from its seed.
-  <br>**ボットや研究に。** 単純なデータを扱う純粋関数です。ループで100万局回したり、シードから任意のゲームを再生したりできます。
-- **A game of your own.** The deck by itself: fifty-two cards, a seeded
-  shuffle, dealing, and codes short enough for a link.
+  scoring and the computer players are included. You build the interface.
+  <br>**対戦テーブルを作りたい方。** ルール、配り方、手番、得点計算、コンピューターの操作は揃っています。画面は自分で作ります。
+- **Games sites and apps.** Twelve games behind one interface, for people,
+  computers or a mix. Loading a saved game replays it, so illegal moves are rejected.
+  <br>**ゲームサイトやアプリ。** 1つのインターフェースで12種類のゲームを使えます。人だけでも、コンピューターだけでも、混ざっていても遊べます。保存データを読み込むと手順を再生するので、ルール違反の手は受け付けません。
+- **Bots and research.** The rules are pure functions over plain data. Play a
+  million games in a loop, or replay any game from its seed and moves.
+  <br>**ボットや研究に。** 単純なデータを扱う純粋関数です。ループで100万局回したり、シードと打った手から任意のゲームを再生したりできます。
+- **Your own game.** Use the deck by itself: 52 cards, a seeded shuffle,
+  dealing, and codes short enough to put in a URL.
   <br>**自作のゲームに。** デッキだけでも使えます。52枚のカード、シードでのシャッフル、カードを配る処理、リンクに入れられる短いコードがあります。
-- **Teaching.** Each game's rules are a few hundred lines you can read, with
-  its tests beside them.
+- **Teaching.** Each game's rules are a few hundred lines of readable code,
+  with tests next to them.
   <br>**教材に。** 各ゲームのルールは数百行のコードで読めます。そばにテストもあります。
 
 The games are traditional and in the public domain. Toranpu is not affiliated
@@ -120,7 +120,7 @@ The full list of features is in [Features and API overview](docs/guides/features
 
 ### What's in it / 収録内容
 
-Each picture is a part of [the demo](https://johnmorrisdotca.github.io/toranpu/), taken with `pnpm screenshots:readme`, in light and dark. The deal is a seed (`?seed=2026`) and the computers answer at once, so the same pictures come again.
+Each picture is a part of [the demo](https://johnmorrisdotca.github.io/toranpu/), taken with `pnpm screenshots:readme`, in light and dark. The deal comes from a fixed seed (`?seed=2026`) and the computers move at once, so retaking the pictures gives the same result.
 
 各画像は[デモ](https://johnmorrisdotca.github.io/toranpu/)の一部を、`pnpm screenshots:readme` でライトとダークの両方で撮ったものです。配り方はシード（`?seed=2026`）で決まり、コンピューターはすぐに応答するので、撮り直しても同じ画像になります。
 
@@ -171,9 +171,9 @@ Each picture is a part of [the demo](https://johnmorrisdotca.github.io/toranpu/)
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/toranpu/main/docs/images/backs-desk-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/toranpu/main/docs/images/backs-desk-light.webp" alt="The card backs panel: a classic red, a classic blue and an ink back with dots to choose, a colour and a mark of your own, and the chosen back drawn large." width="400">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/toranpu/main/docs/images/backs-desk-light.webp" alt="The card backs panel: a classic red, a classic blue and an ink back with dots to choose, fields for your own colour and mark, and a large view of the chosen back." width="400">
 </picture>
-<br><em><strong>Card backs</strong>: three of them, recoloured or marked.</em>
+<br><em><strong>Card backs</strong>: three designs that you can recolour or mark.</em>
 <br><em lang="ja"><strong>カードの裏面</strong>は3種類です。色やマークを変えられます。</em>
 </td>
 </tr>
@@ -199,7 +199,7 @@ Each picture is a part of [the demo](https://johnmorrisdotca.github.io/toranpu/)
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/toranpu/main/docs/images/hand-controls-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/toranpu/main/docs/images/hand-controls-desk-light.webp" alt="The hand controls panel: a fanned hand of cards with buttons to turn it face down, gather, part, sort, group, mix, toss, swap and spin it." width="400">
 </picture>
-<br><em><strong>A hand</strong>: <code>&lt;toranpu-hand&gt;</code> and what a person does with one.</em>
+<br><em><strong>A hand</strong>: <code>&lt;toranpu-hand&gt;</code> and the things people do with a hand of cards.</em>
 <br><em lang="ja"><strong>手札</strong>を <code>&lt;toranpu-hand&gt;</code> で表示し、実物のように操作できます。</em>
 </td>
 </tr>
@@ -209,13 +209,13 @@ Each picture is a part of [the demo](https://johnmorrisdotca.github.io/toranpu/)
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/toranpu/main/docs/images/messy-piles-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/toranpu/main/docs/images/messy-piles-desk-light.webp" alt="The piles panel: a stock face down and a discard pile with its top card, the cards under each showing as a stack from squared to very messy." width="400">
 </picture>
-<br><em><strong>Messy piles</strong>: stock and discard, neat to very messy.</em>
+<br><em><strong>Messy piles</strong>: stock and discard piles, from neat to very messy.</em>
 <br><em lang="ja"><strong>乱れた山</strong>では、山札と捨て札をきれいに重ねたり、大きく乱したりできます。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/toranpu/main/docs/images/whole-table-desk-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/toranpu/main/docs/images/whole-table-desk-light.webp" alt="The whole table panel: a game of Crazy Eights for three in one tag, its seats, the pile, the stock and the hand of whoever is to play." width="400">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/toranpu/main/docs/images/whole-table-desk-light.webp" alt="The whole table panel: a game of Crazy Eights for three in one tag, its seats, the pile, the stock and the hand of the current player." width="400">
 </picture>
 <br><em><strong>A whole table</strong>: any of the twelve games in one tag.</em>
 <br><em lang="ja"><strong>対戦テーブル</strong>をタグ1つで。12種類のゲームから選べます。</em>
@@ -262,7 +262,7 @@ pnpm add @johnmorrisdotca/toranpu
 yarn add @johnmorrisdotca/toranpu
 ```
 
-A page with no bundler loads a table, a hand or a card as a tag from a CDN, naming the major version so that a release that changes what you use is one you choose:
+Without a bundler, load a table, hand or card element from a CDN. Include the major version in the URL, so that you decide when to take a breaking release:
 
 バンドラーを使わないページでは、テーブル、手札、カードをタグとして CDN から読み込めます。メジャーバージョンを指定しておけば、使っている機能に変更が入るリリースへ切り替える時期を自分で選べます。
 
@@ -270,12 +270,12 @@ A page with no bundler loads a table, a hand or a card as a tag from a CDN, nami
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/toranpu@2/dist/table-define.js"></script>
 ```
 
-Toranpu is three things, each usable without the others: **the games**, as
-plain functions over plain data; **the deck**, for a game of your own; and
-**a React hook** that holds a game in state. The table is yours to draw; the
-[backs](docs/guides/deck-sounds-and-designs.md#card-backs) and the [sounds](docs/guides/deck-sounds-and-designs.md#card-sounds) are there if you want
-them. The example below is the same small table each time, a game of Go
-Fish against two computers with a button for every move you may make.
+Toranpu has three parts that you can use separately: **the games**, as plain
+functions over plain data; **the deck**, for your own game; and **a React
+hook** that holds a game in state. You draw your own table, and the
+[backs](docs/guides/deck-sounds-and-designs.md#card-backs) and the [sounds](docs/guides/deck-sounds-and-designs.md#card-sounds) are optional.
+Each example below builds the same small table: a game of Go Fish against two
+computers, with a button for each legal move.
 
 Toranpu は、単純なデータを扱う普通の関数でできた**ゲーム**、自作のゲームに使える**デッキ**、ゲームを状態として保持する **React フック**の3つから成り、それぞれを単独で使えます。テーブルの描画は自分で行い、必要に応じて[カードの裏面](docs/guides/ja/deck-sounds-and-designs.md#カードの裏面)と[カードの音](docs/guides/ja/deck-sounds-and-designs.md#カードの音)を使えます。以下の例はどれも同じ小さなテーブルです。コンピューター2人を相手にゴーフィッシュを遊び、選べる手ごとにボタンがあります。
 
@@ -308,10 +308,10 @@ export function GoFish({ seed }: { seed: number }) {
 }
 ```
 
-`useCardGame(kind, options, computerDelay)` holds the game, offers the moves
-of the person to play, and lets the computers take their turns by themselves,
-one move every `computerDelay` milliseconds (700 unless said, so that a person
-can follow them; 0 here). In Next.js, use it from a client component
+`useCardGame(kind, options, computerDelay)` holds the game, lists the legal
+moves of the person whose turn it is, and moves the computers automatically,
+one move every `computerDelay` milliseconds. The default is 700, so that a
+person can follow. This example uses 0. In Next.js, use it from a client component
 (`"use client"`).
 
 `useCardGame(kind, options, computerDelay)` はゲームを保持し、手番の人が選べる手を示します。コンピューターは `computerDelay` ミリ秒ごとに自動で1手進めます。既定は人が手を追えるよう700ミリ秒で、この例では0です。Next.js ではクライアントコンポーネント（`"use client"`）から使います。
@@ -397,21 +397,21 @@ export class GoFish {
 
 The React, Vue, Svelte and Angular examples here, and the plain HTML page in
 [More examples](docs/guides/more-examples.md#plain-html), are built from the
-packed tarball, opened in Chromium and WebKit, and played to the end by tapping
-their buttons, by `scripts/check-frameworks.mjs`, before a release names them.
-The game each one reaches has to be the game the seed and those taps must give.
+packed tarball and tested by `scripts/check-frameworks.mjs` before a release.
+The script opens each one in Chromium and WebKit, taps its buttons until the
+game ends, and checks that the result matches the seed and the taps.
 
 ここに載せた React、Vue、Svelte、Angular の例と、[その他の使用例](docs/guides/ja/more-examples.md#html-だけで使う)の HTML だけのページは、リリースで取り上げる前に `scripts/check-frameworks.mjs` で確かめます。配布用の tarball からビルドし、Chromium と WebKit で開いて、ボタンを押して最後まで遊びます。どの例も、シードとボタンを押した順から決まるゲームと一致する必要があります。
 
 ## Examples / 使用例
 
-Every TypeScript and JavaScript block that can run is type-checked against the built package and run by `pnpm test:readme`, so the output after `// →` is what the code prints. The rules need no page, no network and no clock: a game is a seed and its moves.
+Every TypeScript and JavaScript block that can run is type-checked against the built package and run by `pnpm test:readme`, so the output after `// →` is what the code prints. The rules need no DOM, network or clock. A game is defined by its setup, seed and moves.
 
-実行できる TypeScript と JavaScript のコードブロックはすべて、ビルド済みのパッケージに対して型を検査し、`pnpm test:readme` で実行します。`// →` の後に書いてあるのは、コードの実際の出力です。ルールを動かすのにページ、ネットワーク、時計は不要です。ゲームはシードと打った手で表せます。
+実行できる TypeScript と JavaScript のコードブロックはすべて、ビルド済みのパッケージに対して型を検査し、`pnpm test:readme` で実行します。`// →` の後に書いてあるのは、コードの実際の出力です。ルールを動かすのにページ、ネットワーク、時計は不要です。ゲームは設定、シード、打った手で表せます。
 
 ### Deal from a seed / シードからカードを配る
 
-The same seed deals the same cards on every device, for ever. A deck is fifty-two card objects, and a whole deck is written as a 52-letter string:
+The same seed always deals the same cards on every device. A deck is an array of 52 card objects, and can be written as a 52-letter string:
 
 同じシードなら、いつでもどの端末でも同じカードが配られます。デッキは52枚のカードオブジェクトで、全体を52文字の文字列で表せます。
 
@@ -426,7 +426,7 @@ console.log(rest.length, writeCards(shuffledDeck(7)).length);   // → 32 52
 
 ### Let the computers play a whole game / コンピューター同士で最後まで遊ぶ
 
-Every game has its own computer player, which sees only what its seat could see. Four of them play a game of Hearts to 100:
+Each game has its own computer player, which sees only what its seat could see. Here, four of them play Hearts to 100:
 
 ゲームごとに専用のコンピューターがいて、その席で分かることだけを使います。ここでは4席のコンピューターが、終了点を100点とするハーツを遊びます。
 
@@ -445,7 +445,7 @@ console.log(toText("hearts", game).split("\n").slice(0, 3));
 
 ### Play a move yourself / 自分で手を打つ
 
-Every game answers the same questions: `moves` lists what the seat to move may do, `play` returns the next game (or `null` for a move the rules refuse), and the words for each move come from `moveText`, in English, Japanese or French:
+All games have the same interface. `moves` lists the legal moves for the current seat, `play` returns the next game (or `null` for an illegal move), and `moveText` describes a move in English, Japanese or French:
 
 どのゲームも同じ呼び出しで扱えます。`moves` は手番のプレイヤーが選べる手を一覧にし、`play` は手を打った後のゲームを返します。ルール上できない手なら `null` を返します。`moveText` は各手を英語、日本語、フランス語のいずれかで言葉にします。
 
@@ -462,7 +462,7 @@ console.log(rules.play(game, offered[0]) !== null, rules.toPlay(game));       //
 
 ### Say it in Japanese or French / 日本語やフランス語で表示する
 
-Every card, game and move has words in English, Japanese and French, from one table:
+Every card, game and move has a name or description in English, Japanese and French, all from one table:
 
 すべてのカード、ゲーム、手に英語、日本語、フランス語の表示文があり、1つの表にまとまっています。
 
@@ -477,9 +477,9 @@ console.log(moveText("hearts", { play: "QS" }), moveText("hearts", { play: "QS" 
 
 ### Save a game and read it back / ゲームを保存して読み戻す
 
-A game is its table, its seed and its moves, and that is all that is written. A code is one line; what is read back is played through the rules again, so a tampered save is refused:
+A save contains only the setup, the seed and the moves. The code form is one line. Loading it replays every move under the rules, so a save with an illegal move is rejected:
 
-書き出すのは、テーブルの設定、シード、打った手だけです。コードは1行です。読み戻すときはルールに沿って手順を再生するので、改ざんされた保存データは拒まれます。
+書き出すのは、テーブルの設定、シード、打った手だけです。コードは1行です。読み戻すときはルールに沿って手順を再生するので、ルール上できない手を含む保存データは受け付けません。
 
 ```ts
 import { fromCode, newGame, toCode } from "@johnmorrisdotca/toranpu";
@@ -492,7 +492,7 @@ console.log(fromCode(code) !== null, fromCode("not a game")); // → true null
 
 ### A hand on any page / 好きなページに手札を置く
 
-`<toranpu-hand>` is a fan of cards in any design, turned face down all at once or one after another, and everything else a person does with a hand (see [Hand controls](docs/guides/cards-on-a-page.md#hand-controls)):
+`<toranpu-hand>` shows a fanned hand in any design. You can turn the cards face down, together or one at a time, and do the other things people do with a hand (see [Hand controls](docs/guides/cards-on-a-page.md#hand-controls)):
 
 `<toranpu-hand>` は、好きな絵柄の手札を扇状に並べます。一度に伏せたり1枚ずつ伏せたりでき、実物の手札と同じように操作できます。[手札の操作](docs/guides/ja/cards-on-a-page.md#手札の操作)をご覧ください。
 
@@ -504,7 +504,7 @@ console.log(fromCode(code) !== null, fromCode("not a game")); // → true null
 
 ## Guides / ガイド
 
-The longer sections are in these guides.
+The guides cover each topic in detail.
 
 くわしい説明は、次のガイドにあります。
 
@@ -515,7 +515,7 @@ The longer sections are in these guides.
 | [Cards and hands on a page](docs/guides/cards-on-a-page.md)<br>[ページに置くカードと手札](docs/guides/ja/cards-on-a-page.md) | Put a card, a hand, a pile, an embedded hand or a whole table on a page.<br>カード、手札、山、埋め込みの手札、対戦テーブルをページに置く方法です。 |
 | [Words, saving and the command line](docs/guides/words-export-and-command-line.md)<br>[表示する言葉、保存、コマンドライン](docs/guides/ja/words-export-and-command-line.md) | The words shown, writing a game out and reading it back, and the command line.<br>表示する言葉、ゲームの書き出しと読み込み、コマンドラインの使い方です。 |
 | [Features and API overview](docs/guides/features-and-api.md)<br>[特長と API の概要](docs/guides/ja/features-and-api.md) | Every feature, what a developer gets, the entry points and the calls to learn first.<br>すべての特長、開発に使えるもの、エントリーポイント、最初に覚える呼び出しです。 |
-| [More examples](docs/guides/more-examples.md)<br>[その他の使用例](docs/guides/ja/more-examples.md) | More short examples to copy, from a single page to a look of your own.<br>最小限のページから見た目の変更まで、コピーして使える短い例です。 |
+| [More examples](docs/guides/more-examples.md)<br>[その他の使用例](docs/guides/ja/more-examples.md) | More short examples to copy, from a single page to custom styling.<br>最小限のページから見た目の変更まで、コピーして使える短い例です。 |
 | [Plain HTML and CDNs](docs/guides/html-and-cdn.md)<br>[HTML と CDN](docs/guides/ja/html-and-cdn.md) | One script tag from jsDelivr or unpkg.<br>jsDelivr か unpkg の script タグ1つで使います。 |
 | [Vite and webpack](docs/guides/bundlers.md)<br>[Vite と webpack](docs/guides/ja/bundlers.md) | Install it and show a hand in a project with a bundler.<br>インストールして、バンドラーを使うプロジェクトで手札を表示します。 |
 | [Embed in an iframe](docs/guides/embed-in-an-iframe.md)<br>[iframe で埋め込む](docs/guides/ja/embed-in-an-iframe.md) | Put a hand on a page without writing code.<br>コードを書かずに、ページに手札を置きます。 |
@@ -528,7 +528,7 @@ The longer sections are in these guides.
 Everything is typed, and your editor shows each function's documentation. The
 [API reference](https://johnmorrisdotca.github.io/toranpu/api.html) lists
 every export of every entry point with its signature and its doc comment; it
-is kept as an index of the existing anchors. The [documentation](https://johnmorrisdotca.github.io/toranpu/docs/) includes bilingual guides, local search and checked public examples, built from the source by `pnpm docs:site`. What follows is the map.
+keeps the older page anchors working. The [documentation](https://johnmorrisdotca.github.io/toranpu/docs/) has bilingual guides, local search and tested examples, and `pnpm docs:site` builds it from the source. The main entry points are summarised below.
 
 すべてに型があり、各関数の説明はエディターで確認できます。[API リファレンス](https://johnmorrisdotca.github.io/toranpu/api.html)では、各エントリーポイントのすべてのエクスポートを、シグネチャとドキュメントコメント付きで載せています。以前からのアンカー（ページ内のリンク先）もそのまま使えます。[ドキュメント](https://johnmorrisdotca.github.io/toranpu/docs/)は `pnpm docs:site` でソースから生成しており、2言語のガイド、ローカル検索、検証済みの公開例を含みます。以下はその全体像です。
 
@@ -546,12 +546,12 @@ CSS のカスタムプロパティと見た目の変え方は、[テーマ、対
 
 ## Limits / 制限
 
-Players, game lengths, seeds, the deck, a save's format, the names and ids you register, and the addresses a back's picture may use each have a limit, and the constant that holds it. [docs/limits.md](docs/limits.md) lists all ten.
+Players, game lengths, seeds, the deck, a save's format, the names and ids you register, and the addresses a back's picture may use all have limits. [docs/limits.md](docs/limits.md) lists all ten, with the constant or function that defines each.
 
 プレイヤー数、ゲームの長さ、シード、デッキ、保存形式、登録する名前と ID、裏面の画像に使えるアドレスには、それぞれ制限があり、定数で定めています。[docs/limits.md](docs/limits.md) に10項目すべてを載せています。
 
-A very long game is a long save: a game of Hearts to 100 is about six hundred
-moves and nine thousand characters of code.
+Long games make long saves. A game of Hearts to 100 is about 600 moves and
+9,000 characters of code.
 
 長いゲームは保存データも長くなります。ハーツで終了点を100点にした場合、約600手でコードは約9,000文字です。
 
@@ -575,19 +575,19 @@ The languages included, and where their strings are listed, are in [Theming, sup
 
 ## Roadmap / 今後の予定
 
-What is planned, and what is left out on purpose, is in [Theming, support and development](docs/guides/support-and-development.md).
+Planned features, and features deliberately left out, are in [Theming, support and development](docs/guides/support-and-development.md).
 
 今後の予定と、あえて入れていないものは、[テーマ、対応状況、開発](docs/guides/ja/support-and-development.md)に載せています。
 
 ## Architecture / 構成
 
 Each game is a folder of its own under `src/games/`: its rules as pure
-functions, its types, its computer player, and the code that keeps a table as
+functions, its types, its computer player, and the code that saves a game as
 text. The twelve card games and three solitaires share the deck, the saving and
-the words. Drawing sits apart under `ui/`, so the rules run with no DOM, and
+the translated strings. The drawing code is separate, under `ui/`, so the rules run without a DOM. Also,
 every game and every browser part is an entry point of its own, so a page
-loads only what it uses. The file-by-file tree, with where the tests, scripts,
-sounds and demo sit, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+loads only what it uses. The full file tree, including tests, scripts,
+sounds and demo, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 各ゲームには `src/games/` の下に専用のフォルダーがあり、純粋関数で書いたルール、型、コンピューターの操作、テーブルの状態をテキストで保存するコードが入っています。12種類のカードゲームと3種類のソリティアは、デッキ、保存、表示文を共有します。描画は `ui/` に分けてあるので、ルールは DOM なしで動きます。ゲームごと、ブラウザー向けの部分ごとにエントリーポイントがあり、ページは使うものだけを読み込みます。テスト、スクリプト、音、デモの場所も含めたファイル構成は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にあります。
 
@@ -597,7 +597,7 @@ sounds and demo sit, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 *Toranpu* (トランプ) is the everyday Japanese word for a deck of playing cards,
 and for card games played with one. It comes from the English word "trump".
-Say it in four beats: to-ra-n-pu.
+It has four beats: to-ra-n-pu.
 
 「トランプ」は、プレイングカードの一組や、そのカードで遊ぶゲームを指すふだんの日本語です。英語の「trump」に由来し、ト・ラ・ン・プの4拍で発音します。
 
@@ -606,8 +606,7 @@ Say it in four beats: to-ra-n-pu.
 Toranpu was built for [Itsutsu](https://itsutsu.com), a site for board games,
 puzzles, card games and dice games played at your own pace. *Itsutsu* (五つ) is
 Japanese for "five", after five in a row, the game the site began with. The
-card tables there play their games through this package, exactly as published
-here.
+card tables there use this package as published.
 
 Toranpu は、ボードゲーム、パズル、カードゲーム、サイコロのゲームを自分のペースで遊べるサイト [Itsutsu](https://itsutsu.com) のために作りました。Itsutsu（五つ）は日本語で数の5を表し、サイトで最初に扱った五目並べにちなんでいます。サイトの対戦テーブルは、ここで公開しているパッケージをそのまま使ってカードゲームを進めています。
 
@@ -616,9 +615,9 @@ Toranpu は、ボードゲーム、パズル、カードゲーム、サイコロ
 - [Itsutsu](https://itsutsu.com), for its card games.
   <br>[Itsutsu](https://itsutsu.com) のカードゲームで使われています。
 
-That is the whole list so far. Using Toranpu in something? Open an
+No other projects are listed yet. If you use Toranpu, open an
 [*Add my project*](https://github.com/johnmorrisdotca/toranpu/issues/new?template=add-my-project.md)
-issue and we will add you.
+issue to be added.
 
 今のところ、利用例は以上です。Toranpu を使っているプロジェクトがあれば、[*Add my project* の issue](https://github.com/johnmorrisdotca/toranpu/issues/new?template=add-my-project.md) を作ってください。一覧に加えます。
 
@@ -789,12 +788,12 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 [CHANGELOG.md](./CHANGELOG.md) をご覧ください。
 
-The latest release, 2.19.0, adds finding the games by kind, in English, Japanese or French.
+The latest release, 2.19.0, adds searching for games by kind, in English, Japanese or French.
 
 最新リリースの2.19.0で、英語、日本語、フランス語の言葉を使って、ゲームを種類で探せるようになりました。
 
 ## Licence / ライセンス
 
-[MIT](./LICENSE) © John Morris. The plain and four-colour faces and the card backs are drawn for Toranpu. The other card artwork and the sounds that ship are CC0 or public domain: the English pattern deck is by Dmitry Fomin; in the realistic deck, the number cards and three of the aces are by Byron Knoll and the other cards are Fomin's; and the card sounds are from Kenney's Casino Audio. [docs/credits.md](docs/credits.md) says where each came from and when it was checked.
+[MIT](./LICENSE) © John Morris. The plain and four-colour faces and the card backs were drawn for Toranpu. The other included artwork and sounds are CC0 or public domain: the English pattern deck is by Dmitry Fomin; in the realistic deck, the number cards and three of the aces are by Byron Knoll and the other cards are Fomin's; and the card sounds are from Kenney's Casino Audio. [docs/credits.md](docs/credits.md) gives the source of each and the date its licence was checked.
 
 ライセンスは [MIT](./LICENSE) です（© John Morris）。シンプルと4色の表面、カードの裏面は、Toranpu のために描いたものです。そのほかの同梱するカードの絵と音は CC0 またはパブリックドメインです。イングリッシュパターンのデッキは Dmitry Fomin の作品です。写実的な絵柄のデッキは、数字の札と3枚のエースが Byron Knoll の作品、そのほかの札が Fomin の作品です。カードの音は Kenney の Casino Audio から採っています。[docs/credits.md](docs/credits.md) にそれぞれの出典と確認日を載せています。

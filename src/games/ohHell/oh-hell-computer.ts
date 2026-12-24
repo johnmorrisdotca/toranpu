@@ -40,7 +40,7 @@ export type OhHellView = {
 
 /** The part of the game the seat to play can see, which is all its computer is given.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The part of the game the seat to play can see, which is all its computer is given.
  *
  * @example
@@ -67,12 +67,13 @@ export function ohHellView(game: OhHellGame): OhHellView {
   };
 }
 
-/** The tricks a hand should take with these trumps, roughly.
+/**
+ * Estimates the number of tricks a hand should take with these trumps.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
+ * @param hand - The cards in the hand.
  * @param trump - The current trump suit.
  * @param seats - The seat count or seat state supplied by this API.
- * @returns The tricks a hand should take with these trumps, roughly.
+ * @returns The estimate.
  *
  * @example
  * ```ts
@@ -120,7 +121,7 @@ export function chooseOhHellBid(worth: number, allowed: readonly number[]): numb
 
 /** The move a computer in the seat to play makes: always one the rules allow.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The move a computer in the seat to play makes: always one the rules allow.
  *
  * @example

@@ -47,9 +47,8 @@ export type HeartsPlay = { seat: number; card: CardId };
 export type HeartsMove = { pass: CardId[] } | { play: CardId };
 
 /**
- * A GAME OF HEARTS: its table and moves (what is kept, `KeptCardGame`), and
- * everything the moves make, read again from them whenever the game is.
- * `size` is the score that ends the game: 50 or 100.
+ * A game of Hearts: the saved setup and moves (`KeptCardGame`), and the state that is recomputed
+ * from them. `size` is the score that ends the game: 50 or 100.
  *
  * @example
  * ```ts

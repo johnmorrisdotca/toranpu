@@ -56,10 +56,10 @@ A deck of playing cards and twelve card games, dealt from a seed.
 
 Options:
   -s, --seed <n>       a whole number from 1; the same seed deals the same cards
-  -p, --players <n>    how many sit down (each game's usual number unless said)
-      --size <n>       how long the game lasts, in its own terms (see games)
-  -n, --hands <n>      deal: how many hands (4 unless said)
-  -e, --each <n>       deal: cards to a hand (the whole deck unless said)
+  -p, --players <n>    number of players (default: the game's usual number)
+      --size <n>       length of the game, in the game's own unit (see games)
+  -n, --hands <n>      deal: number of hands (default: 4)
+  -e, --each <n>       deal: cards per hand (default: the whole deck)
       --text           play: print every move in words
   -j, --json           print JSON (format 1)
       --csv            print CSV
@@ -69,9 +69,9 @@ Options:
   -h, --help           this help
   -v, --version        the version
 
-With no seed, one is drawn and named on standard error, so that the run can
-be repeated. Exit codes: 0 done, 1 what was asked for could not be done
-(a saved game that is not one), 2 the command was wrong.
+Without --seed, a random seed is chosen and printed on standard error, so you
+can repeat the run. Exit codes: 0 success, 1 the request failed (for example,
+an invalid saved game), 2 the command line was wrong.
 ```
 
 ```sh

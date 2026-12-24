@@ -2,12 +2,12 @@
 title: Run computer turns
 section: how-to
 order: 2
-description: Choose which seats are computers, step them through a game, and show their moves in order.
+description: Choose which seats are computers, play their turns, and show their moves in order.
 ---
 
-## Give each seat a controller
+## Choose the computer seats
 
-`computers` is a boolean per seat. Unspecified seats are people. The pure helper `playComputers` advances all due computer moves until a person must act or the game ends. It returns the moves as well as the new game, so a host can show them individually.
+`computers` has one boolean for each seat; a seat that is left out belongs to a person. `playComputers` plays computer turns until it is a person’s turn or the game ends. It returns the moves and the new game, so you can show the moves one at a time.
 
 ```ts
 import { moveText, newGame, playComputers, rulesFor } from "@johnmorrisdotca/toranpu";
@@ -22,8 +22,8 @@ console.log(rules.toPlay(result.game));
 
 ## Drive a game yourself
 
-The rules expose `toPlay`, `moves`, `computer`, `play`, `over` and `winners`. Check `over` before choosing another move. For simulations, bound your own loop; the native game determines legal choices and scoring. The individual computer functions use their own seat’s hand and public observations rather than copying another game’s strategy.
+The rules have `toPlay`, `moves`, `computer`, `play`, `over` and `winners`. Check `over` before choosing the next move. In a simulation, set a limit on your loop. Each game’s computer player uses only its own hand and public information.
 
 ## Draw the sequence
 
-A browser host may animate the returned moves or use the React hook’s existing computer delay. The pure engine starts no timer and performs no network request. [Full game rules](../games.md) describe each game’s phases and targets.
+In a browser, you can animate the returned moves or use the computer delay of the React hook. The engine itself starts no timers and makes no network requests. [The game rules](../games.md) describe the phases and winning conditions of each game.

@@ -29,8 +29,8 @@ export type CrazyEightsMove = { play: CardId; suit?: CardSuit } | { draw: true }
 export type CrazyEightsResult = { winners: number[]; points: number; blocked: boolean };
 
 /**
- * A GAME OF CRAZY EIGHTS: its table and moves (what is kept), and the hand
- * they have reached. `size` is the score that wins: 50, 100 or 200.
+ * A game of Crazy Eights: the saved setup and moves, and the current hand that they produce. `size`
+ * is the winning score: 50, 100 or 200.
  *
  * @example
  * ```ts

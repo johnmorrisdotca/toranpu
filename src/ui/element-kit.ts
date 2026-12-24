@@ -13,7 +13,10 @@ import { type CardSounds, createCardSounds } from "./card-sounds.ts";
 import { readHand } from "./layout.ts";
 import { onBrandChange, registeredDesign } from "./registry.ts";
 
-/** What the elements extend: HTMLElement, or on a server, where there is none, an empty class, so that importing them never throws. */
+/**
+ * The base class of the elements: HTMLElement, or an empty class on a server, so that importing
+ * them never throws.
+ */
 export const ElementBase: typeof HTMLElement =
   typeof HTMLElement === "undefined" ? (class {} as unknown as typeof HTMLElement) : HTMLElement;
 
@@ -78,7 +81,10 @@ export function backOptions(element: Element): { name: string; options: CardBack
   return { name, options };
 }
 
-/** One card's drawing: its face, or its back. A face-down card's face is never in the page. */
+/**
+ * The drawing of one card: its face or its back. The face of a face-down card is never put in the
+ * page.
+ */
 export function cardDrawing(
   card: string,
   faceDown: boolean,
@@ -95,7 +101,7 @@ export function cardDrawing(
   return cardFaceSvg(card, { design, language, title: "" }) ?? "";
 }
 
-/** What a screen reader says for a card: its name, or that it is face down. */
+/** The accessible name of a card: its name, or that it is face down. */
 export function cardLabel(
   card: string,
   faceDown: boolean,
@@ -194,11 +200,11 @@ export const MARKER_STYLE = `.marker { position: absolute; left: -6%; top: -4%; 
  * ```
  */
 export type SpinOptions = {
-  /** Which way it spins. Unless said, clockwise. */
+  /** Which way it spins. Default: clockwise. */
   direction?: "clockwise" | "anticlockwise";
-  /** How many whole turns before it comes to rest where it lay. Unless said, 3; at most 20. */
+  /** How many whole turns before it comes to rest where it lay. Default: 3; at most 20. */
   turns?: number;
-  /** How long the spin takes, in milliseconds. Unless said, 700 and 420 a turn. */
+  /** How long the spin takes, in milliseconds. Default: 700 and 420 a turn. */
   ms?: number;
 };
 

@@ -67,8 +67,8 @@ export type GinResult = {
 };
 
 /**
- * A GAME OF GIN RUMMY: its table and moves (what is kept), and the hand they
- * have reached. Two seats. `size` is the score that wins: 50, 100 or 150.
+ * A game of Gin Rummy: the saved setup and moves, and the current hand that they produce. Two
+ * seats. `size` is the winning score: 50, 100 or 150.
  *
  * @example
  * ```ts

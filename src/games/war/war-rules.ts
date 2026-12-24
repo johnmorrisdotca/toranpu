@@ -5,13 +5,15 @@ import { isWarMove, playWar, startWar, warMoves, warWinners } from "./war.ts";
 import type { WarGame, WarMove } from "./war.types.ts";
 import { warComputer } from "./war-computer.ts";
 
-/** War, kept as its table, seed and moves (`cardGameCodec`), and everything a table asks of its rules. */
+/**
+ * The War rules, saved as setup, seed and moves (`cardGameCodec`). */
 
 const codec = cardGameCodec<WarGame, WarMove>("war", startWar, playWar, isWarMove);
-/** A game of War as text: its table, its seed and its moves, never a pile.
+/**
+ * Encodes a game of War as text: the setup, the seed and the moves. Piles are not stored.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns A game of War as text: its table, its seed and its moves, never a pile.
+ * @param game - The current game. It is not modified.
+ * @returns The encoded game.
  *
  * @example
  * ```ts
@@ -41,7 +43,8 @@ export const encodeWar = codec.encode;
  */
 export const decodeWar = codec.decode;
 
-/** War as one `CardGameRules`: everything a table asks of the game.
+/**
+ * The rules of War as a `CardGameRules` object.
  *
  * @example
  * ```ts

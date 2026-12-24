@@ -5,7 +5,7 @@ order: 18
 description: Show a hand of cards on a plain page with one script tag from jsDelivr or unpkg.
 ---
 
-A page needs no build step: one module script from a CDN registers the `<toranpu-hand>` element, and the element draws the cards its attributes name.
+No build step is needed. One module script from a CDN registers the `<toranpu-hand>` element, which draws the cards listed in its attributes.
 
 ## jsDelivr
 
@@ -52,5 +52,5 @@ A page needs no build step: one module script from a CDN registers the `<toranpu
 ## Notes
 
 - Use `<script type="module">`. The element is an ES module.
-- The address names the major version (`@2`), so a release that changes what you use is one you choose.
+- The URL includes the major version (`@2`), so you decide when to take a breaking release.
 - Cards are written as ids, such as `AS KH 10D` (`TS` is the ten of spades).

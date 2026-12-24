@@ -68,8 +68,9 @@ export type WarTurn = { laid: WarLaid[]; wars: number; winner: number | null };
 export type WarEnd = "cleared" | "short" | "drawn" | "limit";
 
 /**
- * A GAME OF WAR: its table and moves (what is kept), and what they make. `size` is how many turns it may last, and `hands`
- * are each player's cards, face down, the top card first. Nothing here is hidden: no player chooses anything.
+ * A game of War: the saved setup and moves, and the state that they produce. `size` is the maximum
+ * number of turns, and `hands` holds each player's cards, face down, top card first. Nothing is
+ * hidden, because no player makes a choice.
  *
  * @example
  * ```ts

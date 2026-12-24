@@ -1,28 +1,28 @@
 # The API in full
 
-The tables of exports of every entry point, from [Toranpu's README](../README.md#api--api-の概要), moved here to keep the README under the length npm shows. Every export is also in the [API reference](https://johnmorrisdotca.github.io/toranpu/api.html), made from the source.
+Tables of the exports of every entry point. See also [Toranpu's README](../README.md#api--api-の概要). The [API reference](https://johnmorrisdotca.github.io/toranpu/api.html), generated from the source, has every export.
 
 ## `@johnmorrisdotca/toranpu`
 
 | Export | What it does |
 | --- | --- |
-| `newGame(kind, { players, size?, seed?, computers? })` | A new game, or `null` for a table the game is not offered for |
+| `newGame(kind, { players, size?, seed?, computers? })` | A new game, or `null` for an unsupported setup |
 | `rulesFor(kind)` | That game's `CardGameRules`, typed with its own game and move |
 | `playComputers(kind, game)` | Plays every computer move due; returns `{ game, moves }` |
 | `randomSeed()` | A fresh seed, 1 to 2³¹ − 1 |
 | `CARD_GAME_RULES` | Every game's rules, by kind |
-| `CARD_GAME_TABLES` | Every game's table: fewest, most and usual players, the sizes offered and the usual one |
+| `CARD_GAME_TABLES` | Every game's setup options: minimum, maximum and usual players, the sizes and the default size |
 | `CARD_GAME_LIST`, `CARD_GAME_KINDS` | The twelve kinds |
 | `GAME_CATALOGUE`, `TAGS`, `findGames(text?, options?)`, `facets(games?)` | [Find the fifteen games by kind](#the-game-catalogue) |
 | `HEARTS_SIZES`, `SPADES_SIZES`, `EUCHRE_SIZES`, `CRIBBAGE_SIZES`, `OH_HELL_DEALS`, `CRAZY_EIGHTS_SIZES`, `GO_FISH_SIZES`, `BIG_TWO_DEALS`, `PRESIDENT_ROUNDS`, `GIN_SIZES`, `WAR_ROUNDS`, `STACK_UP_SIZES` | The sizes each game offers |
 | `hearts`, `spades`, `euchre`, `cribbage`, `ohHell`, `crazyEights`, `goFish`, `bigTwo`, `president`, `ginRummy`, `war`, `stackUp` | Each game's own exports, as a namespace |
-| `toJSON`, `fromJSON`, `toCode`, `fromCode`, `toText`, `toCSV`, `savedGame`, `recordOf`, `SAVE_FORMAT`, `CSV_COLUMNS` | A game written out and read back: see [Export and import](guides/words-export-and-command-line.md#export-and-import) |
-| `gameName`, `gameSays`, `cardText`, `cardShort`, `cardsShort`, `suitName`, `suitSymbol`, `rankName`, `namesList`, `moveText` | The games, the cards and the moves in words: see [Words](guides/words-export-and-command-line.md#words) |
-| `STRINGS`, `fillIn`, `languageOf` | Every string in English, Japanese and French, and the two helpers that read it |
-| `cardGameCodec(name, start, play, isMove)`, `computerSeats`, `isCardList` | The save format, for a game of your own |
+| `toJSON`, `fromJSON`, `toCode`, `fromCode`, `toText`, `toCSV`, `savedGame`, `recordOf`, `SAVE_FORMAT`, `CSV_COLUMNS` | Save and load games: see [Export and import](guides/words-export-and-command-line.md#export-and-import) |
+| `gameName`, `gameSays`, `cardText`, `cardShort`, `cardsShort`, `suitName`, `suitSymbol`, `rankName`, `namesList`, `moveText` | Names and descriptions of games, cards and moves: see [Words](guides/words-export-and-command-line.md#words) |
+| `STRINGS`, `fillIn`, `languageOf` | All strings in English, Japanese and French, and two helpers for them |
+| `cardGameCodec(name, start, play, isMove)`, `computerSeats`, `isCardList` | The save format, for your own game |
 | Card ids: `FULL_DECK`, `RANK_LETTERS`, `isCard`, `rankOf`, `suitOf`, `cardOf`, `cardOfId`, `cardWords`, `rankWords`, `suitWords` | Reading and naming `"QS"`-style cards |
-| Dealing: `shuffledDeck(seed, deal)`, `reshuffled`, `mixSeed`, `dealRound`, `without`, `allDifferent`, `choices`, `nextSeat` | What every game does before its own rules begin |
-| `seededRandom(seed)`, `shuffled(list, random)` | The seeded stream every deal comes from |
+| Dealing: `shuffledDeck(seed, deal)`, `reshuffled`, `mixSeed`, `dealRound`, `without`, `allDifferent`, `choices`, `nextSeat` | Shared setup and dealing helpers |
+| `seededRandom(seed)`, `shuffled(list, random)` | The seeded random generator used for every deal |
 | `runCli(args, surroundings?)`, `cliLanguage` | The command line as a function |
 | `VERSION` | This package's version |
 
@@ -57,8 +57,8 @@ browse all fifteen, for example `toranpu games hand shedding` or
 
 ## `@johnmorrisdotca/toranpu/<game>`
 
-Each game is also its own entry point, so a table that plays one game loads
-one game. They follow one naming pattern (shown for Hearts):
+Each game is also a separate entry point, so you can load only the game you
+need. They follow the same naming pattern (shown for Hearts):
 
 | Export | What it does |
 | --- | --- |
@@ -71,23 +71,23 @@ one game. They follow one naming pattern (shown for Hearts):
 
 Entry points, each a game's name in kebab case: `hearts`, `spades`, `euchre`,
 `cribbage`, `oh-hell`, `crazy-eights`, `go-fish`, `big-two`, `president`,
-`gin-rummy`, `war`, `stack-up`. A game's key in a saved game stays as it was (`ohHell`), so a game
-saved before 2.0 still reads.
+`gin-rummy`, `war`, `stack-up`. Saved games still use the camelCase keys (`ohHell`), so games saved before
+2.0 still load.
 
 The solitaires, Klondike, FreeCell and Spider, are entry points too (by those names in lower case),
-with a pattern of their own (they have no seats and no computer player): see
-[Solitaire](guides/the-games.md#solitaire-klondike-freecell-and-spider) above.
+with their own naming pattern, because they have no seats or computer players. See
+[Solitaire](guides/the-games.md#solitaire-klondike-freecell-and-spider).
 
 ## `@johnmorrisdotca/toranpu/deck`
 
 | Export | What it does |
 | --- | --- |
 | `freshDeck()`, `shuffledDeck(seed)` | Fifty-two `{ suit, rank }` cards, sorted or shuffled from a seed |
-| `dealRound(deck, hands, each)`, `dealAll(deck, hands)`, `take(deck, n)` | Dealing, one card at a time round the table |
-| `cardCode`, `cardFromCode`, `writeCards`, `readCards`, `isWholeDeck` | One character a card: a deck as a 52-letter string, safe in an address |
+| `dealRound(deck, hands, each)`, `dealAll(deck, hands)`, `take(deck, n)` | Deal one card at a time round the table |
+| `cardCode`, `cardFromCode`, `writeCards`, `readCards`, `isWholeDeck` | One character per card: a deck is a 52-letter string, safe in a URL |
 | `cardId`, `cardFromId` | The two-letter ids the games use |
-| `cardName`, `cardShortName`, `colourOf`, `isRed`, `sameCard`, `cardIndex`, `cardAt`, `sortedHand` | Naming, colour, place and sorting |
-| `SUITS`, `RANKS`, `DECK_SIZE`, `SUIT_DISPLAY`, `RANK_DISPLAY`, `CARD_ALPHABET` | The vocabulary |
+| `cardName`, `cardShortName`, `colourOf`, `isRed`, `sameCard`, `cardIndex`, `cardAt`, `sortedHand` | Names, colour, index and sorting |
+| `SUITS`, `RANKS`, `DECK_SIZE`, `SUIT_DISPLAY`, `RANK_DISPLAY`, `CARD_ALPHABET` | Constants |
 | `seededRandom`, `shuffled` | The seeded stream, and the shuffle |
 
 ## `@johnmorrisdotca/toranpu/react`
@@ -100,7 +100,7 @@ Computers move by themselves, one move every `computerDelay` milliseconds.
 
 | Export | What it does |
 | --- | --- |
-| `createCardSounds(options?)` | A table's sounds: `play(kind, { count?, gap?, delay? })`, `load()`, `muted` and `setMuted`, `volume`, `close()` |
+| `createCardSounds(options?)` | A sound player: `play(kind, { count?, gap?, delay? })`, `load()`, `muted` and `setMuted`, `volume`, `close()` |
 | `CARD_SOUND_KINDS` | The six kinds: `shuffle`, `deal`, `flip`, `play`, `gather`, `fan` |
 | `soundTimes(count, gap?)` | When each of several sounds starts, at most `MOST_SOUNDS_AT_ONCE` (8) |
 
@@ -119,12 +119,12 @@ to play the recordings your own way.
 | --- | --- |
 | `cardBackSvg(name?, options?)` | A back as a whole SVG document |
 | `cardBackUrl(name?, options?)` | The same as a data URL |
-| `registerCardBack(name, back)` | Keeps your own back under a name, for `back="…"` on every element of the page |
-| `unregisterCardBack(name)`, `registeredCardBacks()` | Forgets one; lists the names registered |
-| `cardBackNames()` | The package's three backs' names and the ones registered |
+| `registerCardBack(name, back)` | Registers your own back under a name, for `back="…"` on any element |
+| `unregisterCardBack(name)`, `registeredCardBacks()` | Removes one; lists the registered names |
+| `cardBackNames()` | The names of the three built-in backs and the registered ones |
 | `CARD_BACKS` | The three backs' names |
-| `CARD_BACK_LOOK` | Each back's own field, ink and paper colours |
-| `CARD_BACK_PROPERTIES` | The CSS custom properties a back in a page takes its colours from |
+| `CARD_BACK_LOOK` | Each back's background, ink and paper colours |
+| `CARD_BACK_PROPERTIES` | The CSS custom properties that colour an inline back |
 | `CARD_BOX`, `SUIT_PATHS` | The card's 100 by 140 box, and the four suits drawn as paths in a box of 100 |
 
 Types: `CardBackName`, `CardBackOptions`, `RegisteredCardBack`, `CardSuitLetter`.
@@ -135,20 +135,20 @@ Types: `CardBackName`, `CardBackOptions`, `RegisteredCardBack`, `CardSuitLetter`
 | --- | --- |
 | `cardFaceSvg(card, options?)` | A face as a whole SVG document, or `null` for what is not a card |
 | `cardFaceUrl(card, options?)` | The same as a data URL |
-| `loadCardDesign(name)` | A design by name, fetched when first asked for: `"english"`; a design the page registered is given as it is |
-| `registerCardDesign(design)` | Keeps your own design under its name, for `design="…"` on every element of the page |
-| `unregisterCardDesign(name)`, `registeredCardDesigns()` | Forgets one; lists the names registered |
-| `cardFaceFromArt(art, options?)` | One face from artwork of your own, on the card's paper, as an SVG document |
-| `cleanMarkup(markup)`, `safeImageUrl(url)` | Markup with what could run or fetch taken out; a picture's address, or `null` |
-| `CUSTOM_CARD_ID` | What the id of a card of your own may look like |
+| `loadCardDesign(name)` | Loads a design by name (`"english"`, `"realistic"` or a registered name) on first use |
+| `registerCardDesign(design)` | Registers your own design under its name, for `design="…"` on any element |
+| `unregisterCardDesign(name)`, `registeredCardDesigns()` | Removes one; lists the registered names |
+| `cardFaceFromArt(art, options?)` | One face from your own artwork, on the card paper, as an SVG document |
+| `cleanMarkup(markup)`, `safeImageUrl(url)` | Markup with anything that could run or fetch removed; a safe image URL, or `null` |
+| `CUSTOM_CARD_ID` | The pattern for the ids of your own cards |
 | `CARD_DESIGNS` | The designs' names: plain, four colour, the English pattern and realistic |
 | `JOKERS` | The jokers' ids, `RJ` and `BJ` |
-| `EXTRA_CARDS` | The extras of a deck no game deals: the jokers, the rules cards R1 (Hearts) and R2 (Spades), and the blank BL |
-| `EXTRA_LIMITS` | The most of each a hand holds: four jokers, two rules cards, two blanks |
-| `isCardFace(text)` | Whether a face can be drawn for it |
-| `faceName(card, language?, design?)` | A face's name in words, jokers included; a card of a design of your own by that design's label |
-| `pipPlaces(count)` | Where a number card's pips go, and which are drawn upside down |
-| `CARD_FACE_COLOURS`, `CARD_FACE_PROPERTIES` | The faces' own colours, and the CSS custom properties that change them |
+| `EXTRA_CARDS` | Extra cards that no game deals: the jokers, the rules cards R1 (Hearts) and R2 (Spades), and the blank BL |
+| `EXTRA_LIMITS` | The maximum of each in one hand: four jokers, two rules cards, two blanks |
+| `isCardFace(text)` | Whether a face can be drawn for this id |
+| `faceName(card, language?, design?)` | The name of a face, including jokers; for your own cards, the design's label |
+| `pipPlaces(count)` | The positions of the pips on a number card, and which are upside down |
+| `CARD_FACE_COLOURS`, `CARD_FACE_PROPERTIES` | The default face colours, and the CSS custom properties that change them |
 
 Types: `CardDesign`, `CardDesignName`, `CardFaceOptions`.
 
@@ -160,8 +160,8 @@ and both jokers in a box 360 by 540.
 ## `@johnmorrisdotca/toranpu/card-faces/realistic`
 
 `REALISTIC`, the realistic design as a `CardDesign`: Byron Knoll's thirty-nine
-number cards and aces, with `ENGLISH_PATTERN` as its fallback for every
-other card.
+number cards and aces, with `ENGLISH_PATTERN` as the fallback for every other
+card.
 
 ## `@johnmorrisdotca/toranpu/element`
 
@@ -171,27 +171,26 @@ other card.
 | `defineHand(tag?)` | Registers a hand under its standard or host-supplied tag |
 | `ToranpuCard` | The `<toranpu-card>` element's class |
 | `ToranpuHand` | The `<toranpu-hand>` element's class |
-| `registerCardDesign(design)`, `registerCardBack(name, back)` | As from `card-faces` and `card-backs`: your own faces and backs, by name |
+| `registerCardDesign(design)`, `registerCardBack(name, back)` | The same functions as in `card-faces` and `card-backs` |
 | `ToranpuPile` | The `<toranpu-pile>` element's class |
-| `BUNDLE_BACKS` | How many backs a scrunched hand shows, whatever its size: 3 |
+| `BUNDLE_BACKS` | The number of backs a scrunched hand shows, whatever its size: 3 |
 | `TORANPU_TAGS` | The elements' tags |
 | `ELEMENT_SIZES` | The card widths `size` names: small 46, medium 70, large 104 |
-| `handLayout(count, options?)` | Where each card of a hand lies, fanned or squared up |
-| `partedHandLayout(count, at, options?)` | Where each card lies with the hand parted at its card in that place, from 0: it lifted clear, a group either side |
-| `pileLayout(count, options?)` | Where each card of a pile lies, neat or messy, from a seed |
-| `readHand(text)` | A hand written as ids (`"AS KH 10D"`) or one-letter codes, as its cards |
-| `arrangeCards(cards, by)` | A hand by `"rank"`, grouped by `"suit"`, number cards then face cards (`"face"`), or as `"dealt"`, as a new list; the extras last |
-| `mixCards(cards, random?)` | The same cards in another order, never the one given |
+| `handLayout(count, options?)` | The position of each card in a fanned or closed hand |
+| `partedHandLayout(count, at, options?)` | The positions with the hand parted at the given index (from 0): that card raised, with a group on each side |
+| `pileLayout(count, options?)` | The position of each card in a neat or messy pile, from a seed |
+| `readHand(text)` | Parses a hand written as ids (`"AS KH 10D"`) or one-letter codes |
+| `arrangeCards(cards, by)` | A sorted copy by `"rank"`, `"suit"`, `"face"` (number cards, then face cards) or `"dealt"`; extra cards last |
+| `mixCards(cards, random?)` | The same cards in a different order |
 | `tossCard(cards, card)` | The hand without that card |
-| `replaceCard(cards, card, next, lands?)` | The hand with that card out and the next card at the `"front"` or the `"end"` |
+| `replaceCard(cards, card, next, lands?)` | The hand with that card removed and the next card added at the `"front"` or the `"end"` |
 
 Types: `CardFaceRenderer`, `CardFaceContext`, `CardPlace`, `HandLayoutOptions`, `PartOptions`, `PileLayoutOptions`, `HandTurnOptions`, `SpinOptions`, `CardOrder`, `CardLands`.
 
 ## `@johnmorrisdotca/toranpu/element/define`
 
-The same exports, and the elements registered by importing it: the one
-module of the package with an effect of its own, and named in
-`sideEffects` so a bundler keeps it.
+The same exports. Importing it also registers the elements. It is listed in
+`sideEffects`, so bundlers keep it.
 
 ## `@johnmorrisdotca/toranpu/table`
 
@@ -199,11 +198,11 @@ module of the package with an effect of its own, and named in
 | --- | --- |
 | `defineToranpuTable()` | Registers `<toranpu-table>`, and the card, hand and pile elements it lays out, once |
 | `ToranpuTable` | The `<toranpu-table>` element's class |
-| `TABLE_CLOTHS` | The five cloths a table may be laid in, each its felt, its deep edge and its ink |
+| `TABLE_CLOTHS` | The five table colours, each with a felt, edge and text colour |
 
 Types: `TableCloth`.
 
 ## `@johnmorrisdotca/toranpu/table/define`
 
-The same exports, and `<toranpu-table>` registered by importing it, named
-in `sideEffects` like `element/define`.
+The same exports. Importing it also registers `<toranpu-table>`. Like
+`element/define`, it is listed in `sideEffects`.

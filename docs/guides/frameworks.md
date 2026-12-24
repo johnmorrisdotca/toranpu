@@ -134,4 +134,4 @@ void bootstrapApplication(HandComponent, { providers: [provideZonelessChangeDete
 
 ## Next.js, Nuxt, SvelteKit
 
-The package touches nothing in the page when it is imported where there is no page, so these components render on a server too. In Next.js's App Router the component file starts with `"use client"`.
+Importing the package on a server does nothing to a page, so these components also render on the server. In Next.js's App Router the component file starts with `"use client"`.

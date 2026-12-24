@@ -35,12 +35,13 @@ export function seatsIn(trick: Pick<ClimbTrick, "hands">): number[] {
   return trick.hands.flatMap((hand, seat) => (hand.length > 0 ? [seat] : []));
 }
 
-/** The next seat round from `from` (not counting it) that `wanted` accepts, or null when none does.
+/**
+ * Finds the next seat after `from` that `wanted` accepts.
  *
  * @param from - The source position or source state specified by this API.
  * @param seats - The seat count or seat state supplied by this API.
  * @param wanted - A predicate that says which seat may be selected next.
- * @returns The next seat round from `from` (not counting it) that `wanted` accepts, or null when none does.
+ * @returns The seat, or null if none matches.
  *
  * @example
  * ```ts
@@ -58,9 +59,9 @@ export function nextRound(from: number, seats: number, wanted: (seat: number) =>
 }
 
 /**
- * Whose move it is after `from` played or passed: the next seat still in that
- * has not passed, or — when nobody is left to answer — the trick cleared and
- * led by whoever played last, or the next seat after them still in.
+ * Decides whose turn it is after `from` played or passed: the next seat still in the round that has
+ * not passed. If nobody is left to respond, the trick is cleared, and the player who played last
+ * leads, or the next seat still in the round.
  *
  * @param trick - The cards and seats in the current trick.
  * @param from - The source position or source state specified by this API.
@@ -89,12 +90,13 @@ export function afterTurn<T extends ClimbTrick>(trick: T, from: number): T {
   return { ...trick, pile: null, passed: trick.passed.map(() => false), toPlay: leader };
 }
 
-/** The trick after `seat` lays these cards on it: out of their hand, on the table, and seen by all. Null if they do not hold them.
+/**
+ * Plays cards to the trick: removes them from the seat's hand and puts them face up on the table.
  *
  * @param trick - The cards and seats in the current trick.
  * @param seat - The zero-based player seat.
  * @param cards - The cards in their current order.
- * @returns The trick after `seat` lays these cards on it: out of their hand, on the table, and seen by all. null if they do not hold them.
+ * @returns The new trick, or null if the seat does not have those cards.
  *
  * @example
  * ```ts

@@ -56,7 +56,7 @@ const backs = new Map<string, RegisteredCardBack>();
  * ```
  */
 export type RegisteredCardBack = CardBackOptions & {
-  /** The built-in back this one is drawn from where it says nothing: `"classic-red"` (unless said), `"classic-blue"` or `"ink-dots"`. */
+  /** The built-in back this one is drawn from where it says nothing: `"classic-red"` (default), `"classic-blue"` or `"ink-dots"`. */
   base?: "classic-red" | "classic-blue" | "ink-dots";
 };
 
@@ -67,10 +67,12 @@ function checkName(kind: string, name: unknown, own: readonly string[]): asserts
     throw new RangeError(`"${name}" is one of Toranpu's own ${kind}s, and cannot be registered over`);
 }
 
-/** Keep a design by its name, in place of any earlier one of that name. Throws for a name that is not kebab case or is one of the package's own.
+/**
+ * Registers a card design under its name, replacing any design with that name. Throws if the name
+ * is not kebab case or is a built-in name.
  *
  * @param design - The card-face design or registered design name.
- * @returns Nothing; the registration or removal is applied to the host registry.
+ * @returns Nothing.
  *
  * @example
  * ```ts
@@ -95,10 +97,11 @@ export function registerDesign(design: CardDesign): void {
   changed();
 }
 
-/** Forget a registered design. Does nothing for a name never registered.
+/**
+ * Removes a registered design. Does nothing if the name is not registered.
  *
  * @param name - The registered card design or card-back name.
- * @returns Nothing; the registration or removal is applied to the host registry.
+ * @returns Nothing.
  *
  * @example
  * ```ts
@@ -135,11 +138,12 @@ export function registeredDesignNames(): string[] {
   return [...designs.keys()];
 }
 
-/** Keep a back by its name. Throws for a name that is not kebab case or is one of the package's own.
+/**
+ * Registers a card back under a name. Throws if the name is not kebab case or is a built-in name.
  *
  * @param name - The registered card design or card-back name.
  * @param back - The custom card-back definition to register.
- * @returns Nothing; the registration or removal is applied to the host registry.
+ * @returns Nothing.
  *
  * @example
  * ```ts
@@ -156,10 +160,11 @@ export function registerBack(name: string, back: RegisteredCardBack): void {
   changed();
 }
 
-/** Forget a registered back. Does nothing for a name never registered.
+/**
+ * Removes a registered back. Does nothing if the name is not registered.
  *
  * @param name - The registered card design or card-back name.
- * @returns Nothing; the registration or removal is applied to the host registry.
+ * @returns Nothing.
  *
  * @example
  * ```ts

@@ -1,7 +1,9 @@
 import { MARKER_STYLE } from "./element-kit.ts";
 import { type CardPlace, handLayout, partedHandLayout } from "./layout.ts";
 
-/** How many backs a squared-up bundle shows, whatever the hand: a bundle never tells how many cards are in it.
+/**
+ * The number of card backs shown for a gathered hand. It is the same for every hand, so the bundle
+ * does not reveal the number of cards.
  *
  * @example
  * ```ts

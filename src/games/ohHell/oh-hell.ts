@@ -52,7 +52,7 @@ export function ohHellHeight(card: CardId): number {
 
 /** The cards dealt to each seat in each deal of a game of this length: up to seven, and back down in the long game.
  *
- * @param size - The game’s length or size, as defined by its table specification.
+ * @param size - The game length, one of the sizes in its table.
  * @returns The cards dealt to each seat in each deal of a game of this length: up to seven, and back down in the long game.
  *
  * @example
@@ -85,11 +85,12 @@ export function dealerOf(deal: number, seats: number): number {
   return deal % seats;
 }
 
-/** A hand as a player holds it: by suit, trumps last, high cards to the right.
+/**
+ * Sorts a hand for display: by suit with trumps last, high cards on the right.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
+ * @param hand - The cards in the hand.
  * @param trump - The current trump suit.
- * @returns A hand as a player holds it: by suit, trumps last, high cards to the right.
+ * @returns The sorted hand.
  *
  * @example
  * ```ts
@@ -129,14 +130,17 @@ function dealOhHell(
   };
 }
 
-/** A new game of Oh Hell for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table Oh Hell is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+/**
+ * Starts a game of Oh Hell, with one player name for each seat. `dealt` is the seed, and
+ * `computers` has one flag for each seat, true for a computer. The third argument is unused.
+ * Returns null if Oh Hell does not support that number of players or that size.
  *
- * @param size - The game’s length or size, as defined by its table specification.
+ * @param size - The game length, one of the sizes in its table.
  * @param players - The player names in seat order.
  * @param _language - An unused legacy language argument retained for compatibility.
  * @param dealt - The numeric seed used to deal the game.
  * @param computers - Flags by seat: true where a computer controls that seat.
- * @returns A new game of Oh Hell for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table Oh Hell is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+ * @returns The new game, or null for an unsupported setup.
  *
  * @example
  * ```ts
@@ -171,7 +175,7 @@ export function startOhHell(
 
 /** The bids open to the seat to bid: nought to the cards in hand, less the one a dealer may not make.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The bids open to the seat to bid: nought to the cards in hand, less the one a dealer may not make.
  *
  * @example
@@ -192,10 +196,11 @@ export function ohHellBids(game: OhHellGame): number[] {
   return all.filter((bid) => others + bid !== game.cards);
 }
 
-/** The cards the seat to play may lay: the suit led if it holds any.
+/**
+ * The cards the seat to play can play: cards of the suit led if it has any.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns The cards the seat to play may lay: the suit led if it holds any.
+ * @param game - The current game. It is not modified.
+ * @returns The cards.
  *
  * @example
  * ```ts
@@ -244,7 +249,7 @@ export function ohHellTrickWinner(trick: readonly OhHellPlay[], trump: string): 
 
 /** Every move the seat to play may make now; none once the game is over.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns Every move the seat to play may make now; none once the game is over.
  *
  * @example
@@ -262,11 +267,12 @@ export function ohHellMoves(game: OhHellGame): OhHellMove[] {
   return ohHellPlayable(game).map((play) => ({ play }));
 }
 
-/** What a seat scores for a deal: ten and its bid for exactly what it bid, nothing otherwise.
+/**
+ * A seat's score for a deal: 10 plus its bid if it took exactly that many tricks, otherwise 0.
  *
  * @param bid - The bid being checked or scored.
  * @param tricks - The number of tricks won.
- * @returns What a seat scores for a deal: ten and its bid for exactly what it bid, nothing otherwise.
+ * @returns The score.
  *
  * @example
  * ```ts
@@ -322,11 +328,13 @@ function playCard(game: OhHellGame, seat: number, card: CardId): OhHellGame | nu
   return hands[0].length === 0 ? endDeal(after) : after;
 }
 
-/** The game after that move, with the move added to its record, or null for a move the rules refuse.
+/**
+ * Plays a move. Returns the next game, with the move added to its record, or null if the move is
+ * illegal.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param move - The native move to validate or apply.
- * @returns The game after that move, with the move added to its record, or null for a move the rules refuse.
+ * @returns The next game, or null if the move is illegal.
  *
  * @example
  * ```ts
@@ -354,7 +362,7 @@ export function playOhHell(game: OhHellGame, move: OhHellMove): OhHellGame | nul
 
 /** The highest score after the last deal: every seat that has it.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The highest score after the last deal: every seat that has it.
  *
  * @example

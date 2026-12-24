@@ -7,13 +7,15 @@ import { bigTwoMoves, bigTwoWinners, playBigTwo, startBigTwo } from "./big-two.t
 import type { BigTwoGame } from "./big-two.types.ts";
 import { bigTwoComputer } from "./big-two-computer.ts";
 
-/** Big Two, kept as its table, seed and moves (`cardGameCodec`), and everything a table asks of its rules. */
+/**
+ * The Big Two rules, saved as setup, seed and moves (`cardGameCodec`). */
 
 const codec = cardGameCodec<BigTwoGame, ClimbMove>("bigTwo", startBigTwo, playBigTwo, isClimbMove);
-/** A game of Big Two as text: its table, its seed and its moves, never a hand.
+/**
+ * Encodes a game of Big Two as text: the setup, the seed and the moves. Hands are not stored.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns A game of Big Two as text: its table, its seed and its moves, never a hand.
+ * @param game - The current game. It is not modified.
+ * @returns The encoded game.
  *
  * @example
  * ```ts
@@ -43,7 +45,8 @@ export const encodeBigTwo = codec.encode;
  */
 export const decodeBigTwo = codec.decode;
 
-/** Big Two as one `CardGameRules`: everything a table asks of the game.
+/**
+ * The rules of Big Two as a `CardGameRules` object.
  *
  * @example
  * ```ts

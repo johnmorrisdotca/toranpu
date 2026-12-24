@@ -173,13 +173,12 @@ function sizesText(kind: CardGameKind): string {
 }
 
 /**
- * Run the command line. See `toranpu --help` for what it takes. Every deal
- * comes from the seed, so the same command prints the same cards on every
- * machine.
+ * Runs the command line. `toranpu --help` lists the commands and options. Every deal comes from the
+ * seed, so the same command prints the same cards on every machine.
  *
  * @param args - Arguments after the command name.
  * @param around - Environment, locale, input and random source supplied by the host.
- * @returns Run the command line. See `toranpu --help` for what it takes. Every deal comes from the seed, so the same command prints the same cards on every machine.
+ * @returns The exit code, standard output and standard error.
  *
  * @example
  * ```ts

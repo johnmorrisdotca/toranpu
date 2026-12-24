@@ -2,7 +2,9 @@ import type { KeptCardGame } from "../card-game-codec.ts";
 import type { CardId } from "../card-games.types.ts";
 import type { ClimbMove, ClimbTrick } from "../climbing/climbing.types.ts";
 
-/** A climbing move, or the cards a President or Vice-President hands back down at the start of a round.
+/**
+ * A climbing move, or the cards that a President or Vice-President gives back at the start of a
+ * round.
  *
  * @example
  * ```ts
@@ -17,7 +19,9 @@ import type { ClimbMove, ClimbTrick } from "../climbing/climbing.types.ts";
  */
 export type PresidentMove = ClimbMove | { give: CardId[] };
 
-/** Cards handed over at the start of a round: the best cards up, whatever the receiver chooses back down.
+/**
+ * The card exchange at the start of a round: the lower player gives their best cards, and the
+ * higher player gives back any cards.
  *
  * @example
  * ```ts
@@ -30,8 +34,8 @@ export type PresidentMove = ClimbMove | { give: CardId[] };
 export type PresidentSwap = { from: number; to: number; cards: CardId[] };
 
 /**
- * A GAME OF PRESIDENT: its table and moves (what is kept), and the round they
- * have reached. `size` is how many rounds the game lasts: 3, 5 or 7.
+ * A game of President: the saved setup and moves, and the current round that they produce. `size`
+ * is the number of rounds: 3, 5 or 7.
  *
  * @example
  * ```ts

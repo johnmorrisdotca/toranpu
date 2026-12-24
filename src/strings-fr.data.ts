@@ -209,7 +209,7 @@ demandé n'a pu être fait (une partie sauvegardée invalide), 2 commande erron�
   pageLeft: "Restantes : {n}",
   pageKeep: "Conserver cette partie, et en charger une",
   pageKeepNote:
-    "Une partie, c'est sa table, sa graine et ses coups, rien d'autre. Au chargement, chaque coup est rejoué selon les règles, donc une sauvegarde modifiée est refusée.",
+    "Une partie, c'est sa table, sa graine et ses coups, rien d'autre. Au chargement, chaque coup est rejoué selon les règles, donc une sauvegarde qui contient un coup interdit est refusée.",
   pageAsCode: "Code",
   pageAsJson: "JSON",
   pageAsText: "Texte",

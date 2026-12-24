@@ -2,7 +2,7 @@
 title: Words, saving and the command line
 section: how-to
 order: 14
-description: The words shown, writing a game out and reading it back, and the command line.
+description: Displayed text, saving and loading games, and the command line.
 ---
 
 ## Words
@@ -25,11 +25,11 @@ moveText("crazyEights", { play: "8S", suit: "D" }, { language: "ja" });   // "8�
 moveText("crazyEights", { play: "8S", suit: "D" }, { language: "fr" });   // "Jouer 8♠ et choisir carreau"
 ```
 
-| Option of `moveText` | Means | Unless said |
+| Option of `moveText` | Means | Default |
 | --- | --- | --- |
 | `language` | `"en"`, `"ja"` or `"fr"` | `"en"` |
 | `form` | `"offer"` for a button, `"did"` for a record, `"hidden"` for what another player saw | `"offer"` |
-| `players` | names by seat, for a move that names a player | "Seat 2" |
+| `players` | names by seat, for moves that name a player | "Seat 2" |
 
 ## Export and import
 
@@ -56,10 +56,10 @@ A deck of playing cards and twelve card games, dealt from a seed.
 
 Options:
   -s, --seed <n>       a whole number from 1; the same seed deals the same cards
-  -p, --players <n>    how many sit down (each game's usual number unless said)
-      --size <n>       how long the game lasts, in its own terms (see games)
-  -n, --hands <n>      deal: how many hands (4 unless said)
-  -e, --each <n>       deal: cards to a hand (the whole deck unless said)
+  -p, --players <n>    number of players (default: the game's usual number)
+      --size <n>       length of the game, in the game's own unit (see games)
+  -n, --hands <n>      deal: number of hands (default: 4)
+  -e, --each <n>       deal: cards per hand (default: the whole deck)
       --text           play: print every move in words
   -j, --json           print JSON (format 1)
       --csv            print CSV
@@ -69,9 +69,9 @@ Options:
   -h, --help           this help
   -v, --version        the version
 
-With no seed, one is drawn and named on standard error, so that the run can
-be repeated. Exit codes: 0 done, 1 what was asked for could not be done
-(a saved game that is not one), 2 the command was wrong.
+Without --seed, a random seed is chosen and printed on standard error, so you
+can repeat the run. Exit codes: 0 success, 1 the request failed (for example,
+an invalid saved game), 2 the command line was wrong.
 ```
 
 ```sh
@@ -88,12 +88,12 @@ $ toranpu play euchre --seed 42 --json | toranpu check --stdin
 Euchre for 4, seed 42, 330 moves. Over: won by Seat 1, Seat 3.
 ```
 
-A game is found by its key or its name in any of the three languages
-(`crazyEights`, `crazy-eights`, `大富豪`, `huit américain`). The language follows `--lang`, then `LC_ALL`,
-`LC_MESSAGES` and `LANG`, then the system's. Output is plain when piped. It is
-run as a child process on Linux, macOS and Windows in CI.
+You can give a game by its key or its name in any of the three languages
+(`crazyEights`, `crazy-eights`, `大富豪`, `huit américain`). The language comes from `--lang`, then `LC_ALL`, `LC_MESSAGES` and `LANG`, then
+the system. Piped output is plain text. CI runs the command on Linux, macOS and
+Windows.
 
-From code, the whole command line is one pure function:
+In code, the whole command line is available as one pure function:
 
 ```ts
 import { runCli } from "@johnmorrisdotca/toranpu";

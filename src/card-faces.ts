@@ -1,8 +1,8 @@
 /**
- * The faces of the cards, drawn as SVG in the same 100 by 140 box as the
- * backs: plain (unless said), four colour, and the English pattern with its
- * drawn kings, queens and jacks, which is its own entry point because of its
- * size. Jokers too (`RJ`, `BJ`), for a table of your own.
+ * Card faces as SVG, in the same 100 by 140 box as the backs. The designs are plain (the default),
+ * four colour, the English pattern with drawn kings, queens and jacks, and a realistic deck. The
+ * last two are separate entry points because of their size. Jokers (`RJ`, `BJ`) are included for
+ * your own games.
  *
  * ```ts
  * import { cardFaceSvg, cardFaceUrl, loadCardDesign } from "@johnmorrisdotca/toranpu/card-faces";
@@ -13,8 +13,8 @@
  * element.innerHTML = cardFaceSvg("KS", { design: english });
  * ```
  *
- * Your own faces: register a design, with art for the standard cards, for cards no deck has (a territory card, a card a game
- * invents), or both, and ask for it by its name on any card, hand, pile or table.
+ * You can register your own design, with art for the standard cards, for cards that no deck has
+ * (such as a territory card), or both. Then use its name on any card, hand, pile or table.
  *
  * ```ts
  * import { registerCardDesign, cardFaceSvg } from "@johnmorrisdotca/toranpu/card-faces";

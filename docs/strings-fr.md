@@ -37,15 +37,15 @@ a game; `cli` is the command line; `page` is the demo.
 | `cardStackUpWild` | Wild | joker |
 | `saysHearts` | Avoid hearts and the queen of spades. Pass three cards, follow suit, lowest score wins. | Évitez les cœurs et la dame de pique. Passez trois cartes, suivez la couleur; le plus petit pointage l'emporte. |
 | `saysSpades` | Partners across the table bid tricks together. Spades are always trumps. | Les partenaires assis face à face annoncent ensemble leurs levées. Le pique est toujours atout. |
-| `saysEuchre` | Five cards, four players in partnerships, and the jacks of trumps' colour on top. | Cinq cartes, quatre joueurs en équipes, et les deux valets de même couleur que l'atout (rouge ou noire) sont les plus forts. |
-| `saysCribbage` | Lay two to the crib, peg to thirty-one, then count fifteens, pairs and runs. | Mettez deux cartes dans le crib, jouez jusqu'à trente et un, puis comptez les quinze, les paires et les suites. |
-| `saysOhHell` | Bid exactly how many tricks you will take. The hands grow from one card to seven, and the dealer may not make the bids add up. | Annoncez exactement le nombre de levées que vous ferez. Les mains passent d'une carte à sept, et le donneur ne peut pas annoncer un total égal au nombre de levées. |
+| `saysEuchre` | Five cards each, four players in partnerships. The two jacks of the trump colour are the highest cards. | Cinq cartes, quatre joueurs en équipes, et les deux valets de même couleur que l'atout (rouge ou noire) sont les plus forts. |
+| `saysCribbage` | Put two cards in the crib, peg up to thirty-one, then count fifteens, pairs and runs. | Mettez deux cartes dans le crib, jouez jusqu'à trente et un, puis comptez les quinze, les paires et les suites. |
+| `saysOhHell` | Bid exactly how many tricks you will take. The hands grow from one card to seven, and the dealer's bid may not make the total equal the number of tricks. | Annoncez exactement le nombre de levées que vous ferez. Les mains passent d'une carte à sept, et le donneur ne peut pas annoncer un total égal au nombre de levées. |
 | `saysCrazyEights` | Match the suit or the rank. Eights are wild and name the next suit. | Jouez la même couleur ou la même valeur. Les 8 se jouent sur n'importe quoi et permettent de choisir la couleur suivante. |
 | `saysGoFish` | Ask a player for a rank. Collect books of four. Go fish when they have none. | Demandez une valeur à un joueur. Formez des séries de quatre. Si l'autre n'en a pas, pigez dans le lac. |
 | `saysBigTwo` | Beat the cards on the table with singles, pairs, triples or five-card hands. Twos are high. | Battez la combinaison jouée avec une carte seule, une paire, un brelan ou une main de cinq cartes. Les 2 sont les plus forts. |
-| `saysPresident` | Shed your cards first to become President. The last out hands over their best cards. | Débarrassez-vous de vos cartes en premier pour devenir Président. Le dernier à sortir cède ses meilleures cartes. |
+| `saysPresident` | Play all your cards first to become President. The last player out gives up their best cards. | Débarrassez-vous de vos cartes en premier pour devenir Président. Le dernier à sortir cède ses meilleures cartes. |
 | `saysGinRummy` | Draw and discard to make sets and runs, then knock when your deadwood is low. | Piochez et défaussez pour former des groupes et des suites, puis frappez quand vos cartes isolées valent peu. |
-| `saysWar` | Both turn the top card and the higher takes both. A tie is war: three face down, one up. Win every card, or hold the most when the turns run out. | Chacun retourne sa carte du dessus et la plus forte remporte les deux. Une égalité, c'est la bataille : trois cartes face cachée, une face visible. Gagnez toutes les cartes, ou détenez-en le plus quand il n'y a plus de tours. |
+| `saysWar` | Both players turn their top card, and the higher card takes both. A tie means war: three cards face down, one up. Win every card, or have the most when the turns run out. | Chacun retourne sa carte du dessus et la plus forte remporte les deux. Une égalité, c'est la bataille : trois cartes face cachée, une face visible. Gagnez toutes les cartes, ou détenez-en le plus quand il n'y a plus de tours. |
 | `saysStackUp` | Lay cards 1 to 12 in order on four shared piles, from your hand, your stock and your discards. Play your whole stock pile first to win. | Posez les cartes de 1 à 12 dans l'ordre sur quatre piles communes, à partir de votre main, de votre réserve et de vos défausses. Le premier à vider sa réserve gagne. |
 | `suitS` | spades | pique |
 | `suitH` | hearts | cœur |
@@ -99,21 +99,21 @@ a game; `cli` is the command line; `page` is the demo.
 | `cliUnknown` | unknown option {part} | option inconnue {part} |
 | `cliNeeds` | {part} needs a value | {part} demande une valeur |
 | `cliTryHelp` | Try `toranpu --help`. | Essayez `toranpu --help`. |
-| `cliNoCommand` | “{part}” is not a command. There are games, deal, play and check | « {part} » n'est pas une commande. Les commandes sont games, deal, play et check |
+| `cliNoCommand` | “{part}” is not a command. The commands are games, deal, play and check | « {part} » n'est pas une commande. Les commandes sont games, deal, play et check |
 | `cliNoGame` | no game is called “{part}”. `toranpu games` lists them | aucun jeu ne s'appelle « {part} ». `toranpu games` les énumère |
 | `cliSeedBad` | --seed takes a whole number from 1 to 2147483647 | --seed demande un nombre entier de 1 à 2147483647 |
 | `cliPlayersBad` | {game} is played by {fewest} to {most} | {game} se joue de {fewest} à {most} joueurs |
 | `cliSizeBad` | {game} is played to one of: {sizes} | {game} se joue selon l'une de ces durées : {sizes} |
 | `cliHandsBad` | there are 52 cards: {hands} hands of {each} cannot be dealt | il y a 52 cartes : impossible de distribuer (mains : {hands}, cartes par main : {each}) |
 | `cliLangBad` | --lang takes en, ja or fr | --lang accepte en, ja ou fr |
-| `cliBoth` | --json and --csv are one or the other | --json et --csv, c'est l'un ou l'autre |
+| `cliBoth` | use --json or --csv, not both | --json et --csv, c'est l'un ou l'autre |
 | `cliFresh` | seed {seed} (pass --seed {seed} to repeat this) | graine {seed} (ajoutez --seed {seed} pour refaire la même chose) |
 | `cliGameLine` | {name} ({players} players; {sizes}): {says} | {name} ({players} joueurs; {sizes}) : {says} |
 | `cliHand` | {name}: {cards} | {name} : {cards} |
 | `cliRest` | Left: {cards} | Restantes : {cards} |
 | `cliTurned` | Turned up: {cards} | Face visible : {cards} |
 | `cliNoSave` | there is no saved game to check: name a file, or pipe one in with --stdin | aucune partie sauvegardée à vérifier : indiquez un fichier, ou fournissez-en une avec --stdin |
-| `cliNotSaved` | that is not a saved game: the rules cannot play it out | ce n'est pas une partie sauvegardée : les règles ne peuvent pas la rejouer jusqu'au bout |
+| `cliNotSaved` | that is not a valid saved game: it cannot be replayed under the rules | ce n'est pas une partie sauvegardée : les règles ne peuvent pas la rejouer jusqu'au bout |
 | `cliSavedOver` | {game} for {n}, seed {seed}, {moves} moves. Over: won by {players}. | {game} à {n}, graine {seed}. Coups : {moves}. Terminée. Victoire : {players}. |
 | `cliSavedGoing` | {game} for {n}, seed {seed}, {moves} moves. Not over: {player} to play. | {game} à {n}, graine {seed}. Coups : {moves}. En cours : à {player} de jouer. |
 | `cliPlayed` | {game} for {n}, seed {seed}: {moves} moves. Won by {players}. | {game} à {n}, graine {seed}. Coups : {moves}. Victoire : {players}. |
@@ -121,7 +121,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `pagePitch` | A deck of playing cards and twelve card games, each with a computer player. Pick a game and play a hand. | Un paquet de cartes et douze jeux de cartes à jouer contre l'ordinateur. Choisissez un jeu et jouez une donne. |
 | `pageName` | Toranpu is the everyday Japanese word for a deck of playing cards. | « Toranpu » est le mot japonais courant pour désigner un jeu de cartes. |
 | `pageNameLink` | About the name | À propos du nom (en anglais) |
-| `pageFoot` | Every deal here comes from its seed, so a seed can be shared. Nothing leaves this device. | Chaque donne vient de sa graine : une graine se partage. Rien ne quitte cet appareil. |
+| `pageFoot` | Every deal comes from its seed, so you can share a seed. Nothing leaves this device. | Chaque donne vient de sa graine : une graine se partage. Rien ne quitte cet appareil. |
 | `pageChoose` | Choose a game | Choisissez un jeu |
 | `pagePlayers` | Players | Joueurs |
 | `pageSeed` | Seed | Graine |
@@ -168,7 +168,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `pageDeckCode` | The whole deck as one line, a letter a card | Tout le jeu en une ligne, une lettre par carte |
 | `pageLeft` | Left over: {n} | Restantes : {n} |
 | `pageKeep` | Keep this game, and read one back | Conserver cette partie, et en charger une |
-| `pageKeepNote` | A game is its table, its seed and its moves, and nothing else. Read back, every move is played through the rules again, so a changed save is refused. | Une partie, c'est sa table, sa graine et ses coups, rien d'autre. Au chargement, chaque coup est rejoué selon les règles, donc une sauvegarde modifiée est refusée. |
+| `pageKeepNote` | A saved game contains only the setup, the seed and the moves. Loading it replays every move under the rules, so a save with an illegal move is rejected. | Une partie, c'est sa table, sa graine et ses coups, rien d'autre. Au chargement, chaque coup est rejoué selon les règles, donc une sauvegarde qui contient un coup interdit est refusée. |
 | `pageAsCode` | Code | Code |
 | `pageAsJson` | JSON | JSON |
 | `pageAsText` | Text | Texte |
@@ -179,15 +179,15 @@ a game; `cli` is the command line; `page` is the demo.
 | `pagePaste` | Read a game back | Charger une partie |
 | `pagePasteHint` | Paste a game's code or its JSON | Collez le code ou le JSON d'une partie |
 | `pageRead` | Read | Charger |
-| `pageReadBad` | That is not a saved game: the rules cannot play it out. | Ce n'est pas une partie sauvegardée : les règles ne peuvent pas la rejouer jusqu'au bout. |
+| `pageReadBad` | That is not a valid saved game: it cannot be replayed under the rules. | Ce n'est pas une partie sauvegardée : les règles ne peuvent pas la rejouer jusqu'au bout. |
 | `pageApi` | API | API (en anglais) |
-| `pageApiIntro` | Every export of every entry point, with its signature and its doc comment. Made from the source when the site is built. | Chaque export de chaque point d'entrée, avec sa signature et son commentaire de documentation. Généré à partir du code source lors de la génération du site. |
+| `pageApiIntro` | Every export of every entry point, with its signature and doc comment. Generated from the source when the site is built. | Chaque export de chaque point d'entrée, avec sa signature et son commentaire de documentation. Généré à partir du code source lors de la génération du site. |
 | `pageBack` | Back to the table | Retour à la table |
 | `pageDeckSeed` | Deck seed | Graine du jeu |
 | `pageToPlay` | {player} to play. | À {player} de jouer. |
 | `pageSound` | Sound | Son |
 | `pageSounds` | Card sounds | Sons de cartes |
-| `pageSoundsNote` | Recordings of real cards, made only when a table asks for one. Tap a sound to hear it. Sound, by the Deal button, plays them at the table as the game goes. | Des enregistrements de vraies cartes, joués seulement quand une table en demande un. Touchez un son pour l'entendre. Le bouton Son, près de Distribuer, les joue à la table pendant la partie. |
+| `pageSoundsNote` | Recordings of real cards, played only when you turn them on. Tap a sound to hear it. The Sound button next to Deal plays them at the table during the game. | Des enregistrements de vraies cartes, joués seulement quand une table en demande un. Touchez un son pour l'entendre. Le bouton Son, près de Distribuer, les joue à la table pendant la partie. |
 | `pageSoundShuffle` | Shuffle | Mélanger |
 | `pageSoundDeal` | Deal | Distribuer |
 | `pageSoundFlip` | Turn over | Retourner |
@@ -212,10 +212,10 @@ a game; `cli` is the command line; `page` is the demo.
 | `rulesSpadesTitle` | SPADES | SPADES |
 | `rulesSpades` | Bid the tricks you will take<br>Follow suit if you can<br>Spades are always trumps<br>Make your bid: 10 a trick<br>Fall short: lose your bid | Annoncez vos levées<br>Suivez la couleur si possible<br>Le pique est toujours atout<br>Annonce réussie : 10 par levée<br>Annonce ratée : vous la perdez |
 | `pageBranding` | Your own branding | Votre propre image de marque |
-| `pageBrandingNote` | A site's own card backs, faces for the standard cards, and cards no deck has, all drawn and turned over by Toranpu. These are invented for this demo: a game of territories, each card a place with a soldier, a horse or a cannon. Every picture is ours. | Les dos de cartes d'un site, des faces pour les cartes standard et des cartes qu'aucun jeu ne contient, le tout dessiné et retourné par Toranpu. Ils sont inventés pour cette démo : un jeu de territoires, où chaque carte est un lieu avec un soldat, un cheval ou un canon. Toutes les images sont les nôtres. |
+| `pageBrandingNote` | Your own card backs, your own faces for the standard cards, and cards that no deck has, all drawn and turned over by Toranpu. The examples were made for this demo: a territory game in which each card shows a place with a soldier, a horse or a cannon. All the artwork was drawn for this demo. | Les dos de cartes d'un site, des faces pour les cartes standard et des cartes qu'aucun jeu ne contient, le tout dessiné et retourné par Toranpu. Ils sont inventés pour cette démo : un jeu de territoires, où chaque carte est un lieu avec un soldat, un cheval ou un canon. Toutes les images sont les nôtres. |
 | `pageBrandingTurn` | Turn them over | Les retourner |
 | `pageBrandingTerritories` | Cards no deck has, from a design the page registered | Des cartes qu'aucun jeu ne contient, issues d'un modèle enregistré par la page |
-| `pageBrandingKings` | Faces for the standard cards: only the kings are ours, and the rest are drawn plain | Faces des cartes standard : seuls les rois sont les nôtres, les autres sont dessinées en version simple |
+| `pageBrandingKings` | Faces for the standard cards: only the kings use custom art; the rest are plain | Faces des cartes standard : seuls les rois sont les nôtres, les autres sont dessinées en version simple |
 | `pageBrandingBacks` | Backs: colours and a logo, art of your own, a picture, or the page's colours and words | Dos : des couleurs et un logo, votre propre illustration, une image, ou les couleurs et les mots de la page |
 | `pageBrandingSlot` | A face and a back put into the card, and a face drawn by a function | Une face et un dos placés dans la carte, et une face dessinée par une fonction |
 | `pageDesigns` | Card designs | Modèles de cartes |
@@ -227,7 +227,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `cardFaceDown` | a card, face down | une carte, face cachée |
 | `cardMarked` | {card}, marked | {card}, avec une marque |
 | `pageOneCard` | One card on any page | Une carte sur n'importe quelle page |
-| `pageOneCardNote` | A card as an element, in the design and back chosen above: tap it to turn it over. Or as a picture, by its address on this site or as a data URL. | Une carte sous forme d'élément, dans le modèle et le dos choisis plus haut : touchez-la pour la retourner. Ou sous forme d'image, par son adresse sur ce site ou en URL de données. |
+| `pageOneCardNote` | A single card element, with the design and back chosen above. Tap it to turn it over. You can also show a card as an image, from its URL on this site or a data URL. | Une carte sous forme d'élément, dans le modèle et le dos choisis plus haut : touchez-la pour la retourner. Ou sous forme d'image, par son adresse sur ce site ou en URL de données. |
 | `pageCardPick` | Card | Carte |
 | `pageAsElement` | As an element | En élément |
 | `pageAsPicture` | As a picture | En image |
@@ -236,7 +236,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `handScrunched` | a hand of cards, squared up face down | une main de cartes, alignées en pile, face cachée |
 | `handSquared` | a hand of cards, squared up, {card} on top | une main de cartes, alignées en pile, {card} sur le dessus |
 | `pageHide` | Hand controls | Commandes de la main |
-| `pageHideNote` | Everything a hand can do where it lies. Turn it face down, all at once or one card after another, or turn chosen cards over. Gather it into a bundle that never says how many, or part it at one card to bring that card out. Sort it, group it, mix it up, toss a card or swap one, and mark a card to follow it while it is face down. | Tout ce qu'une main peut faire là où elle se trouve. Retournez-la face cachée, d'un coup ou une carte après l'autre, ou retournez des cartes choisies. Rassemblez-la en un paquet qui ne dit jamais combien de cartes il contient, ou séparez-la à une carte pour la faire ressortir. Triez-la, regroupez-la, mélangez-la, jetez une carte ou échangez-en une, et marquez une carte pour la suivre pendant qu'elle est face cachée. |
+| `pageHideNote` | Everything you can do with a hand on the page. Turn it face down, all at once or one card at a time, or turn over selected cards. Gather it into a bundle that hides the number of cards, or part it to pull one card out. Sort, group or shuffle it, remove or replace a card, and mark a card so you can follow it while it is face down. | Tout ce qu'une main peut faire là où elle se trouve. Retournez-la face cachée, d'un coup ou une carte après l'autre, ou retournez des cartes choisies. Rassemblez-la en un paquet qui ne dit jamais combien de cartes il contient, ou séparez-la à une carte pour la faire ressortir. Triez-la, regroupez-la, mélangez-la, jetez une carte ou échangez-en une, et marquez une carte pour la suivre pendant qu'elle est face cachée. |
 | `pageHideAll` | Face down | Face cachée |
 | `pageHideOneByOne` | One by one | Une par une |
 | `pageShowHand` | Face up | Face visible |
@@ -270,16 +270,16 @@ a game; `cli` is the command line; `page` is the demo.
 | `pageClockwise` | clockwise | sens horaire |
 | `pageAnticlockwise` | anticlockwise | sens antihoraire |
 | `pageReveal` | A closed hand that opens with a tap | Une main fermée qui s'ouvre d'un toucher |
-| `pageRevealNote` | The hand lies squared up, only its top card showing and the rest partly hidden. Tap it to open it into a fan, and again to close it. | La main est alignée en pile, seule sa carte du dessus est visible et les autres sont en partie cachées. Touchez-la pour l'ouvrir en éventail, puis encore pour la refermer. |
+| `pageRevealNote` | The hand starts closed, showing the top card, with the others mostly hidden. Tap it to open it into a fan, and tap again to close it. | La main est alignée en pile, seule sa carte du dessus est visible et les autres sont en partie cachées. Touchez-la pour l'ouvrir en éventail, puis encore pour la refermer. |
 | `pageClosed` | How closed | Degré de fermeture |
 | `pileFaceDown` | a pile face down, cards: {n} | une pile face cachée, cartes : {n} |
 | `pileFaceUp` | a pile, {card} on top, cards: {n} | une pile, {card} sur le dessus, cartes : {n} |
 | `pileEmpty` | an empty pile | une pile vide |
 | `pagePiles` | Messy piles | Piles en désordre |
-| `pagePilesNote` | A stock to draw from and a discard pile, the cards under the top one showing as a stack, from neatly squared to very messy. The seed keeps a pile looking the same; draw a card and watch only the top change. | Une pioche et une défausse, les cartes sous celle du dessus formant une pile, de bien rangée à très désordonnée. La graine garde l'allure d'une pile; piochez une carte et observez seulement le dessus changer. |
+| `pagePilesNote` | A stock and a discard pile. The cards under the top card show as a stack, from neat to very messy. The seed keeps the layout the same, so when you draw a card, only the top changes. | Une pioche et une défausse, les cartes sous celle du dessus formant une pile, de bien rangée à très désordonnée. La graine garde l'allure d'une pile; piochez une carte et observez seulement le dessus changer. |
 | `pageMessiness` | Messiness | Désordre |
 | `pageTablePanel` | A whole table on your page | Une table complète sur votre page |
-| `pageTablePanelNote` | Any of the games, ready to play, in one tag: the seats, your hand, the moves you may make, the stock and the discard, and computers in the other seats. Its cloth follows the patches above, and its cards and its messiness the choices on this page. | N'importe quel jeu, prêt à jouer, dans une seule balise : les places, votre main, les coups possibles, la pioche et la défausse, et des ordinateurs aux autres places. Son tapis suit les échantillons ci-dessus, et ses cartes et son désordre suivent les choix de cette page. |
+| `pageTablePanelNote` | Any of the games, ready to play, in one tag: the seats, your hand, your legal moves, the stock and discard piles, and computers in the other seats. The table colour follows the swatches above, and the cards and messiness follow your choices on this page. | N'importe quel jeu, prêt à jouer, dans une seule balise : les places, votre main, les coups possibles, la pioche et la défausse, et des ordinateurs aux autres places. Son tapis suit les échantillons ci-dessus, et ses cartes et son désordre suivent les choix de cette page. |
 | `pageTableGame` | Game | Jeu |
 | `pagePileSeed` | Pile seed | Graine de la pile |
 | `pageDrawCard` | Draw a card | Piocher une carte |
@@ -287,7 +287,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `embedTurn` | Turn over | Retourner |
 | `embedBad` | Those are not cards. Write them as AS KH 10D (and JOKER, RULES or BLANK), or in the deck's one-letter codes. A hand holds at most four jokers, two rules cards and two blanks. | Ce ne sont pas des cartes. Écrivez-les comme AS KH 10D (et JOKER, RULES ou BLANK), ou avec les codes à une lettre du jeu. Une main contient au plus quatre jokers, deux cartes de règles et deux cartes vierges. |
 | `pageEmbed` | Embed a hand | Intégrer une main |
-| `pageEmbedNote` | Any hand of cards on any web page: write it in the card codes, choose a size, and copy one of the two. The iframe needs no script on your page; the tag needs one script line. | N'importe quelle main de cartes sur n'importe quelle page Web : écrivez-la avec les codes de cartes, choisissez une taille et copiez l'un des deux. L'iframe n'exige aucun script sur votre page; la balise exige une ligne de script. |
+| `pageEmbedNote` | Put a hand of cards on any web page: enter the card ids, choose a size and copy one of the two snippets. The iframe needs no script on your page; the tag needs one script line. | N'importe quelle main de cartes sur n'importe quelle page Web : écrivez-la avec les codes de cartes, choisissez une taille et copiez l'un des deux. L'iframe n'exige aucun script sur votre page; la balise exige une ligne de script. |
 | `pageEmbedCards` | Cards | Cartes |
 | `pageEmbedSize` | Size | Taille |
 | `pageSizeSmall` | Small | Petite |
@@ -336,10 +336,10 @@ A deck of playing cards and twelve card games, dealt from a seed.
 
 Options:
   -s, --seed <n>       a whole number from 1; the same seed deals the same cards
-  -p, --players <n>    how many sit down (each game's usual number unless said)
-      --size <n>       how long the game lasts, in its own terms (see games)
-  -n, --hands <n>      deal: how many hands (4 unless said)
-  -e, --each <n>       deal: cards to a hand (the whole deck unless said)
+  -p, --players <n>    number of players (default: the game's usual number)
+      --size <n>       length of the game, in the game's own unit (see games)
+  -n, --hands <n>      deal: number of hands (default: 4)
+  -e, --each <n>       deal: cards per hand (default: the whole deck)
       --text           play: print every move in words
   -j, --json           print JSON (format 1)
       --csv            print CSV
@@ -349,9 +349,9 @@ Options:
   -h, --help           this help
   -v, --version        the version
 
-With no seed, one is drawn and named on standard error, so that the run can
-be repeated. Exit codes: 0 done, 1 what was asked for could not be done
-(a saved game that is not one), 2 the command was wrong.
+Without --seed, a random seed is chosen and printed on standard error, so you
+can repeat the run. Exit codes: 0 success, 1 the request failed (for example,
+an invalid saved game), 2 the command line was wrong.
 ```
 
 and in French:

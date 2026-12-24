@@ -19,30 +19,30 @@ writeCards(deck);                               // "pvOZziGxjrXCNQoybFwJnDstTEel
 ```
 
 A card is `{ suit, rank }`, with the ace as rank 1 and the king as 13. A deck
-is written as fifty-two letters, `A`–`Z` then `a`–`z`, in the order of a fresh
-pack (spades, hearts, diamonds, clubs, each ace to king), so a deal is safe in
-an address, a JSON body and a file name.
+is written as 52 letters, `A`–`Z` then `a`–`z`, in new-pack order (spades,
+hearts, diamonds, clubs, each ace to king), so a deal is safe to use in a URL,
+a JSON body or a file name.
 
 ## Card sounds
 
-Recordings of real cards for a table to play: the deck shuffled, a card dealt, turned over or laid down, a trick gathered in, a hand fanned. Nothing sounds unless a table asks, and nothing is fetched until the first sound (`@johnmorrisdotca/toranpu/card-sounds`).
+Recordings of real cards: shuffling, dealing, turning over, laying down, gathering a trick and fanning a hand. No sound plays unless you ask for it, and nothing is downloaded until the first sound (`@johnmorrisdotca/toranpu/card-sounds`).
 
 The options, the attributes, every example and the tables are in [docs/CARDS.md](../CARDS.md#card-sounds).
 
 ## Card backs
 
-One home for the backs of the cards, for every card game in the family: three backs drawn as SVG in the same 100 by 140 box as every card (a classic red, a classic blue and ink with dots), recoloured, marked with a site's name, or made from your own art (`@johnmorrisdotca/toranpu/card-backs`).
+Three card backs in SVG, shared by every card game in the family: a classic red, a classic blue and ink with dots. You can recolour them, add your site's name or use your own art (`@johnmorrisdotca/toranpu/card-backs`).
 
 The options, the attributes, every example and the tables are in [docs/CARDS.md](../CARDS.md#card-backs).
 
 ## Card designs
 
-The faces of the cards, drawn as SVG in the same box as the backs: plain (the default), four colour, the traditional English pattern with drawn kings, queens and jacks, and a realistic deck. A card is a picture, never text: its letters cannot be selected by a drag or a long press (`@johnmorrisdotca/toranpu/card-faces`).
+Card faces in SVG, the same size as the backs: plain (the default), four colour, the traditional English pattern with illustrated kings, queens and jacks, and a realistic deck. A drag or long press cannot select the letters on a card (`@johnmorrisdotca/toranpu/card-faces`).
 
 The options, the attributes, every example and the tables are in [docs/CARDS.md](../CARDS.md#card-designs).
 
 ## Your own branding
 
-A site's own cards: its own backs, its own faces for the standard cards, and cards no deck has, drawn, turned over and laid out in hands, piles and tables like the standard ones. No maker's trademark or branded design ships with Toranpu. The artwork that does ship is drawn for it, or is CC0 or public domain; [docs/credits.md](../credits.md) names each artist.
+Use your own backs, your own faces for the standard cards, and cards that no deck has. They are drawn, turned over and laid out in hands, piles and tables like the standard cards. Toranpu includes no trademarks or branded designs. The included artwork was drawn for it or is CC0 or public domain; [docs/credits.md](../credits.md) names each artist.
 
 The options, the attributes, every example and the tables are in [docs/CARDS.md](../CARDS.md#your-own-branding).

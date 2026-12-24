@@ -152,10 +152,12 @@ export function dealSpider(deck: readonly number[]): SpiderTable {
   return { tableau: columns.map((cards) => ({ down: cards.length - 1, cards })), stock: deck.slice(DEALT), done: [] };
 }
 
-/** How many cards on top of a column are one suit and in order, all face up: the most a carry can take.
+/**
+ * The length of the face-up, same-suit run on top of a column, which is the most that one move can
+ * take.
  *
  * @param column - The column with its face-down count and bottom-to-top cards.
- * @returns How many cards on top of a column are one suit and in order, all face up: the most a carry can take.
+ * @returns The number of cards.
  *
  * @example
  * ```ts
@@ -210,7 +212,7 @@ function settle(
 
 /** Whether the stock can deal now: cards left, and no column empty.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @returns Whether the stock can deal now: cards left, and no column empty.
  *
  * @example
@@ -225,11 +227,12 @@ export function canDeal(table: SpiderTable): boolean {
   return table.stock.length > 0 && table.tableau.every((column) => column.cards.length > 0);
 }
 
-/** The table after a move, or null where the rules refuse it.
+/**
+ * Plays a move. Returns the new table, or null if the move is illegal.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param move - The native move to validate or apply.
- * @returns The table after a move, or null where the rules refuse it.
+ * @returns The new table, or null if the move is illegal.
  *
  * @example
  * ```ts
@@ -270,14 +273,13 @@ export function playSpider(table: SpiderTable, move: SpiderMove): SpiderTable | 
 }
 
 /**
- * How many cards a carry from one column onto another takes, where it is not
- * the player's to say: onto a card, the one count whose foot is one lower.
- * Into an empty column any count up to the run would do, so none is chosen here.
+ * How many cards a move between columns takes when the player does not choose. Onto a card, only
+ * one count fits. Into an empty column any count up to the run length is legal, so none is chosen.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @param from - The source position or source state specified by this API.
  * @param to - The destination position or state specified by this API.
- * @returns The unique legal carried-card count for a nonempty destination, or null when there is no such count or the destination is empty and the player must choose.
+ * @returns The count, or null if there is no single legal count.
  *
  * @example
  * ```ts
@@ -300,7 +302,7 @@ export function countOnto(table: SpiderTable, from: number, to: number): number 
 
 /** Whether all eight runs are made.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @returns Whether all eight runs are made.
  *
  * @example
@@ -317,7 +319,7 @@ export function spiderWon(table: SpiderTable): boolean {
 
 /** Whether every card is dealt and face up: from here the game plays itself out, where it can (`finishingMoves`).
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @returns Whether every card is dealt and face up: from here the game plays itself out, where it can (`finishingMoves`).
  *
  * @example
@@ -334,7 +336,7 @@ export function allShowing(table: SpiderTable): boolean {
 
 /** Every move the rules allow from a table, one of each (the whole run into an empty column), for a stuck-game check.
  *
- * @param table - The native solitaire table; move helpers leave the input unchanged.
+ * @param table - The solitaire table. It is not modified.
  * @returns Every move the rules allow from a table, one of each (the whole run into an empty column), for a stuck-game check.
  *
  * @example

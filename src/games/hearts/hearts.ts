@@ -20,7 +20,8 @@ import type { HeartsGame, HeartsMove, HeartsPlay } from "./hearts.types.ts";
  * Pure: every function returns a new game and leaves the one given alone.
  */
 
-/** The queen of spades, worth thirteen points to whoever takes her.
+/**
+ * The queen of spades, worth 13 points to the player who takes it.
  *
  * @example
  * ```ts
@@ -88,11 +89,13 @@ function leftOut(seats: number): CardId[] {
   return seats === 3 ? ["2D"] : [];
 }
 
-/** How far round the table the cards go this deal: 1 to the left, seats − 1 to the right, 2 across, 0 held.
+/**
+ * How many seats the passed cards move this deal: 1 is to the left, seats − 1 to the right, 2
+ * across and 0 no pass.
  *
  * @param deal - The deal number or dealing specification.
  * @param seats - The seat count or seat state supplied by this API.
- * @returns How far round the table the cards go this deal: 1 to the left, seats − 1 to the right, 2 across, 0 held.
+ * @returns The offset.
  *
  * @example
  * ```ts
@@ -106,10 +109,11 @@ export function passOffset(deal: number, seats: number): number {
   return cycle[deal % cycle.length];
 }
 
-/** A hand sorted as a player holds it: clubs, diamonds, spades, hearts, low to high within each.
+/**
+ * Sorts a hand for display: clubs, diamonds, spades, hearts, low to high in each suit.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
- * @returns A hand sorted as a player holds it: clubs, diamonds, spades, hearts, low to high within each.
+ * @param hand - The cards in the hand.
+ * @returns The sorted hand.
  *
  * @example
  * ```ts
@@ -155,14 +159,17 @@ function beginPlay(game: HeartsGame): HeartsGame {
   return { ...game, phase: "playing", toPlay: leader };
 }
 
-/** A new game of Hearts for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table Hearts is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+/**
+ * Starts a game of Hearts, with one player name for each seat. `dealt` is the seed, and `computers`
+ * has one flag for each seat, true for a computer. The third argument is unused. Returns null if
+ * Hearts does not support that number of players or that size.
  *
- * @param size - The game’s length or size, as defined by its table specification.
+ * @param size - The game length, one of the sizes in its table.
  * @param players - The player names in seat order.
  * @param _language - An unused legacy language argument retained for compatibility.
  * @param dealt - The numeric seed used to deal the game.
  * @param computers - Flags by seat: true where a computer controls that seat.
- * @returns A new game of Hearts for these players (one name a seat) at this size, dealt from the seed `dealt`, or null for a table Hearts is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+ * @returns The new game, or null for an unsupported setup.
  *
  * @example
  * ```ts
@@ -201,10 +208,11 @@ function firstTrick(game: HeartsGame): boolean {
   return game.played.length === 0;
 }
 
-/** The cards the seat to play may lay on the trick now.
+/**
+ * The cards the seat to play can legally play now.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns The cards the seat to play may lay on the trick now.
+ * @param game - The current game. It is not modified.
+ * @returns The cards.
  *
  * @example
  * ```ts
@@ -261,7 +269,7 @@ export function trickWinner(trick: readonly HeartsPlay[]): number {
 
 /** Every move the seat to play may make now; none once the game is over.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns Every move the seat to play may make now; none once the game is over.
  *
  * @example
@@ -328,11 +336,13 @@ function endDeal(game: HeartsGame): HeartsGame {
   return dealHearts({ ...finished, deal: game.deal + 1 });
 }
 
-/** The game after that move, with the move added to its record, or null for a move the rules refuse.
+/**
+ * Plays a move. Returns the next game, with the move added to its record, or null if the move is
+ * illegal.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param move - The native move to validate or apply.
- * @returns The game after that move, with the move added to its record, or null for a move the rules refuse.
+ * @returns The next game, or null if the move is illegal.
  *
  * @example
  * ```ts
@@ -360,7 +370,7 @@ export function playHearts(game: HeartsGame, move: HeartsMove): HeartsGame | nul
 
 /** The lowest score wins; level on the lowest shares it.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The lowest score wins; level on the lowest shares it.
  *
  * @example

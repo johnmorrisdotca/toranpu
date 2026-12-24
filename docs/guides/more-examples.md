@@ -2,7 +2,7 @@
 title: More examples
 section: tutorial
 order: 16
-description: More short examples to copy, from a single page to a look of your own.
+description: More short examples to copy, from a single page to custom styling.
 ---
 
 ## The API alone
@@ -13,15 +13,15 @@ import { CARD_GAME_TABLES, fromJSON, newGame, playComputers, rulesFor, toJSON, t
 CARD_GAME_TABLES.euchre;      // { fewestPlayers: 4, mostPlayers: 4, defaultPlayers: 4, sizes: [5, 10], defaultSize: 10 }
 
 const start = newGame("euchre", { players: ["North", "East", "South", "West"], seed: 42, computers: [true, true, true, true] })!;
-const { game, moves } = playComputers("euchre", start);   // computers in every seat play it out
+const { game, moves } = playComputers("euchre", start);   // computers play every seat to the end
 const rules = rulesFor("euchre");
 rules.over(game);             // true
 rules.winners(game);          // [0, 2]: North and South
 game.scores;                  // [11, 6]
 moves.length;                 // 330
 
-const saved = toJSON("euchre", game);    // the table, the seed and the moves; never a hand
-fromJSON(saved)!.kind;                   // "euchre": every move played through the rules again
+const saved = toJSON("euchre", game);    // the setup, seed and moves; no hands
+fromJSON(saved)!.kind;                   // "euchre": every move was replayed under the rules
 toText("euchre", game).split("\n")[0];   // "Euchre for 4, seed 42: North, East, South, West"
 ```
 
@@ -55,12 +55,12 @@ toText("euchre", game).split("\n")[0];   // "Euchre for 4, seed 42: North, East,
 </script>
 ```
 
-No bundler is needed: every file in `dist` is an ES module that imports
-nothing outside the package.
+No bundler is needed: every file in `dist` is an ES module with no imports
+from outside the package.
 
-## A page with nothing else
+## A complete game in one file
 
-Save this as a file and open it: one script and one tag, and a game of Hearts at a table, against the computer. The seed deals the same cards to everybody who opens the page:
+Save this as a file and open it. One script and one tag give you a game of Hearts against the computer. The seed deals the same cards to everyone who opens the page:
 
 ```html
 <!doctype html>
@@ -73,7 +73,7 @@ Save this as a file and open it: one script and one tag, and a game of Hearts at
 
 ## A card as a picture
 
-A card is SVG text, never a font: its letters cannot be selected by a drag or a long press, and it is named for a screen reader:
+A card is SVG, not text in a font. A drag or long press cannot select its letters, and it has a name for screen readers:
 
 ```ts
 import { cardBackSvg } from "@johnmorrisdotca/toranpu/card-backs";
@@ -86,7 +86,7 @@ console.log(cardBackSvg("classic-blue", { width: 70 }).includes('width="70"')); 
 
 ## Solitaire, alone
 
-Klondike, FreeCell and Spider are their own entry points, with the table as plain data, a seed that deals the same cards everywhere and a solver. This is the first deal of seed 2026:
+Klondike, FreeCell and Spider have their own entry points, with the layout as plain data, seeded deals and a solver. This is the first deal of seed 2026:
 
 ```ts
 import { dealKlondike, dealOfSeed, deckOf, movesFrom } from "@johnmorrisdotca/toranpu/klondike";
@@ -107,11 +107,11 @@ Seat 2: 9♣ K♥ 9♦ J♣ 5♣
 Left: J♥ 3♠ A♥ 4♥ 2♣ Q♣ …
 ```
 
-The listing of what is left is trimmed with `…`. `toranpu games` lists the twelve games, `toranpu play hearts --seed 42` lets the computers play one through, and `toranpu check` checks a saved game; all are under [The command line](words-export-and-command-line.md#the-command-line).
+The listing of what is left is trimmed with `…`. `toranpu games` lists the twelve games, `toranpu play hearts --seed 42` lets the computers play a whole game, and `toranpu check` checks a saved game; all are under [The command line](words-export-and-command-line.md#the-command-line).
 
 ## Your own cards
 
-A site's own backs, faces and wholly new cards are drawn the same way as the standard ones (see [Your own branding](deck-sounds-and-designs.md#your-own-branding)):
+Your own backs, faces and new cards are drawn the same way as the standard ones (see [Your own branding](deck-sounds-and-designs.md#your-own-branding)):
 
 ```ts no-run
 import { registerCardDesign } from "@johnmorrisdotca/toranpu/card-faces";
@@ -123,9 +123,9 @@ registerCardDesign({
 });
 ```
 
-## A look of your own
+## Custom styling
 
-Every colour of the demo is a CSS variable, and the table in [docs/theming.md](../theming.md) lists the ones the card backs take:
+Every colour in the demo is a CSS custom property. [docs/theming.md](../theming.md) lists them, including those that the cards use:
 
 ```css
 toranpu-table { --toranpu-focus: #d4a017; }

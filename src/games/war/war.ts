@@ -47,14 +47,17 @@ export function warRank(card: CardId): number {
   return rank === 1 ? 14 : rank;
 }
 
-/** A new game of War for these two players at this size (how many turns it may last), dealt from the seed, or null for a table War is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+/**
+ * Starts a game of War for two players. `size` is the maximum number of turns, `dealt` is the seed,
+ * and `computers` has one flag for each seat, true for a computer. The third argument is unused.
+ * Returns null for an unsupported setup.
  *
- * @param size - The game’s length or size, as defined by its table specification.
+ * @param size - The game length, one of the sizes in its table.
  * @param players - The player names in seat order.
  * @param _language - An unused legacy language argument retained for compatibility.
  * @param dealt - The numeric seed used to deal the game.
  * @param computers - Flags by seat: true where a computer controls that seat.
- * @returns A new game of War for these two players at this size (how many turns it may last), dealt from the seed, or null for a table War is not offered for. `computers` says, one a seat, which seats a computer plays; the third argument is unused.
+ * @returns The new game, or null for an unsupported setup.
  *
  * @example
  * ```ts
@@ -99,7 +102,7 @@ function seatToPlay(game: Pick<WarGame, "computers">): number {
 
 /** Every move the table may make now: turning the cards over, until the game is over.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns Every move the table may make now: turning the cards over, until the game is over.
  *
  * @example
@@ -135,11 +138,12 @@ export function isWarMove(value: unknown): value is WarMove {
 /** The salt a turn's winnings are shuffled with, so they are never shuffled the way the deck was. */
 const WINNINGS_SALT = 7919;
 
-/** The game after the cards are turned over: the whole turn, through however many wars it takes, or null for a move the rules refuse.
+/**
+ * Plays one turn, including any wars.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param move - The native move to validate or apply.
- * @returns The game after the cards are turned over: the whole turn, through however many wars it takes, or null for a move the rules refuse.
+ * @returns The next game, or null if the move is illegal.
  *
  * @example
  * ```ts
@@ -211,10 +215,12 @@ export function playWar(game: WarGame, move: WarMove): WarGame | null {
   return { ...next, toPlay: over ? null : seatToPlay(next) };
 }
 
-/** The seats that won a game that is over: the player with more cards, both when the piles are level or the game was a draw; nobody while it goes on.
+/**
+ * The winners of a finished game: the player with more cards, or both players if the piles are
+ * equal or the game was a draw. Empty while the game is in progress.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns The seats that won a game that is over: the player with more cards, both when the piles are level or the game was a draw; nobody while it goes on.
+ * @param game - The current game. It is not modified.
+ * @returns The winning seats.
  *
  * @example
  * ```ts

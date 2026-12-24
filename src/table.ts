@@ -1,5 +1,5 @@
 /**
- * `<toranpu-table>`: any of the ten games, ready to play on a page — the seats, the felt in any of the family's
+ * `<toranpu-table>`: any of the twelve games, ready to play on a page — the seats, the felt in any of the family's
  * cloths, the trick and the piles (the stock and the discard as `<toranpu-pile>`, as untidy as asked), the hand of
  * whoever is to play and the moves they may make, with computers in every other seat.
  *
@@ -8,7 +8,7 @@
  * <toranpu-table game="crazy-eights" players="3" cloth="blue" messiness="0.4"></toranpu-table>
  * ```
  *
- * This entry carries the rules of all ten games, so it is its own: a page that wants only a card or a hand
+ * This entry carries the rules of all twelve games, so it is its own: a page that wants only a card or a hand
  * imports `./element`. `defineToranpuTable()` registers it, and the card, hand and pile elements it lays out.
  */
 import { defineToranpuElements } from "./element.ts";

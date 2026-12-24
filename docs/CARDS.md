@@ -1,17 +1,17 @@
 # Card sounds, backs, designs and your own branding
 
-What the cards sound like and look like, and how to make them your own. Moved here from [the README](../README.md) to keep it under the length npm shows.
+How the cards sound and look, and how to customise them. See also [the README](../README.md).
 
 ## Card sounds
 
-Recordings of real cards for a table to play: the deck shuffled, a card dealt,
-turned over or laid down, a trick gathered in, a hand fanned. Nothing sounds
-unless a table asks, and nothing is fetched until the first sound.
+Recordings of real cards: shuffling, dealing, turning over, laying down,
+gathering a trick and fanning a hand. No sound plays unless you ask for it,
+and nothing is downloaded until the first sound.
 
 ```ts
 import { createCardSounds } from "@johnmorrisdotca/toranpu/card-sounds";
 
-const sounds = createCardSounds();                 // silent until asked: nothing is fetched yet
+const sounds = createCardSounds();                 // nothing is downloaded yet
 sounds.play("shuffle");
 sounds.play("deal", { count: 13, delay: 900 });     // thirteen cards, one after another, after the shuffle
 sounds.play("play");                               // a card laid on the table
@@ -29,34 +29,33 @@ muteButton.onclick = () => sounds.setMuted(!sounds.muted);
 
 | Option of `createCardSounds` | Means | Unless said |
 | --- | --- | --- |
-| `muted` | start muted; nothing plays and nothing is fetched until `setMuted(false)` | `false` |
-| `volume` | from 0 to 1, and a property to change later | `0.6` |
-| `load` | where the recordings come from | the package's own `/sounds` |
-| `window` | the window to make sound in; `null` for silence | the page's |
+| `muted` | start muted. Nothing plays or downloads until `setMuted(false)` | `false` |
+| `volume` | from 0 to 1. Also a property that you can change later | `0.6` |
+| `load` | where to load the recordings from | the package's `/sounds` |
+| `window` | the window that plays the sound; `null` for silence | the page's |
 
-- **What it costs.** The player is about 3 kB. The thirteen recordings are
-  50 kB of AAC (68 kB as the module that carries them), fetched by the first
-  sound played and never before: a muted table, or one that never asks, never
-  downloads them. Thirteen cards dealt are eight slides, not a wall of noise.
-- **A browser only lets a page make sound after somebody has touched it**, so
-  a sound asked for by code before any tap is silent, and `load()` fetches and
-  decodes the recordings ahead of the first one.
-- If the recordings cannot be fetched or decoded, a short sound made in the
-  browser stands in. Nothing throws where there is no audio, as on a server or
-  in a test.
+- **Size.** The player is about 3 kB. The 13 recordings are 50 kB of AAC
+  (68 kB as a module) and are downloaded when the first sound plays. A muted
+  table never downloads them. Dealing 13 cards plays at most 8 slide sounds.
+- **Browsers block sound until the user has interacted with the page**, so a
+  sound played before the first tap is silent. Call `load()` to download and
+  decode the recordings in advance.
+- If the recordings cannot be downloaded or decoded, a short sound generated in
+  the browser is used instead. Where there is no audio, such as on a server or
+  in a test, nothing throws.
 
-The demo's table has a **Sound** switch by its Deal button, off until pressed,
+The demo table has a **Sound** switch next to the Deal button, off by default,
 and a panel that plays each sound. Card sounds from Kenney's
 [Casino Audio](https://kenney.nl/assets/casino-audio), CC0;
 [docs/credits.md](./credits.md) names the files and what was done to them.
 
 ## Card backs
 
-One home for the backs of the cards, for every card game in the family: this
-package's tables, [Hitotsu](https://github.com/johnmorrisdotca/hitotsu) and
-[itsutsu.com](https://itsutsu.com). Three backs, drawn for Toranpu as SVG in
-the same 100 by 140 box as every card: a classic red and a classic blue in the
-manner of a casino back, and ink with dots.
+Card backs shared by this package's tables,
+[Hitotsu](https://github.com/johnmorrisdotca/hitotsu) and
+[itsutsu.com](https://itsutsu.com). There are three, drawn for Toranpu as SVG in
+the same 100 by 140 box as the faces: a classic red and a classic blue in the
+style of casino backs, and ink with dots.
 
 ```ts
 import { cardBackSvg, cardBackUrl } from "@johnmorrisdotca/toranpu/card-backs";
@@ -67,40 +66,38 @@ cardBackUrl("ink-dots", { colour: "#8f2826", mark: "五つ" });  // "data:image/
 
 | Back | Looks like |
 | --- | --- |
-| `classic-red` | a fine lattice on red inside a white border, a rosette in the middle |
+| `classic-red` | a fine lattice on red inside a white border, with a rosette in the middle |
 | `classic-blue` | the same on blue |
 | `ink-dots` | ivory dots on ink, the four suits in the middle |
 
-| Option of `cardBackSvg` and `cardBackUrl` | Means | Unless said |
+| Option of `cardBackSvg` and `cardBackUrl` | Means | Default |
 | --- | --- | --- |
-| `colour` | the field's colour: a hex colour, a name, or `rgb()`, `hsl()`, `oklch()` | the back's own |
+| `colour` | the background colour: a hex colour, a name, or `rgb()`, `hsl()`, `oklch()` | the back's own |
 | `ink` | the colour of the lines and dots | the back's own |
 | `paper` | the colour of the border | the back's own |
-| `mark` | up to twelve characters in the middle, such as a site's name, in place of the ornament | none |
-| `width` | pixels wide; the height is 1.4 times it | none: it fills what holds it |
-| `title` | what a screen reader says | nothing: it is decoration |
+| `mark` | up to 12 characters in the middle, such as a site's name, instead of the ornament | none |
+| `width` | pixels wide; the height is 1.4 times the width | none: fills its container |
+| `title` | the accessible name | none: treated as decoration |
 | `art` | your own artwork for the whole back: SVG markup in the 100 by 140 box, in place of the lattice and the ornament | none |
 | `image` | your own picture for the whole back: a `data:image/` address, an `https:` address or one on your own site | none |
 | `logo` | your logo in the middle: SVG markup in a 100 by 100 box, or a picture's address; on a plate over the lattice, as it is over your own `art` or `image` | none |
-| `logoSize` | how wide the logo is drawn, in units of the card's 100: at most 80 | `34` |
+| `logoSize` | logo width, where the card is 100 wide: at most 80 | `34` |
 
-A colour that is not one is ignored rather than written into the drawing, and
-the mark is escaped, so neither can put markup into a page. Drawn into a page
-with no colour given, a back takes the CSS custom properties
-`--toranpu-back`, `--toranpu-back-ink` and `--toranpu-back-paper` where they
-are set, so a site's theme can recolour every back at once; as an image it
-keeps its own colours. Each back is under 5 kB of SVG.
+Invalid colours are ignored, and the mark is escaped, so neither can inject
+markup into the page. Inline in a page, with no colour option, a back uses the
+CSS custom properties `--toranpu-back`, `--toranpu-back-ink` and
+`--toranpu-back-paper` if they are set, so a theme can recolour every back at
+once. As an image, it keeps its own colours. Each back is under 5 kB of SVG.
 
-Your own back can be kept under a name, so that `back="frontier"` asks for it
-on every card, hand, pile and table of the page: see
+You can register your own back under a name and then use `back="frontier"` on
+any card, hand, pile or table on the page. See
 [Your own branding](#your-own-branding).
 
 ## Card designs
 
-The faces of the cards, drawn as SVG in the same 100 by 140 box as the backs.
-Plain is the default; four colour and the English pattern are there to
-choose. A card is a picture, never text: its letters cannot be selected by a
-drag or a long press.
+Card faces are SVG, in the same 100 by 140 box as the backs. The default is
+plain; four colour, the English pattern and realistic are also included. Cards
+are drawn so that a drag or a long press cannot select their letters.
 
 ```ts
 import { cardFaceSvg, cardFaceUrl, loadCardDesign } from "@johnmorrisdotca/toranpu/card-faces";
@@ -115,48 +112,49 @@ cardFaceSvg("R1");                                    // a rules card: the rules
 
 | Design | What it is | Size |
 | --- | --- | --- |
-| `plain` | drawn for Toranpu: big corners, the pips laid out as a real deck lays them, kings, queens and jacks as their letter in a frame, jokers in a jester's cap | in the package's 35 kB (11 kB gzipped) with the cards' names |
-| `four-colour` | plain, with diamonds blue and clubs green, as many poker players like them | the same |
-| `english` | the traditional English pattern, with its drawn kings, queens and jacks, by Dmitry Fomin, who gave it to the public domain (CC0); his jokers too | 715 kB (166 kB gzipped), its own entry point, fetched only when asked for |
-| `realistic` | Byron Knoll's public-domain deck, round pips and a shaded ace, with Fomin's kings, queens, jacks, ace of spades and jokers | 91 kB of its own, and the English pattern for its courts; its own entry point, fetched only when asked for |
+| `plain` | drawn for Toranpu: large corner indices, pips arranged as in a real deck, a framed letter for kings, queens and jacks, and a jester's cap on the jokers | in the package's 35 kB (11 kB gzipped) with the cards' names |
+| `four-colour` | plain, with blue diamonds and green clubs, which many poker players prefer | the same |
+| `english` | the traditional English pattern, with illustrated kings, queens, jacks and jokers, by Dmitry Fomin, released to the public domain (CC0) | 695 kB (164 kB gzipped); a separate entry point, fetched only when used |
+| `realistic` | Byron Knoll's public-domain deck, with round pips and shaded aces, plus Fomin's kings, queens, jacks, ace of spades and jokers | 86 kB, plus the English pattern; a separate entry point, fetched only when used |
 
-| Option of `cardFaceSvg` and `cardFaceUrl` | Means | Unless said |
+| Option of `cardFaceSvg` and `cardFaceUrl` | Means | Default |
 | --- | --- | --- |
-| `design` | `"plain"`, `"four-colour"`, a design handed in (`ENGLISH_PATTERN`, or what `loadCardDesign` gives), or the name of a design the page registered | `"plain"` |
-| `width` | pixels wide; the height is 1.4 times it | none: it fills what holds it |
-| `title` | what a screen reader says; `""` for none | the card's name in `language` |
-| `language` | `"en"`, `"ja"` or `"fr"`, for the card's name and a joker's corner word | `"en"` |
+| `design` | `"plain"`, `"four-colour"`, a design object (`ENGLISH_PATTERN`, or the result of `loadCardDesign`), or a registered name | `"plain"` |
+| `width` | pixels wide; the height is 1.4 times the width | none: fills its container |
+| `title` | the accessible name; `""` for none | the card's name in `language` |
+| `language` | `"en"`, `"ja"` or `"fr"`, for the card's name and the word in a joker's corner | `"en"` |
 
-- **Every card, and the extras of a real deck.** A card is its id, as
-  everywhere in Toranpu (`"QS"`, `"TD"`). The extras a pack is sold with are
-  there too, though no game here deals them: the jokers `"RJ"` and `"BJ"`, two
+- **Extra cards.** A card is identified by its id, as everywhere in Toranpu
+  (`"QS"`, `"TD"`). The extra cards of a real pack are also included, although
+  no game deals them: the jokers `"RJ"` and `"BJ"`, two
   rules cards, `"R1"` (the rules of Hearts) and `"R2"` (of Spades), and the
-  blank `"BL"`, each drawn in every design and named in all three languages.
-  Anything else gives `null`. A table of your own may deal them, as wild
-  cards or for the look of it.
-- **A hand writes them as words too.** `JOKER` is the next joker, red then
-  black; `RULES` the next rules card; `BLANK` the blank. A hand holds at most
-  what a pack might (`EXTRA_LIMITS`): four jokers, two rules cards and two
-  blanks.
+  blank `"BL"`. Every design can draw them, and they have names in all three
+  languages. Any other id returns `null`. Your own games can use them, for
+  example as wild cards.
+- **In a hand, you can also write them as words.** `JOKER` adds the next joker
+  (red, then black), `RULES` the next rules card and `BLANK` the blank. A hand
+  can have at most four jokers, two rules cards and two blanks
+  (`EXTRA_LIMITS`).
 
   ```html
   <toranpu-hand cards="AS KH QD JC JOKER"></toranpu-hand>
   <toranpu-hand cards="JOKER JOKER RULES BLANK"></toranpu-hand>
   ```
-- **The English pattern by import**, where a bundler should carry it:
+- **Import the English pattern** to include it in your bundle:
   `import { ENGLISH_PATTERN } from "@johnmorrisdotca/toranpu/card-faces/english"`.
-  **By name**, where it should be fetched only when somebody chooses it:
-  `await loadCardDesign("english")`. The realistic design the same way:
+  **Load it by name** to fetch it only when it is chosen:
+  `await loadCardDesign("english")`. The realistic design works the same way:
   `REALISTIC` from `@johnmorrisdotca/toranpu/card-faces/realistic`, or
   `await loadCardDesign("realistic")`.
-- **A design of your own** is `{ name, box: [width, height], art: { KS: "<path …/>", … } }`:
-  each card's drawing inside an `<svg>` of that box. A card it has no drawing
-  for is drawn by its `fallback` design if it names one (the realistic design
-  names the English pattern), and otherwise plain. It can draw cards no deck
-  has too, and be registered by name: see [Your own branding](#your-own-branding).
-- Plain and four colour take the CSS custom properties under
-  [The drawings](theming.md) when put into a page. The English pattern
-  keeps its own colours, as a printed deck does.
+- **Your own design** is `{ name, box: [width, height], art: { KS: "<path …/>", … } }`:
+  each entry in `art` is one card's drawing, inside an `<svg>` of size `box`. A
+  missing card is drawn by the `fallback` design, if there is one (the
+  realistic design falls back to the English pattern), and otherwise plain. A
+  design can also draw cards that no deck has, and can be registered by name.
+  See [Your own branding](#your-own-branding).
+- Inline in a page, the plain and four-colour designs use the CSS custom
+  properties under [The drawings](theming.md). The English pattern keeps its own
+  colours.
 
 The English pattern's 54 files, their licence and what was done to them are
 listed in [docs/credits.md](./credits.md). The plain and four-colour
@@ -164,19 +162,17 @@ faces were drawn for Toranpu.
 
 ## Your own branding
 
-A site's own cards: its own backs, its own faces for the standard cards, and
-cards no deck has. Toranpu draws them all, turns them over and lays them out
-in hands, piles and tables, so a game of your own, or a standard game in your
-own colours, looks like yours and not like a library's. The demo's panel does
-this with invented cards, a game of territories each showing a place and a
-soldier, a horse or a cannon, every picture drawn for the demo.
+You can use your own backs, your own faces for the standard cards, and cards
+that no deck has. Toranpu draws them, turns them over and lays them out in
+hands, piles and tables like the standard cards. The demo shows this with
+invented territory cards, each with a place and a soldier, a horse or a cannon.
+All of those pictures were drawn for the demo.
 
-No maker's trademark or branded design ships with Toranpu, and none should be
-put in a page that is not yours to put it in. The artwork that does ship is
-drawn for Toranpu, or is CC0 or public domain ([credits](./credits.md)). What
-follows only draws what you give it.
+Toranpu includes no trademarks or branded designs. Only use artwork that you
+have the right to use. The included artwork was drawn for Toranpu or is CC0 or
+public domain ([credits](./credits.md)).
 
-**A back of your own.** Colours and a logo, your own art, or a picture:
+**Your own back.** Use colours and a logo, your own art, or a picture:
 
 ```ts
 import { cardBackSvg, registerCardBack } from "@johnmorrisdotca/toranpu/card-backs";
@@ -192,15 +188,15 @@ cardBackSvg("frontier", { width: 70 });                                         
 <toranpu-card back-image="/art/back.jpg" back-logo="/art/logo.svg" card="KS" face-down></toranpu-card>
 ```
 
-A registered back is its options with the built-in back it starts from
-(`base`, the classic red unless said); an option given later wins. `back-image`
-and `back-logo` on an element are the page's own picture and logo by address,
-for a page that registers nothing.
+A registered back is a set of options on top of a built-in back (`base`,
+`classic-red` by default). Options that you pass later override them. Without
+registering anything, you can set `back-image` and `back-logo` on an element to
+the URLs of a picture and a logo.
 
-**Faces of your own, for the standard cards or for cards no deck has.** A
-design is `{ name, box, art, draw?, label?, frame?, fallback? }`. A card
-it draws takes any id of letters, digits, `-`, `_`, `.` or `:` (up to forty),
-and a hand or a pile written as text reads those ids beside the usual ones.
+**Your own faces, for standard cards or new ones.** A design is
+`{ name, box, art, draw?, label?, frame?, fallback? }`. A card id can contain
+letters, digits, `-`, `_`, `.` or `:` (up to 40 characters), and hands and
+piles written as text accept these ids along with the standard ones.
 
 ```ts
 import { registerCardDesign } from "@johnmorrisdotca/toranpu/card-faces";
@@ -220,31 +216,29 @@ registerCardDesign({
 <toranpu-table game="hearts" design="frontier" back="frontier"></toranpu-table>
 ```
 
-| Field of a design | Means | Unless said |
+| Field of a design | Means | Default |
 | --- | --- | --- |
-| `name` | kebab case, up to forty characters; never one of the package's own (`plain`, `four-colour`, `english`, `realistic`) | required |
-| `box` | the width and height each card's drawing is made in, fitted to the card's height and centred | required |
-| `art` | each card's drawing by its id, inside an `<svg>` of `box`: `KS`, or any id of your own | required, empty if every card is drawn by `draw` |
-| `draw(card, { language })` | a card's drawing worked out from its id, in `"en"`, `"ja"` or `"fr"`, or `null` where the design has no such card | none |
-| `label(card, language)` | what a screen reader says for the card; `null` leaves it to the card's usual name, or its id | the usual name, or the id |
-| `frame` | `"paper"` draws the card's paper and edge under the art; `"none"` for art that fills the whole card and draws its own edge | `"paper"` |
-| `fallback` | the design that draws a card this one does not | plain |
+| `name` | kebab case, up to 40 characters, not a built-in name (`plain`, `four-colour`, `english`, `realistic`) | required |
+| `box` | the width and height of the drawings, which are scaled to the card's height and centred | required |
+| `art` | SVG for each card id (`KS`, or your own), inside an `<svg>` of size `box` | required; may be empty if `draw` draws every card |
+| `draw(card, { language })` | returns the drawing for a card id in `"en"`, `"ja"` or `"fr"`, or `null` if the design has no such card | none |
+| `label(card, language)` | returns the accessible name; `null` uses the card's usual name, or its id | the usual name, or the id |
+| `frame` | `"paper"` draws the card paper and edge under the art. Use `"none"` for art that fills the card and draws its own edge | `"paper"` |
+| `fallback` | the design for cards that this one does not include | plain |
 
-A card the design does not draw is drawn plain if it is a standard card, and
-is nothing if it is not, so a mistyped id shows as an empty card with no name
-rather than somebody else's. Registering a design or a back again under the
-same name replaces it, and every element on the page draws again with it, even
-one on the page before the registering. `registerCardDesign` and
+A standard card that the design does not include is drawn plain. Any other
+unknown id shows as an empty card with no name. Registering a design or a back
+under an existing name replaces it, and all elements on the page redraw,
+including those added before the registration. `registerCardDesign` and
 `registerCardBack` are also exported from `@johnmorrisdotca/toranpu/element`,
-for a page that loads only the tags. Names are listed by
-`registeredCardDesigns()` and `registeredCardBacks()`, and forgotten by
-`unregisterCardDesign(name)` and `unregisterCardBack(name)`.
+for pages that only load the elements. `registeredCardDesigns()` and
+`registeredCardBacks()` list the names, and `unregisterCardDesign(name)` and
+`unregisterCardBack(name)` remove them.
 
-**A face put into the card.** An element in the card with `slot="face"` (or
-`slot="back"`) is drawn as that side, in the card's box, on the card's
-paper, in place of the card's own. It is in the page only while the card lies
-that way up, as the drawn face is. The card's `label` attribute says what a
-screen reader hears, as the card has no name in any deck. Style it with
+**Your own element as a side.** An element inside the card with `slot="face"`
+(or `slot="back"`) replaces that side, on the card paper. Like the built-in
+face, it is in the page only while that side shows. Set the card's `label`
+attribute to give it an accessible name. Style it with
 `::part(face)` and `::part(back)`.
 
 ```html
@@ -254,26 +248,26 @@ screen reader hears, as the card has no name in any deck. Style it with
 </toranpu-card>
 ```
 
-**A face drawn by a function.** The card's `face` property is a function from
-a card's id and its context (`{ language, design }`) to SVG markup, drawn on
-the card's paper in a box 100 by 140 (or a whole `<svg>`), or to an element,
-or to `null` to draw the card as its design does:
+**A face drawn by a function.** Set the card's `face` property to a function of
+the card id and `{ language, design }`. Return SVG markup (drawn on the card
+paper in a 100 by 140 box, or a complete `<svg>`), an element, or `null` to use
+the design:
 
 ```js
 card.face = (id, { language }) => `<text x="50" y="70" text-anchor="middle">${id}</text>`;
 ```
 
-`cardFaceFromArt(art, options?)` does the same for one picture with no design
-registered: the card's paper under your art, as an SVG document.
+To draw one picture without registering a design, use
+`cardFaceFromArt(art, options?)`. It returns an SVG document with your art on the
+card paper.
 
-**What is kept out.** The markup you give is your own, and it is drawn into
-shadow roots and other people's pages as a string, so what could run or fetch
-is taken out of it first: `<script>`, `<foreignObject>`, frames, animation
+**Markup is cleaned.** Because your markup is inserted into the page as a
+string, anything that could run code or fetch a resource is removed first: `<script>`, `<foreignObject>`, frames, animation
 elements and `<style>`, every `on…` handler, and any `href` that is not a
 picture or a `#fragment` of the drawing (`cleanMarkup`). A picture's address is
-a `data:image/` address, an `https:` or `http:` address, an address on your own
-site, or a file name; `javascript:` and every other kind is refused
-(`safeImageUrl`). That is a guard for your own code, not a sanitiser for
-strangers' files: never give it what a visitor typed. As an image of its own
-(`cardBackUrl`, `cardFaceUrl`), a drawing can load only a `data:image/`
-picture, which is how browsers treat a picture inside a picture.
+a `data:image/`, `https:` or `http:` URL, a path on your own site, or a file
+name. `javascript:` and every other scheme are rejected (`safeImageUrl`). This
+protects your own code; it is not a sanitiser for untrusted files, so never pass
+it text that a visitor typed. When a drawing is used as an image
+(`cardBackUrl`, `cardFaceUrl`), browsers only let it load `data:image/`
+pictures.

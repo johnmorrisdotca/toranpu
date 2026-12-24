@@ -1,13 +1,12 @@
 # Theming
 
-From [the README's Theming section](../README.md#theming--テーマの設定): the custom properties of the demo's table, and of what Toranpu draws.
+The CSS custom properties of the demo table and of Toranpu's card drawings. See also [the README's Theming section](../README.md#theming--テーマの設定).
 
 ## The demo's table
 
-The demo's table is themed, and is the worked example. It wears the family's
-one stylesheet, from [Kazoku UI](https://www.npmjs.com/package/@johnmorrisdotca/kazoku-ui), the same
-on every sibling's site, and one
-of its own for the cards and the table, [`demo/toranpu.css`](../demo/toranpu.css).
+The demo table is a worked example of theming. It uses the shared stylesheet
+from [Kazoku UI](https://www.npmjs.com/package/@johnmorrisdotca/kazoku-ui), as the
+related packages' sites do, and its own stylesheet for the cards and table, [`demo/toranpu.css`](../demo/toranpu.css).
 Every colour and size in both is a CSS custom property on `:root`:
 
 | Property | What it colours or sizes | Light | Dark |
@@ -19,17 +18,17 @@ Every colour and size in both is a CSS custom property on `:root`:
 | `--surface` | panels, fields and buttons | `#fbf8f1` | `#1d201e` |
 | `--felt`, `--felt-deep` | the table | `#2f5d4a`, `#1f4135` | `#214337`, `#152c24` |
 | `--felt-ink` | text on the table | `#f3efe4` | the same |
-| `--accent`, `--accent-ink` | the selected tab, the focus ring | `#b5452c`, `#fff` | the same |
-| `--good`, `--bad` | a refusal | `#2f7a4f`, `#b5452c` | the same |
-| `--gold`, `--gold-ink` | the seat to play, a picked card | `#e0b43b`, `#1f2320` | the same |
+| `--accent`, `--accent-ink` | the selected tab and the focus ring | `#b5452c`, `#fff` | the same |
+| `--good`, `--bad` | success and error messages | `#2f7a4f`, `#b5452c` | the same |
+| `--gold`, `--gold-ink` | the current seat and a selected card | `#e0b43b`, `#1f2320` | the same |
 | `--radius` | the corners of panels | `16px` | |
-| `--font`, `--mono` | the type: the system's own, and its monospace | | |
+| `--font`, `--mono` | the system fonts: proportional and monospace | | |
 | `--card`, `--card-ink`, `--card-red` | a card's face, its black suits and its red | `#fffdf8`, `#1b1b1b`, `#c2272d` | the same |
 | `--card-w`, `--card-h` | a card's size (46px by 68px on a phone) | `58px`, `84px` | |
-| `--intro-room`, `--intro-room-wide` | room kept for the header's words, so that changing language moves nothing | `8rem`, `5.25rem` | |
+| `--intro-room`, `--intro-room-wide` | space reserved for the header text, so that changing the language does not move the page | `8rem`, `5.25rem` | |
 
-The page follows the device's light or dark setting; `data-theme="light"` or
-`"dark"` on `<html>` forces one. To give a copy of the table another look, set
+The page follows the device's light or dark setting. To force one, set
+`data-theme="light"` or `"dark"` on `<html>`. To restyle a copy of the table, set
 the properties after the two stylesheets:
 
 ```css
@@ -38,13 +37,12 @@ the properties after the two stylesheets:
 
 ## The drawings
 
-What Toranpu draws, the backs and the plain and four-colour faces, takes
-these custom properties when it is put into a page as SVG, and keeps its own
-colours as an image:
+When inline in a page as SVG, the backs and the plain and four-colour faces
+use these custom properties. Used as images, they keep their own colours:
 
-| Custom property | Colours | Unless set |
+| Custom property | Colours | Default |
 | --- | --- | --- |
-| `--toranpu-back` | a back's field | the back's own: `#b3262d`, `#1f4e8c` or `#24231f` |
+| `--toranpu-back` | a back's background | the back's own: `#b3262d`, `#1f4e8c` or `#24231f` |
 | `--toranpu-back-ink` | the lines and dots on it | `#fffaf0` |
 | `--toranpu-back-paper` | the border round it | `#fffdf8` |
 | `--toranpu-card` | a face's paper | `#fffdf8` |
@@ -54,13 +52,13 @@ colours as an image:
 | `--toranpu-card-green` | clubs, in four colour | `#1f7a3a` |
 
 ```css
-.my-table { --toranpu-back: #3d4d38; }   /* every back on this table, moss green */
+.my-table { --toranpu-back: #3d4d38; }   /* moss green for every back on this table */
 ```
 
 The elements take three more:
 
-| Custom property | Sizes or times | Unless set |
+| Custom property | Sizes or times | Default |
 | --- | --- | --- |
-| `--toranpu-card-width` | a card's width, where the element has no `size` or `width` | `70px` |
+| `--toranpu-card-width` | a card's width, when the element has no `size` or `width` | `70px` |
 | `--toranpu-flip-ms` | how long a card takes to turn over | `450ms` |
 | `--toranpu-focus` | the ring round a card that has the keyboard's focus | `#b5452c` |

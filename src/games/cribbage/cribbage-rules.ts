@@ -5,7 +5,8 @@ import { cribbageMoves, cribbageWinners, playCribbage, startCribbage } from "./c
 import type { CribbageGame, CribbageMove } from "./cribbage.types.ts";
 import { cribbageComputer } from "./cribbage-computer.ts";
 
-/** Cribbage, kept as its table, seed and moves (`cardGameCodec`), and everything a table asks of its rules. */
+/**
+ * The Cribbage rules, saved as setup, seed and moves (`cardGameCodec`). */
 
 function isCribbageMove(value: unknown): value is CribbageMove {
   if (typeof value !== "object" || value === null) return false;
@@ -15,10 +16,11 @@ function isCribbageMove(value: unknown): value is CribbageMove {
 }
 
 const codec = cardGameCodec<CribbageGame, CribbageMove>("cribbage", startCribbage, playCribbage, isCribbageMove);
-/** A game of Cribbage as text: its table, its seed and its moves, never a hand.
+/**
+ * Encodes a game of Cribbage as text: the setup, the seed and the moves. Hands are not stored.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns A game of Cribbage as text: its table, its seed and its moves, never a hand.
+ * @param game - The current game. It is not modified.
+ * @returns The encoded game.
  *
  * @example
  * ```ts
@@ -48,7 +50,8 @@ export const encodeCribbage = codec.encode;
  */
 export const decodeCribbage = codec.decode;
 
-/** Cribbage as one `CardGameRules`: everything a table asks of the game.
+/**
+ * The rules of Cribbage as a `CardGameRules` object.
  *
  * @example
  * ```ts

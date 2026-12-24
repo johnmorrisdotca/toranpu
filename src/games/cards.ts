@@ -122,10 +122,11 @@ export function cardOfId(card: CardId): Card {
   return found;
 }
 
-/** "queen of spades", as a sentence and a screen reader say it.
+/**
+ * The name of a card as used in a sentence or by a screen reader, such as "queen of spades".
  *
  * @param card - The physical card or card id to read, draw or play.
- * @returns "queen of spades", as a sentence and a screen reader say it.
+ * @returns The name.
  *
  * @example
  * ```ts
@@ -138,10 +139,11 @@ export function cardWords(card: CardId): string {
   return cardName(cardOfId(card));
 }
 
-/** A rank named in the plural, as it is asked for: "sevens", "sixes", "queens".
+/**
+ * The plural name of a rank, as used when asking for it: "sevens", "sixes", "queens".
  *
  * @param rank - The card rank to inspect or name.
- * @returns A rank named in the plural, as it is asked for: "sevens", "sixes", "queens".
+ * @returns The name.
  *
  * @example
  * ```ts
@@ -172,14 +174,13 @@ export function suitWords(suit: CardSuit): string {
 }
 
 /**
- * The deck shuffled for one deal of one game: the same seed and deal always
- * the same order, so a game kept as its seed and moves deals itself again
- * exactly, and reloading can never re-deal a hand somebody has seen.
+ * The shuffled deck for one deal. The same seed and deal number always give the same order, so a
+ * game saved as its seed and moves deals the same cards again. Reloading never deals a new hand.
  *
  * @param seed - The numeric seed that reproduces the same shuffle or deal.
  * @param deal - The deal number or dealing specification.
  * @param leaveOut - Cards to omit from the generated deck or possibilities.
- * @returns The deck shuffled for one deal of one game: the same seed and deal always the same order, so a game kept as its seed and moves deals itself again exactly, and reloading can never re-deal a hand somebody has seen.
+ * @returns The shuffled deck.
  *
  * @example
  * ```ts
@@ -234,15 +235,14 @@ export function mixSeed(seed: number, salt: number): number {
 }
 
 /**
- * Deals the cards one at a time round the table, from the first seat, as a
- * dealer does: `each` to a seat, or every card when `each` is absent (so some
- * seats hold one more than others). What is not dealt is the stock, in order,
- * its top card first.
+ * Deals cards one at a time round the table, starting with the first seat: `each` cards to each
+ * seat, or all the cards if `each` is omitted (some seats then get one more). The rest is the
+ * stock, top card first.
  *
  * @param deck - The deck in its current order; the input is left unchanged.
  * @param seats - The seat count or seat state supplied by this API.
  * @param each - The number of cards dealt to each hand.
- * @returns Deals the cards one at a time round the table, from the first seat, as a dealer does: `each` to a seat, or every card when `each` is absent (so some seats hold one more than others). What is not dealt is the stock, in order, its top card first.
+ * @returns The hands and the stock.
  *
  * @example
  * ```ts
@@ -262,11 +262,12 @@ export function dealRound(
   return { hands, stock: deck.slice(dealt) };
 }
 
-/** The hand without these cards, or null when it does not hold every one of them.
+/**
+ * Removes the given cards from a hand.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
+ * @param hand - The cards in the hand.
  * @param cards - The cards in their current order.
- * @returns The hand without these cards, or null when it does not hold every one of them.
+ * @returns The remaining cards, or null if the hand does not have all of them.
  *
  * @example
  * ```ts

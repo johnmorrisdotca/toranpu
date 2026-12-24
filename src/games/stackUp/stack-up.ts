@@ -86,10 +86,11 @@ export const STACK_UP_DECK: readonly CardId[] = [
  */
 export const STACK_UP_STOCKS = STACK_UP_SIZES;
 
-/** What a card counts for: its number 1 to 12, or 0 for a wild, which is whatever a pile wants.
+/**
+ * A card's number, 1 to 12, or 0 for a wild, which can stand for any number.
  *
  * @param card - The card id to read.
- * @returns What a card counts for: its number 1 to 12, or 0 for a wild.
+ * @returns The number, or 0 for a wild.
  *
  * @example
  * ```ts
@@ -101,10 +102,11 @@ export function stackUpValue(card: CardId): number {
   return card === STACK_UP_WILD ? 0 : Number.parseInt(card.slice(1), 10);
 }
 
-/** What number a building pile wants next: one more than the cards on it.
+/**
+ * The next number a building pile needs: one more than the number of cards on it.
  *
  * @param pile - The cards on the building pile.
- * @returns What number a building pile wants next: one more than the cards on it.
+ * @returns The number.
  *
  * @example
  * ```ts
@@ -116,11 +118,13 @@ export function stackUpWants(pile: readonly CardId[]): number {
   return pile.length + 1;
 }
 
-/** Whether a card may go on a building pile: a wild always, a number when it is the one the pile wants.
+/**
+ * Whether a card can go on a building pile: a wild always can, and a number card can when it is the
+ * next number.
  *
  * @param card - The card id to lay.
  * @param pile - The cards on the building pile.
- * @returns Whether a card may go on a building pile.
+ * @returns True if the card can go there.
  *
  * @example
  * ```ts
@@ -207,7 +211,7 @@ function distinct(cards: readonly CardId[]): CardId[] {
 
 /** Every move the seat to play may make: each card that fits a building pile, from the hand, the stock or a discard pile; each card of the hand on each discard pile; and a pass when the hand is empty.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns Every move the seat to play may make.
  *
  * @example
@@ -278,11 +282,13 @@ function endTurn(game: StackUpGame): StackUpGame {
   return drawUp({ ...game, toPlay: next, played: false, idle }, next);
 }
 
-/** The game after a move, or null for a move the rules refuse. A card played from the last of a hand draws five more; the last card of a stock ends the game; a building pile of twelve is set aside.
+/**
+ * Plays a move. Playing the last card of a hand draws five more, playing the last stock card ends
+ * the game, and a building pile that reaches 12 is set aside.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param move - The move to apply.
- * @returns The game after a move, or null for a move the rules refuse.
+ * @returns The next game, or null if the move is illegal.
  *
  * @example
  * ```ts
@@ -321,10 +327,12 @@ export function playStackUp(game: StackUpGame, move: StackUpMove): StackUpGame |
   return move.from === "hand" && hands[seat]!.length === 0 ? drawUp(laid, seat) : laid;
 }
 
-/** The seats that won a game that is over: the one who emptied their stock, or at a stuck table those with the fewest cards left; empty while it is being played.
+/**
+ * The winners of a finished game: the player with more cards, or both players if the piles are
+ * equal or the game was a draw. Empty while the game is in progress.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns The seats that won.
+ * @param game - The current game. It is not modified.
+ * @returns The winning seats.
  *
  * @example
  * ```ts

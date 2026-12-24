@@ -33,10 +33,10 @@ export type CardDesign = {
    * or whose picture is worked out from its id, such as a territory card.
    */
   draw?: (card: string, context: { language: "en" | "ja" | "fr" }) => string | null;
-  /** What a screen reader says for a card of the set, in the language asked for; null or nothing for a card the set leaves to its usual name (a standard card), or to its id (any other). */
+  /** The accessible name of a card: its name, or that it is face down. */
   label?: (card: string, language: "en" | "ja" | "fr") => string | null | undefined;
   /**
-   * How the card is framed. `"paper"` (unless said) draws the card's paper and edge under the art, as the standard
+   * How the card is framed. `"paper"` (default) draws the card's paper and edge under the art, as the standard
    * cards have; `"none"` draws nothing under it, for art that fills the whole card and draws its own edge.
    */
   frame?: "paper" | "none";

@@ -5,14 +5,16 @@ import { isStackUpMove, playStackUp, stackUpMoves, stackUpWinners, startStackUp 
 import type { StackUpGame, StackUpMove } from "./stack-up.types.ts";
 import { stackUpComputer } from "./stack-up-computer.ts";
 
-/** Stack Up, kept as its table, seed and moves (`cardGameCodec`), and everything a table asks of its rules. */
+/**
+ * The Stack Up rules, saved as setup, seed and moves (`cardGameCodec`). */
 
 const codec = cardGameCodec<StackUpGame, StackUpMove>("stackUp", startStackUp, playStackUp, isStackUpMove);
 
-/** A game of Stack Up as text: its table, its seed and its moves, never a hand.
+/**
+ * Encodes a game of Stack Up as text: the setup, the seed and the moves. Hands are not stored.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns A game of Stack Up as text.
+ * @param game - The current game. It is not modified.
+ * @returns The encoded game.
  *
  * @example
  * ```ts
@@ -35,7 +37,8 @@ export const encodeStackUp = codec.encode;
  */
 export const decodeStackUp = codec.decode;
 
-/** Stack Up as one `CardGameRules`: everything a table asks of the game.
+/**
+ * The rules of Stack Up as a `CardGameRules` object.
  *
  * @example
  * ```ts

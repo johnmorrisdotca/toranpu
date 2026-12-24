@@ -47,9 +47,9 @@ import {
  * ```
  */
 export type HandTurnOptions = {
-  /** One card after another, from the first, rather than all at once. Unless said, all at once. */
+  /** One card after another, from the first, rather than all at once. Default: all at once. */
   oneByOne?: boolean;
-  /** Milliseconds between one card and the next, one by one. Unless said, 110. */
+  /** Milliseconds between one card and the next, one by one. Default: 110. */
   gap?: number;
 };
 
@@ -59,46 +59,39 @@ type HandState = { down: boolean; scrunched: boolean; open: number; turned: stri
 const sameState = (a: HandState, b: HandState) => JSON.stringify(a) === JSON.stringify(b);
 
 /**
- * A HAND OF CARDS ON ANY PAGE: `<toranpu-hand cards="AS KH QD">`, fanned, in
- * any design and with any back. It can be turned face down where it lies, all
- * at once or one card after another, and back, or only the cards chosen;
- * squared up into one bundle ("scrunched") that never says how many cards
- * there are; parted at one card, which comes out from among the rest; held
- * closed, squared up with only the top card showing, to open into a fan on a
- * tap; and its cards marked, to be followed while face down, and spun.
+ * A hand of cards on any page: `<toranpu-hand cards="AS KH QD">`, fanned, in any design and with
+ * any back. You can turn all or some of the cards face down, gather the hand into a bundle that
+ * hides the number of cards, part it at one card, close it so that it opens into a fan on a tap,
+ * and mark or spin cards.
  *
  * ```html
  * <toranpu-hand cards="AS KH QD JC 10S" design="english" closed="0.9" reveal></toranpu-hand>
  * ```
  *
- * Attributes, all optional:
- *   cards       the hand: ids separated by spaces or commas (`AS KH 10D`), or the deck's one-letter codes
- *   face-down   every card shows its back; their faces are not in the page
- *   turned      cards that show the other side from the rest: face up in a hand face down, face down in one face up
- *   scrunched   squared up into one bundle that never says how many; face down, no faces in the page either; face
- *               up, its top card showing
- *   parted      a card the hand is parted at: lifted out, wholly in view, the cards either side drawn away from it
- *   marked      cards that carry a mark, a dot on the corner seen face up or face down
- *   closed      how closed the hand lies, from 0 (a clear fan) to 1 (squared up, only the top card showing)
- *   reveal      a tap, Enter or Space opens a closed hand into a fan, and closes it again
- *   order       "rank" sorts the hand low to high, the ace high; "suit" groups it by suit, each in rank order;
- *               "face" puts the number cards before the face cards; left out, the cards lie as they were dealt
- *               (`arrangeCards`)
- *   receive     where a card given by replace() lands: "front", or "end" (unless said)
- *   deal-after  given new cards, how many milliseconds the hand waits before it gathers the old ones in and
- *               opens on the new; a table gives each seat a little more, so the hands are dealt in turn
- *   design, back, back-colour, mark, size, width, lang, sound   as on `<toranpu-card>`
+ * Attributes (all optional):
+ *   cards       ids separated by spaces or commas (`AS KH 10D`), or the deck's one-letter codes
+ *   face-down   every card shows its back, and the faces are not in the page
+ *   turned      cards that show the opposite side from the rest
+ *   scrunched   gathered into one bundle that hides the number of cards; face up, the top card shows
+ *   parted      the card to part the hand at: it is raised, and the cards on each side move away
+ *   marked      cards with a dot in the corner, visible face up and face down
+ *   closed      from 0 (open fan) to 1 (closed, only the top card showing)
+ *   reveal      a tap, Enter or Space opens and closes a closed hand
+ *   order       "rank" (low to high, ace high), "suit" (by suit, then rank) or "face" (number cards before
+ *               face cards); without it, the cards stay as dealt (`arrangeCards`)
+ *   receive     where `replace()` puts the new card: "front" or "end" (default)
+ *   deal-after  milliseconds to wait before showing new cards; give each seat a slightly longer delay
+ *               to deal the hands in turn
+ *   design, back, back-colour, mark, size, width, lang, sound   as for `<toranpu-card>`
  *
- * Methods: `hide(options?)` and `show(options?)` turn every card one way, one
- * by one if asked, and `toggle(cards?, options?)` turns the cards named (or
- * all) over; `scrunch()` and `spread()` square the hand up and lay it out
- * again; `partAt(card)` and `unpart()`; `open()` and `close()` fan it and square
- * it; `sort()`, `group(by?)`, `unsort()`, `mixUp()`, `toss(card)` and
- * `replace(card, next)`; `mark(cards)` and `unmark(cards?)`; and `spin(cards?,
- * options?)`. Each returns a promise that settles when the cards have finished
- * moving. The motion is skipped on a device that asks for less. Each change is
- * a `toranpu-hand` event that bubbles, its detail `{ faceDown, scrunched,
- * open, turned, parted }`.
+ * Methods: `hide(options?)`, `show(options?)` and `toggle(cards?, options?)` turn cards over;
+ * `scrunch()` and `spread()` gather and spread the hand; `partAt(card)` and `unpart()`; `open()`
+ * and `close()`; `sort()`, `group(by?)`, `unsort()`, `mixUp()`, `toss(card)` and `replace(card,
+ * next)`; `mark(cards)` and `unmark(cards?)`; and `spin(cards?, options?)`. Each returns a promise
+ * that resolves when the cards stop moving. Animation is skipped for reduced motion. Each change
+ * fires a bubbling `toranpu-hand` event with `{ faceDown, scrunched, open, turned, parted }` as its
+ * detail.
+ *
  * @example
  * ```ts
  * import { ToranpuHand } from "@johnmorrisdotca/toranpu/element";
@@ -128,7 +121,7 @@ export class ToranpuHand extends HandAttributes {
     this.setAttribute("cards", attributeText(cards) ?? "");
   }
 
-  /** Turn every card face down where it lies: all at once, or one after another. */
+  /** Turns every card face down, all at once or one after another. */
   hide(options: HandTurnOptions = {}): Promise<void> {
     return this.#change(
       () => {
@@ -153,10 +146,8 @@ export class ToranpuHand extends HandAttributes {
   }
 
   /**
-   * Turn the cards named over, each to its other side, where they lie: a card face up goes face down and
-   * one face down comes up. Unless cards are named, every card
-   * of the hand, so a hand half turned is turned the other way about. A card the hand does not hold is
-   * passed over; a hand holding two of a card turns both.
+   * Turns the named cards over, or every card if none are named, so a partly turned hand is
+   * reversed. Cards that are not in the hand are ignored.
    */
   toggle(cards?: string | readonly string[], options: HandTurnOptions = {}): Promise<void> {
     const hand = this.cards;
@@ -182,9 +173,9 @@ export class ToranpuHand extends HandAttributes {
   }
 
   /**
-   * Square the hand up into one bundle that never says how many cards it holds, each card keeping its
-   * side: face down, the bundle shows only backs; face up, its top card. (Until 2.13 a scrunch also
-   * turned the hand face down; now it only brings the cards together, and turning them over is a separate action.)
+   * Gathers the hand into one bundle that hides the number of cards. Each card keeps its side: face
+   * down, the bundle shows only backs; face up, it shows the top card. (Before 2.13, this also
+   * turned the hand face down.)
    */
   scrunch(): Promise<void> {
     return this.#change(() => this.toggleAttribute("scrunched", true), {}, "gather");
@@ -196,11 +187,8 @@ export class ToranpuHand extends HandAttributes {
   }
 
   /**
-   * Part the hand at a card: that card is lifted out, upright and wholly in view, and the cards to its
-   * left and right are drawn away from it, so a card from the middle leaves three groups, the left, it,
-   * and the right (`partedHandLayout`). It keeps its side; `toggle` turns it. Parting at another card
-   * moves the parting there; `null`, or `unpart()`, closes the hand up again. Nothing happens for a card
-   * the hand does not hold.
+   * Parts the hand at a card. That card is raised and fully visible, and the cards on each side
+   * move away (`partedHandLayout`). It keeps its side.
    */
   partAt(card: string | null): Promise<void> {
     const id = card === null ? null : (cardIds(card)[0] ?? null);
@@ -237,10 +225,9 @@ export class ToranpuHand extends HandAttributes {
   }
 
   /**
-   * Spin the cards named (or every card) where they lie, as a flick sets a card turning on a table: fast,
-   * then slowing to a stop as it was, a whole number of turns later. Several spin together, each a moment
-   * after the one before. `direction` is clockwise unless said; `turns` 3. Settles when every card is
-   * still; at once where motion is reduced. A bundle's cards are not spun, having none to show.
+   * Spins the named cards, or every card. They start fast, slow down and stop as they were.
+   * Several cards start one after another. `direction` defaults to clockwise and `turns` to 3. The promise resolves when
+   * every card stops, or at once for reduced motion. The cards in a gathered bundle are not spun.
    */
   spin(cards?: string | readonly string[], options: SpinOptions = {}): Promise<void> {
     const root = this.#root;
@@ -300,7 +287,10 @@ export class ToranpuHand extends HandAttributes {
     );
   }
 
-  /** Toss a card out of the hand: it lifts away, and the rest close up. Nothing happens for a card the hand does not hold. */
+  /**
+   * Tosses a card out of the hand, and the other cards close the gap. Does nothing if the hand does
+   * not have the card.
+   */
   toss(card: string): Promise<void> {
     return this.#tossThen(card, (cards) => tossCard(cards, card));
   }
@@ -336,7 +326,7 @@ export class ToranpuHand extends HandAttributes {
     return this.#change(() => this.setAttribute("closed", "0"), {}, "fan");
   }
 
-  /** Square the hand up so that only the top card shows: to `closed` (unless said, all the way). */
+  /** Closes the hand so that only the top card shows, or closes it to the `closed` value you give. */
   close(closed = 1): Promise<void> {
     return this.#change(() => this.setAttribute("closed", String(closed)), {}, "gather");
   }
@@ -438,13 +428,8 @@ export class ToranpuHand extends HandAttributes {
     this.#draw();
   }
 
-  /**
-   * A NEW DEAL IS SEEN. A simple swap is easy to miss, so the hand gathers and reopens.
-   * When a hand already on the page is given other cards, the old
-   * ones gather into a stack where the hand lies, and the stack opens on the new ones — in the same
-   * box, with the shuffle's sound where sound is on. Instant where motion is reduced, for a hand
-   * squared into a bundle (which shows no cards to change), and for the first cards a hand is given.
-   */
+  /** When a hand on the page gets new cards, it gathers the old ones into a stack and opens with the
+   * new ones in the same space, so that the change is easy to see. */
   #redeal(before: string | null, after: string | null): boolean {
     const old = readHand(before) ?? [];
     const next = readHand(after) ?? [];

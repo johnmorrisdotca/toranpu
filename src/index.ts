@@ -1,17 +1,14 @@
 /**
- * Toranpu トランプ: a deck of playing cards and twelve card games to play with
- * it, each with a computer player.
+ * Toranpu トランプ: a deck of playing cards and twelve card games, each with a computer player.
  *
- * - Every game by name: `newGame`, `rulesFor`, `playComputers`, and every
- *   game's rules in `CARD_GAME_RULES`.
- * - Each game's own functions and types, as a namespace here (`hearts`,
- *   `spades`…) or from its own entry point (`@johnmorrisdotca/toranpu/hearts`).
- * - The cards the games deal, as two-letter ids ("QS", "TD"), and the helpers
- *   every game shares: dealing, seats, choices, the saved-game format.
- * - The deck as card objects, for a game of your own: `@johnmorrisdotca/toranpu/deck`.
- * - Any game written out and read back (`toJSON`, `fromJSON`, `toCode`,
- *   `toText`, `toCSV`), and the games, cards and moves in words, in English,
- *   Japanese and French (`gameName`, `cardText`, `moveText`, `STRINGS`).
+ * - All games by key: `newGame`, `rulesFor`, `playComputers` and `CARD_GAME_RULES`.
+ * - Each game's functions and types, as a namespace (`hearts`, `spades`…) or from its own entry
+ *   point (`@johnmorrisdotca/toranpu/hearts`).
+ * - The card ids that the games use ("QS", "TD"), and shared helpers for dealing, seats, choices
+ *   and the saved-game format.
+ * - Card objects for your own games: `@johnmorrisdotca/toranpu/deck`.
+ * - Saving and loading (`toJSON`, `fromJSON`, `toCode`, `toText`, `toCSV`), and game, card and move
+ *   names in English, Japanese and French (`gameName`, `cardText`, `moveText`, `STRINGS`).
  * - The command line as a function: `runCli`.
  */
 

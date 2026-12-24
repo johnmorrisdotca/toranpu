@@ -7,7 +7,7 @@ description: Save a game as its setup and moves, read it back by replaying them,
 
 ## Keep setup and moves
 
-The saved format records game kind, match length, names, computer seats, seed and ordered moves. The reader recreates the game and applies every move through its rules. It refuses an invalid log rather than trusting supplied hands or scores.
+A saved game records the game, its length, the names, the computer seats, the seed and the moves in order. Loading it recreates the game and replays every move under the rules. Hands and scores are not stored, and a save with an illegal move is rejected.
 
 ```ts
 import { fromCode, fromJSON, newGame, rulesFor, toCSV, toCode, toJSON } from "@johnmorrisdotca/toranpu";
@@ -22,8 +22,8 @@ console.log(fromJSON("not JSON"));
 
 ## Choose an output
 
-`toJSON` writes the structured record; `toCode` gives a compact code. `fromJSON` and `fromCode` read them and return a discriminated `ReadGame` or null. `toText` names moves in the selected language, and `toCSV` writes escaped spreadsheet rows. [Export and import](../export-and-import.md) retains the complete format and CLI recipes.
+`toJSON` writes a structured record and `toCode` a compact code. `fromJSON` and `fromCode` read them and return a `ReadGame`, which is typed by game, or null. `toText` describes the moves in the chosen language, and `toCSV` writes rows for a spreadsheet. [Export and import](../export-and-import.md) describes the formats in full.
 
-## Handle a refused record
+## Handle an invalid save
 
-Check the reader’s result before resuming. A null result means the format, game, setup or recorded moves could not be accepted. The seed reproduces the deal; the moves reproduce later choices. Player names and reproducible card information are in a saved game, so the host chooses what to store or share.
+Check the result before you resume a game. Null means that the format, game, setup or moves are invalid. A saved game contains the player names, and its seed and moves reveal every card, so decide carefully what to store or share.

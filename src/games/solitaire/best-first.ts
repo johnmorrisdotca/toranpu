@@ -80,13 +80,14 @@ function lineTo<Table, Move>(node: Node<Table, Move>): Move[] {
 }
 
 /**
- * A winning line from this table — every move a replay of it makes, the
- * settling ones included — or null when none was found within `budget` tables.
+ * Searches for a solution from this table. The result lists every move, including the automatic
+ * moves to the foundations. `budget` limits the number of table states searched, not the time, so
+ * every browser gets the same result.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @param start - The initial game or state before the recorded moves.
  * @param budget - Limits on the solver’s search work.
- * @returns A winning line from this table — every move a replay of it makes, the settling ones included — or null when none was found within `budget` tables.
+ * @returns The moves, or null if none is found within the budget.
  *
  * @example
  * ```ts

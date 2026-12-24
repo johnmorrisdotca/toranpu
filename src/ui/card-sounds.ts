@@ -71,9 +71,9 @@ export type CardSoundWindow = {
  * ```
  */
 export type CardSoundsOptions = {
-  /** Start muted: nothing plays, and nothing is fetched, until `setMuted(false)`. Unless said, not muted. */
+  /** Start muted: nothing plays, and nothing is fetched, until `setMuted(false)`. Default: not muted. */
   muted?: boolean;
-  /** How loud, from 0 to 1. Unless said, 0.6. */
+  /** How loud, from 0 to 1. Default: 0.6. */
   volume?: number;
   /** Where the recordings come from: the package's own module unless another is handed in. */
   load?: () => Promise<{ CARD_SOUND_DATA: CardSoundData }>;
@@ -92,11 +92,11 @@ export type CardSoundsOptions = {
  * ```
  */
 export type PlayCardSoundOptions = {
-  /** How many cards: `deal` with 13 is thirteen cards dealt one after another (heard as at most `MOST_SOUNDS_AT_ONCE`). Unless said, one. */
+  /** How many cards: `deal` with 13 is thirteen cards dealt one after another (heard as at most `MOST_SOUNDS_AT_ONCE`). Default: one. */
   count?: number;
-  /** Milliseconds between one card's sound and the next. Unless said, 85. */
+  /** Milliseconds between one card's sound and the next. Default: 85. */
   gap?: number;
-  /** Milliseconds to wait before the first. Unless said, none. */
+  /** Milliseconds to wait before the first. Default: none. */
   delay?: number;
 };
 

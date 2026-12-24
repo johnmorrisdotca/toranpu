@@ -99,9 +99,8 @@ export type CribbageHandScore = {
 };
 
 /**
- * A GAME OF CRIBBAGE: its table and moves (what is kept, `KeptCardGame`), and
- * everything the moves make, read again from them whenever the game is. Two
- * seats; `size` is the score that wins, 61 or 121.
+ * A game of Cribbage: the saved setup and moves (`KeptCardGame`), and the state that is recomputed
+ * from them. Two seats. `size` is the winning score: 61 or 121.
  *
  * @example
  * ```ts

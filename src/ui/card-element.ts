@@ -51,31 +51,33 @@ export type CardFaceContext = { language: Language; design: "plain" | "four-colo
 export type CardFaceRenderer = (card: string, context: CardFaceContext) => string | Node | null;
 
 /**
- * ONE CARD ON ANY PAGE: `<toranpu-card card="QS">`, in any design and with any
- * back, face up or face down, turned over by a tap when it has `flip`.
+ * One card on any page: `<toranpu-card card="QS">`, in any design and with any back, face up or
+ * face down. With `flip`, a tap turns it over.
  *
  * ```html
  * <toranpu-card card="KS" design="english" back="classic-blue" flip></toranpu-card>
  * ```
  *
- * Attributes, all optional but `card`:
- *   card          the card: `QS`, `TD`, `RJ`, `BJ`; or the id of a card of a design the page registered
- *   design        `plain` (unless said), `four-colour` or `english`, which is fetched the first time it is asked for; or the name of a design the page registered
- *   back          `classic-red` (unless said), `classic-blue` or `ink-dots`, or the name of a back the page registered; `back-colour`, `back-image`, `back-logo` and `mark` as `cardBackSvg` takes them
- *   label         what a screen reader says for a card of your own, which has no name in any deck
- *   face-down     shows the back; the face is not in the page while it is down
- *   flip          a tap, Enter or Space turns it over, with a turn that a device asking for less motion skips
- *   marked        a mark on its corner, seen face up and face down, to follow it as it moves
- *   size          `small`, `medium` (unless said) or `large`; or `width` in pixels; or the page's `--toranpu-card-width`
- *   sound         the turn makes a sound
- *   lang          `ja` or `fr` for Japanese or French names; the page's language unless said
+ * Attributes (all optional except `card`):
+ *   card          `QS`, `TD`, `RJ`, `BJ`, or a card id from a registered design
+ *   design        `plain` (default), `four-colour`, `english` (fetched on first use), or a registered design
+ *   back          `classic-red` (default), `classic-blue`, `ink-dots`, or a registered back
+ *   back-colour, back-image, back-logo, mark    as for `cardBackSvg`
+ *   label         the accessible name of a card of your own, which no deck names
+ *   face-down     shows the back; the face is not in the page
+ *   flip          a tap, Enter or Space turns it over; the animation is skipped for reduced motion
+ *   marked        a mark in its corner, visible face up and face down, so you can follow it
+ *   size          `small`, `medium` (default) or `large`; or use `width` (pixels) or `--toranpu-card-width`
+ *   sound         plays a sound when the card turns
+ *   lang          `ja` or `fr` for Japanese or French names; default: the page's language
  *
- * Your own face and back: put an element in the card with `slot="face"` (or `slot="back"`), and it is drawn
- * as the face (or the back) in place of the card's own, in the box of the card. A `face` property that is a function draws
- * the face from the card's id (`CardFaceRenderer`). Neither is in the page while the card lies the other way up.
+ * To supply your own face or back, put an element in the card with `slot="face"` or `slot="back"`.
+ * A `face` property that is a function draws the face from the card's id (`CardFaceRenderer`).
+ * Custom content is in the page only while that side shows.
  *
- * Each turn is a `toranpu-flip` event that bubbles, with `{ card, faceDown }` as its detail. `spin(options?)`
- * spins it where it lies, slowing to a stop as it was.
+ * Each turn fires a bubbling `toranpu-flip` event with `{ card, faceDown }` as its detail.
+ * `spin(options?)` spins the card and leaves it as it was.
+ *
  * @example
  * ```ts
  * import { ToranpuCard } from "@johnmorrisdotca/toranpu/element";

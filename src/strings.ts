@@ -334,11 +334,13 @@ export type ToranpuStrings = {
 
 export { STRINGS } from "./strings.data.ts";
 
-/** Put values into a string's braces: `fillIn("Bid {n}", { n: 3 })` is "Bid 3". A brace with no value is left as it is.
+/**
+ * Fills the braces in a string: `fillIn("Bid {n}", { n: 3 })` returns "Bid 3". A brace with no
+ * value is left unchanged.
  *
  * @param template - The text with named braces to fill.
  * @param values - Replacement values keyed by the braces in the template.
- * @returns Put values into a string's braces: `fillIn("Bid {n}", { n: 3 })` is "Bid 3". A brace with no value is left as it is.
+ * @returns The filled string.
  *
  * @example
  * ```ts

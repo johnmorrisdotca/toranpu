@@ -6,7 +6,8 @@ import { playPresident, presidentMoves, presidentWinners, startPresident } from 
 import type { PresidentGame, PresidentMove } from "./president.types.ts";
 import { presidentComputer } from "./president-computer.ts";
 
-/** President, kept as its table, seed and moves (`cardGameCodec`), and everything a table asks of its rules. */
+/**
+ * The President rules, saved as setup, seed and moves (`cardGameCodec`). */
 
 function isPresidentMove(value: unknown): value is PresidentMove {
   return (
@@ -16,10 +17,11 @@ function isPresidentMove(value: unknown): value is PresidentMove {
 }
 
 const codec = cardGameCodec<PresidentGame, PresidentMove>("president", startPresident, playPresident, isPresidentMove);
-/** A game of President as text: its table, its seed and its moves, never a hand.
+/**
+ * Encodes a game of President as text: the setup, the seed and the moves. Hands are not stored.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns A game of President as text: its table, its seed and its moves, never a hand.
+ * @param game - The current game. It is not modified.
+ * @returns The encoded game.
  *
  * @example
  * ```ts
@@ -49,7 +51,8 @@ export const encodePresident = codec.encode;
  */
 export const decodePresident = codec.decode;
 
-/** President as one `CardGameRules`: everything a table asks of the game.
+/**
+ * The rules of President as a `CardGameRules` object.
  *
  * @example
  * ```ts

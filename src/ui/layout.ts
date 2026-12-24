@@ -7,7 +7,9 @@ import { cardFromCode, cardId } from "../cards/deck.ts";
 import { seededRandom } from "../random.ts";
 import { customCardKnown } from "./registry.ts";
 
-/** One card's place: across and down in card widths from where the first lies, and its turn in degrees.
+/**
+ * The position of one card: x and y in card widths from the first card, and its rotation in
+ * degrees.
  *
  * @example
  * ```ts
@@ -31,24 +33,24 @@ export type CardPlace = { x: number; y: number; rotate: number };
  * ```
  */
 export type HandLayoutOptions = {
-  /** How far open, from 0 (squared up: only the top card shows) to 1 (a clear fan). Unless said, 1. */
+  /** How far open, from 0 (squared up: only the top card shows) to 1 (a clear fan). Default: 1. */
   open?: number;
-  /** How far apart neighbours lie when the hand is open, in card widths. Unless said, 0.42. */
+  /** How far apart neighbours lie when the hand is open, in card widths. Default: 0.42. */
   step?: number;
-  /** How far the cards turn across the whole fan when it is open, in degrees. Unless said, 4 a card, at most 40. */
+  /** How far the cards turn across the whole fan when it is open, in degrees. Default: 4 a card, at most 40. */
   turn?: number;
-  /** How much of each card under the top one still shows when the hand is squared up, in card widths. Unless said, 0.04. */
+  /** How much of each card under the top one still shows when the hand is squared up, in card widths. Default: 0.04. */
   peek?: number;
 };
 
 /**
- * Where each card of a hand of `count` lies: a fan when open, a squared-up
- * stack with a sliver of each card showing when closed, and every shape in
- * between. The middle card turns least; the first lies at x 0.
+ * Computes the position of each card in a hand of `count` cards: a fan when open, a stack showing a
+ * sliver of each card when closed, and any point in between. The middle card is rotated least, and
+ * the first card is at x = 0.
  *
  * @param count - The requested number of cards, sounds or layout positions.
  * @param options - Options for this call; omitted fields retain their documented defaults.
- * @returns Where each card of a hand of `count` lies: a fan when open, a squared-up stack with a sliver of each card showing when closed, and every shape in between. The middle card turns least; the first lies at x 0.
+ * @returns The card positions.
  *
  * @example
  * ```ts
@@ -85,25 +87,23 @@ export function handLayout(count: number, options: HandLayoutOptions = {}): Card
  * ```
  */
 export type PileLayoutOptions = {
-  /** From 0 (squared up neatly) to 1 (very messy). Unless said, 0.3. */
+  /** From 0 (squared up neatly) to 1 (very messy). Default: 0.3. */
   messiness?: number;
-  /** The pile's own seed: the same seed always lays the same pile the same way. Unless said, 1. */
+  /** The pile's own seed: the same seed always lays the same pile the same way. Default: 1. */
   seed?: number;
-  /** How many cards under the top one are drawn at most, so a pile of fifty-two costs no more than one of ten. Unless said, 10. */
+  /** How many cards under the top one are drawn at most, so a pile of fifty-two costs no more than one of ten. Default: 10. */
   depth?: number;
 };
 
 /**
- * Where each card of a pile of `count` lies, bottom first, the top card last:
- * at 0 messiness a neat stack whose edge shows a card's thickness for each
- * card under the top, and towards 1 a heap, each card nudged and turned a
- * little more. Seeded, so the same pile always looks the same, and adding a
- * card on top moves none of those under it. Only the top `depth` cards under
- * the top one are given places; a pile is never drawn deeper than that.
+ * Computes the position of each card in a pile of `count` cards, bottom card first. With messiness
+ * 0 it is a neat stack with a thin edge showing for each card. Towards 1, each card is offset and
+ * rotated more. The layout depends only on the seed, so a pile always looks the same, and adding a
+ * card does not move the others. Only the top card and `depth` cards under it get positions.
  *
  * @param count - The requested number of cards, sounds or layout positions.
  * @param options - Options for this call; omitted fields retain their documented defaults.
- * @returns Where each card of a pile of `count` lies, bottom first, the top card last: at 0 messiness a neat stack whose edge shows a card's thickness for each card under the top, and towards 1 a heap, each card nudged and turned a little more. Seeded, so the same pile always looks the same, and adding a card on top moves none of those under it. Only the top `depth` cards under the top one are given places; a pile is never drawn deeper than that.
+ * @returns The card positions.
  *
  * @example
  * ```ts
@@ -149,14 +149,12 @@ function withinLimits(ids: readonly string[]): boolean {
 }
 
 /**
- * A hand written as text, as its cards: the two-letter ids separated by spaces
- * or commas (`"AS KH 10D TC RJ"`, with `10` for ten as well as `T`), or the
- * deck's one-letter codes run together (`"pvOZ"`). The extras by their ids or
- * their words: `JOKER` (each the next of red and black), `RULES`, `BLANK`.
- * `null` for anything else, or for more extras than one pack holds.
+ * Parses a hand from text: two-character ids separated by spaces or commas (`"AS KH 10D TC RJ"`;
+ * ten is `10` or `T`), or the deck's one-letter codes without separators (`"pvOZ"`). It also
+ * accepts the words `JOKER` (red and black in turn), `RULES` and `BLANK`.
  *
  * @param text - The notation, encoded state or saved text to read.
- * @returns A hand written as text, as its cards: the two-letter ids separated by spaces or commas (`"AS KH 10D TC RJ"`, with `10` for ten as well as `T`), or the deck's one-letter codes run together (`"pvOZ"`). The extras by their ids or their words: `JOKER` (each the next of red and black), `RULES`, `BLANK`. `null` for anything else, or for more extras than one pack holds.
+ * @returns The cards, or null for invalid text or too many extra cards.
  *
  * @example
  * ```ts
@@ -228,12 +226,11 @@ const FIRST_FACE = RANKS.indexOf("J");
 const SUITS = "SHCD";
 
 /**
- * A hand laid out another way, as a new list (the one given is left alone): `"rank"` sorts it low to
- * high, the ace high, a rank's cards in suit order; `"suit"` groups it by suit, spades, hearts, clubs,
- * diamonds, each in rank order; `"face"` groups it into the number cards, ace to ten, and then the face
- * cards, jack, queen, king, each group in rank order and a rank's cards in suit order; `"dealt"` keeps
- * the order given. The extras (jokers, rules cards, the
- * blank) come last, in the order dealt. Cards of the same id keep their order, so a sort is stable.
+ * Returns a sorted copy of a hand. `"rank"` sorts low to high, ace high, with equal ranks in suit
+ * order. `"suit"` groups by suit (spades, hearts, clubs, diamonds), in rank order within each.
+ * `"face"` puts the number cards (ace to ten) before the jacks, queens and kings. `"dealt"` keeps
+ * the given order. Jokers, rules cards and blanks come last, in the order dealt. The sort is
+ * stable.
  *
  * ```ts
  * arrangeCards(["QH", "2S", "AH", "2H"], "rank"); // ["2S", "2H", "QH", "AH"]
@@ -272,13 +269,12 @@ export function arrangeCards(cards: readonly string[], by: CardOrder): string[] 
 }
 
 /**
- * A hand mixed up, as a new list: the same cards in another order, never the order given (where a hand
- * has two cards or more that differ), so a mix is always seen to change something. `random` is any
- * source of numbers in [0, 1); unless given, `Math.random`.
+ * Returns a shuffled copy of a hand. If the hand has at least two different cards, the order always
+ * changes. `random` returns numbers in [0, 1) and defaults to `Math.random`.
  *
  * @param cards - The cards in their current order.
  * @param random - A source of numbers in [0, 1), such as seededRandom(seed).
- * @returns A hand mixed up, as a new list: the same cards in another order, never the order given (where a hand has two cards or more that differ), so a mix is always seen to change something. `random` is any source of numbers in [0, 1); unless given, `Math.random`.
+ * @returns The new list.
  *
  * @example
  * ```ts
@@ -300,11 +296,13 @@ export function mixCards(cards: readonly string[], random: () => number = Math.r
   return mixed;
 }
 
-/** A hand without one card, as a new list: the first of that card taken out, or the hand unchanged where it holds none.
+/**
+ * Returns a copy of a hand without the first matching card. The hand is unchanged if it does not
+ * have that card.
  *
  * @param cards - The cards in their current order.
  * @param card - The physical card or card id to read, draw or play.
- * @returns A hand without one card, as a new list: the first of that card taken out, or the hand unchanged where it holds none.
+ * @returns The new list.
  *
  * @example
  * ```ts
@@ -318,7 +316,8 @@ export function tossCard(cards: readonly string[], card: string): string[] {
   return at === -1 ? [...cards] : [...cards.slice(0, at), ...cards.slice(at + 1)];
 }
 
-/** Where a card a hand is given goes: to the front, or the end.
+/**
+ * Where a new card is added to a hand: at the front or at the end.
  *
  * @example
  * ```ts
@@ -330,13 +329,15 @@ export function tossCard(cards: readonly string[], card: string): string[] {
  */
 export type CardLands = "front" | "end";
 
-/** A hand with one card tossed out and another given in its stead, at the front or the end: as a new list. Unchanged where it holds no such card.
+/**
+ * Returns a copy of a hand with one card removed and another added at the front or the end. The
+ * hand is unchanged if it does not have the card.
  *
  * @param cards - The cards in their current order.
  * @param card - The physical card or card id to read, draw or play.
  * @param next - The replacement card or next state.
  * @param lands - Where a replacement card is placed in the hand.
- * @returns A hand with one card tossed out and another given in its stead, at the front or the end: as a new list. Unchanged where it holds no such card.
+ * @returns The new list.
  *
  * @example
  * ```ts
@@ -362,21 +363,20 @@ export function replaceCard(cards: readonly string[], card: string, next: string
  * ```
  */
 export type PartOptions = {
-  /** The room left on each side of the parted card, in card widths. Unless said, 0.12. */
+  /** The room left on each side of the parted card, in card widths. Default: 0.12. */
   gap?: number;
-  /** How far the parted card is lifted above the rest, in card widths. Unless said, 0.2. */
+  /** How far the parted card is lifted above the rest, in card widths. Default: 0.2. */
   lift?: number;
-  /** The least the cards of a group may lie apart, squared up as they close in. Unless said, 0.04. */
+  /** The least the cards of a group may lie apart, squared up as they close in. Default: 0.04. */
   peek?: number;
 };
 
 /**
- * A HAND PARTED AT ONE CARD: that card lifted a little, upright and wholly in view, and the cards to
- * its left and right drawn apart from it into a group on each side (one group where it is the first or
- * the last). The groups close up to make room, down to a sliver of each card, so the hand keeps the room
- * its fan takes wherever it can; a hand too short to close up that far takes a little more. Built on the
- * open fan of `handLayout`, its dip and turn kept for every card but the one parted. Where `at` is no card
- * of the hand, the fan itself.
+ * Computes a hand parted at one card. That card is raised and fully visible, and the cards on each
+ * side move away into a group (only one group if it is the first or last card). The groups close up
+ * to make room, so that the hand keeps the width of its fan where possible; a very short hand needs
+ * slightly more. It is based on the open fan of `handLayout`. If `at` is not a card in the hand,
+ * you get the fan.
  *
  * ```ts
  * partedHandLayout(7, 3); // three cards squared up on the left, the fourth lifted clear, three on the right
@@ -385,7 +385,7 @@ export type PartOptions = {
  * @param count - The requested number of cards, sounds or layout positions.
  * @param at - The zero-based split or card position.
  * @param options - Options for this call; omitted fields retain their documented defaults.
- * @returns A HAND PARTED AT ONE CARD: that card lifted a little, upright and wholly in view, and the cards to its left and right drawn apart from it into a group on each side (one group where it is the first or the last). The groups close up to make room, down to a sliver of each card, so the hand keeps the room its fan takes wherever it can; a hand too short to close up that far takes a little more. Built on the open fan of `handLayout`, its dip and turn kept for every card but the one parted. Where `at` is no card of the hand, the fan itself. ```ts partedHandLayout(7, 3); // three cards squared up on the left, the fourth lifted clear, three on the right ```
+ * @returns The card positions.
  *
  * @example
  * ```ts

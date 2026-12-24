@@ -54,7 +54,7 @@ export type SpadesView = {
 
 /** The part of the game the seat to play can see, which is all its computer is given.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The part of the game the seat to play can see, which is all its computer is given.
  *
  * @example
@@ -83,7 +83,7 @@ export function spadesView(game: SpadesGame): SpadesView {
 
 /** The move a computer in the seat to play makes: always one the rules allow.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The move a computer in the seat to play makes: always one the rules allow.
  *
  * @example
@@ -106,10 +106,11 @@ export function spadesComputer(game: SpadesGame): SpadesMove {
 
 const ofSuit = (hand: readonly CardId[], suit: CardSuit) => hand.filter((card) => suitOf(card) === suit);
 
-/** The tricks a hand is worth, counted as a card player counts them before bidding.
+/**
+ * Estimates the tricks a hand is worth, the way card players count before bidding.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
- * @returns The tricks a hand is worth, counted as a card player counts them before bidding.
+ * @param hand - The cards in the hand.
+ * @returns The estimate.
  *
  * @example
  * ```ts
@@ -144,11 +145,13 @@ export function handWorth(hand: readonly CardId[]): number {
   return worth;
 }
 
-/** Nil for a hand of nothing (and never beside a partner's nil); otherwise what the hand is worth, at least one.
+/**
+ * Bids nil with a very weak hand, unless the partner bid nil. Otherwise bids what the hand is
+ * worth, at least 1.
  *
- * @param hand - The player’s held cards, or the hand number for a deal.
+ * @param hand - The cards in the hand.
  * @param partnerBid - The partner’s bid.
- * @returns Nil for a hand of nothing (and never beside a partner's nil); otherwise what the hand is worth, at least one.
+ * @returns The bid.
  *
  * @example
  * ```ts

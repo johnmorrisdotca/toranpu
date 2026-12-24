@@ -5,7 +5,8 @@ import { crazyEightsMoves, crazyEightsWinners, playCrazyEights, startCrazyEights
 import type { CrazyEightsGame, CrazyEightsMove } from "./crazy-eights.types.ts";
 import { crazyEightsComputer } from "./crazy-eights-computer.ts";
 
-/** Crazy Eights, kept as its table, seed and moves (`cardGameCodec`), and everything a table asks of its rules. */
+/**
+ * The Crazy Eights rules, saved as setup, seed and moves (`cardGameCodec`). */
 
 function isCrazyEightsMove(value: unknown): value is CrazyEightsMove {
   if (typeof value !== "object" || value === null) return false;
@@ -20,10 +21,11 @@ const codec = cardGameCodec<CrazyEightsGame, CrazyEightsMove>(
   playCrazyEights,
   isCrazyEightsMove,
 );
-/** A game of Crazy Eights as text: its table, its seed and its moves, never a hand.
+/**
+ * Encodes a game of Crazy Eights as text: the setup, the seed and the moves. Hands are not stored.
  *
- * @param game - The current native game; applying a move returns a new state.
- * @returns A game of Crazy Eights as text: its table, its seed and its moves, never a hand.
+ * @param game - The current game. It is not modified.
+ * @returns The encoded game.
  *
  * @example
  * ```ts
@@ -53,7 +55,8 @@ export const encodeCrazyEights = codec.encode;
  */
 export const decodeCrazyEights = codec.decode;
 
-/** Crazy Eights as one `CardGameRules`: everything a table asks of the game.
+/**
+ * The rules of Crazy Eights as a `CardGameRules` object.
  *
  * @example
  * ```ts

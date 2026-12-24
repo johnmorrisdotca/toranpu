@@ -33,7 +33,7 @@ export type KlondikeColumn = { down: number; cards: readonly number[] };
  */
 export type KlondikeRules = { draw: 1 | 3; passes: number };
 
-/** A game of Klondike as it stands: every pile, and the rules it is played under.
+/** The state of a Klondike game: every pile, and the rules it is played under.
  *
  * @example
  * ```ts
@@ -75,12 +75,10 @@ export type KlondikeTable = {
 export type KlondikePile = "s" | "w" | "S" | "H" | "D" | "C" | "1" | "2" | "3" | "4" | "5" | "6" | "7";
 
 /**
- * One move: turn cards from the stock (`draw`), turn the waste back over
- * (`recycle`), or carry cards from one pile to another. Which cards a carry
- * takes is never written, because the rules decide it: one card from the waste
- * or a foundation or to a foundation, and from column to column the one run
- * whose foot fits where it lands — a column's face-up cards are always a
- * single run, so there is only ever one.
+ * One move: turn cards from the stock (`draw`), turn the waste back over (`recycle`), or move cards
+ * from one pile to another. The number of cards is not stored, because the rules determine it. A
+ * move from the waste or a foundation, or to a foundation, takes one card. A move between columns
+ * takes the only run that fits.
  *
  * @example
  * ```ts

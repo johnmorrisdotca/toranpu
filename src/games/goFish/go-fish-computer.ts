@@ -17,7 +17,9 @@ import type { GoFishEvent, GoFishGame, GoFishMove } from "./go-fish.types.ts";
  * is not known to be without it. It never looks at a hand it is not holding.
  */
 
-/** What one seat can see of a game of Go Fish: its own hand, the table, and what has been said and shown.
+/**
+ * The part of a game of Go Fish that one seat can see: its own hand, the table and everything
+ * public.
  *
  * @example
  * ```ts
@@ -42,7 +44,7 @@ export type GoFishView = {
 
 /** The part of the game the seat to play can see, which is all its computer is given.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The part of the game the seat to play can see, which is all its computer is given.
  *
  * @example
@@ -80,11 +82,12 @@ export function goFishView(game: GoFishGame): GoFishView {
  */
 export type GoFishMemory = { holds: Set<CardRank>[]; lacks: Set<CardRank>[] };
 
-/** What the table's log says about every seat's hand, worked out from the asks, the answers and the books.
+/**
+ * Works out what the log shows about each hand, from the asks, the answers and the books.
  *
  * @param log - The recorded moves to replay or format.
  * @param seats - The seat count or seat state supplied by this API.
- * @returns What the table's log says about every seat's hand, worked out from the asks, the answers and the books.
+ * @returns For each seat, the ranks it is known to have and not to have.
  *
  * @example
  * ```ts
@@ -121,7 +124,7 @@ export function goFishMemory(log: readonly GoFishEvent[], seats: number): GoFish
 
 /** The move a computer in the seat to play makes: always one the rules allow.
  *
- * @param game - The current native game; applying a move returns a new state.
+ * @param game - The current game. It is not modified.
  * @returns The move a computer in the seat to play makes: always one the rules allow.
  *
  * @example

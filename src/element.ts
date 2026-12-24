@@ -63,8 +63,11 @@ export { registerBack as registerCardBack, registerDesign as registerCardDesign 
  */
 export const TORANPU_TAGS = { card: "toranpu-card", hand: "toranpu-hand", pile: "toranpu-pile" } as const;
 
-/** Register the elements under their tags, once; a tag already taken is left as it is. Does nothing where there are no custom elements, as on a server.
- * @returns Nothing; existing definitions and server imports remain safe.
+/**
+ * Registers the elements under their tags, once. A tag that is already defined is not changed. Does
+ * nothing where custom elements are not available, as on a server.
+ *
+ * @returns Nothing.
  * @example
  * ```ts
  * import { defineToranpuElements } from "@johnmorrisdotca/toranpu/element";
@@ -83,9 +86,11 @@ export function defineToranpuElements(): void {
 }
 
 /**
- * Register a hand under its standard tag or a host-supplied tag. Safe when no browser is present.
+ * Registers a hand element under its standard tag or a tag you choose. Safe to call without a
+ * browser.
+ *
  * @param tag - The tag to register, toranpu-hand by default.
- * @returns Nothing; the tag is registered once where a browser is present.
+ * @returns Nothing.
  * @example
  * ```ts
  * import { defineHand } from "@johnmorrisdotca/toranpu/element";

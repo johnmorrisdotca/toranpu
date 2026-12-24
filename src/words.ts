@@ -135,11 +135,13 @@ export function rankName(rank: CardRank, language: Language = "en"): string {
   return String(rank);
 }
 
-/** A card's name in full: "queen of spades", or "スペードのクイーン" in Japanese. What a screen reader should say.
+/**
+ * The full name of a card, as a screen reader says it: "queen of spades", or "スペードのクイーン" in
+ * Japanese.
  *
  * @param card - The physical card or card id to read, draw or play.
  * @param language - English, Japanese or French for the displayed words.
- * @returns A card's name in full: "queen of spades", or "スペードのクイーン" in Japanese. What a screen reader should say.
+ * @returns The name.
  *
  * @example
  * ```ts
@@ -216,13 +218,13 @@ export function namesList(names: readonly string[], language: Language = "en"): 
  * ```
  */
 export type MoveTextOptions = {
-  /** English unless said. */
+  /** Default: English. */
   language?: Language;
   /**
-   * `"offer"` is a button's words for the player to move ("Play Q♠"), which is
-   * what is given unless said. `"did"` is what a record says after a name
-   * ("plays Q♠"). `"hidden"` is `"did"` as another player at the table saw
-   * it: cards passed, given or laid away face down are counted, not named.
+   * `"offer"` (default) is the label of a button for the player to move ("Play Q♠"). `"did"` is the
+   * wording for a record, after a player's name ("plays Q♠"). `"hidden"` is like `"did"`, but as
+   * another player saw it: face-down cards that were passed, given or laid away are counted, not
+   * named.
    */
   form?: "offer" | "did" | "hidden";
   /** The players' names by seat, for a move that names one (Go Fish's ask). A seat without a name is "Seat 2". */
@@ -230,9 +232,9 @@ export type MoveTextOptions = {
 };
 
 /**
- * A move in words, for any of the twelve games: `moveText("hearts", { play: "QS" })`
- * is "Play Q♠", and with `{ form: "did" }` it is "plays Q♠". `kind` is needed
- * because a bid of nought is "nil" in Spades and "0" in Oh Hell.
+ * Describes a move in words, for any of the twelve games: `moveText("hearts", { play: "QS" })`
+ * returns "Play Q♠", and with `{ form: "did" }` it returns "plays Q♠". `kind` is required because a
+ * bid of zero is "nil" in Spades and "0" in Oh Hell.
  *
  * @param kind - The named card game or sound kind.
  * @param move - The native move to validate or apply.

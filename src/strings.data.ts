@@ -37,17 +37,17 @@ export const STRINGS: Record<Language, ToranpuStrings> = {
     cardStackUpWild: "Wild",
     saysHearts: "Avoid hearts and the queen of spades. Pass three cards, follow suit, lowest score wins.",
     saysSpades: "Partners across the table bid tricks together. Spades are always trumps.",
-    saysEuchre: "Five cards, four players in partnerships, and the jacks of trumps' colour on top.",
-    saysCribbage: "Lay two to the crib, peg to thirty-one, then count fifteens, pairs and runs.",
+    saysEuchre: "Five cards each, four players in partnerships. The two jacks of the trump colour are the highest cards.",
+    saysCribbage: "Put two cards in the crib, peg up to thirty-one, then count fifteens, pairs and runs.",
     saysOhHell:
-      "Bid exactly how many tricks you will take. The hands grow from one card to seven, and the dealer may not make the bids add up.",
+      "Bid exactly how many tricks you will take. The hands grow from one card to seven, and the dealer's bid may not make the total equal the number of tricks.",
     saysCrazyEights: "Match the suit or the rank. Eights are wild and name the next suit.",
     saysGoFish: "Ask a player for a rank. Collect books of four. Go fish when they have none.",
     saysBigTwo: "Beat the cards on the table with singles, pairs, triples or five-card hands. Twos are high.",
-    saysPresident: "Shed your cards first to become President. The last out hands over their best cards.",
+    saysPresident: "Play all your cards first to become President. The last player out gives up their best cards.",
     saysGinRummy: "Draw and discard to make sets and runs, then knock when your deadwood is low.",
     saysWar:
-      "Both turn the top card and the higher takes both. A tie is war: three face down, one up. Win every card, or hold the most when the turns run out.",
+      "Both players turn their top card, and the higher card takes both. A tie means war: three cards face down, one up. Win every card, or have the most when the turns run out.",
     saysStackUp:
       "Lay cards 1 to 12 in order on four shared piles, from your hand, your stock and your discards. Play your whole stock pile first to win.",
     suitS: "spades",
@@ -113,10 +113,10 @@ A deck of playing cards and twelve card games, dealt from a seed.
 
 Options:
   -s, --seed <n>       a whole number from 1; the same seed deals the same cards
-  -p, --players <n>    how many sit down (each game's usual number unless said)
-      --size <n>       how long the game lasts, in its own terms (see games)
-  -n, --hands <n>      deal: how many hands (4 unless said)
-  -e, --each <n>       deal: cards to a hand (the whole deck unless said)
+  -p, --players <n>    number of players (default: the game's usual number)
+      --size <n>       length of the game, in the game's own unit (see games)
+  -n, --hands <n>      deal: number of hands (default: 4)
+  -e, --each <n>       deal: cards per hand (default: the whole deck)
       --text           play: print every move in words
   -j, --json           print JSON (format 1)
       --csv            print CSV
@@ -126,28 +126,28 @@ Options:
   -h, --help           this help
   -v, --version        the version
 
-With no seed, one is drawn and named on standard error, so that the run can
-be repeated. Exit codes: 0 done, 1 what was asked for could not be done
-(a saved game that is not one), 2 the command was wrong.
+Without --seed, a random seed is chosen and printed on standard error, so you
+can repeat the run. Exit codes: 0 success, 1 the request failed (for example,
+an invalid saved game), 2 the command line was wrong.
 `,
     cliUnknown: "unknown option {part}",
     cliNeeds: "{part} needs a value",
     cliTryHelp: "Try `toranpu --help`.",
-    cliNoCommand: "“{part}” is not a command. There are games, deal, play and check",
+    cliNoCommand: "“{part}” is not a command. The commands are games, deal, play and check",
     cliNoGame: "no game is called “{part}”. `toranpu games` lists them",
     cliSeedBad: "--seed takes a whole number from 1 to 2147483647",
     cliPlayersBad: "{game} is played by {fewest} to {most}",
     cliSizeBad: "{game} is played to one of: {sizes}",
     cliHandsBad: "there are 52 cards: {hands} hands of {each} cannot be dealt",
     cliLangBad: "--lang takes en, ja or fr",
-    cliBoth: "--json and --csv are one or the other",
+    cliBoth: "use --json or --csv, not both",
     cliFresh: "seed {seed} (pass --seed {seed} to repeat this)",
     cliGameLine: "{name} ({players} players; {sizes}): {says}",
     cliHand: "{name}: {cards}",
     cliRest: "Left: {cards}",
     cliTurned: "Turned up: {cards}",
     cliNoSave: "there is no saved game to check: name a file, or pipe one in with --stdin",
-    cliNotSaved: "that is not a saved game: the rules cannot play it out",
+    cliNotSaved: "that is not a valid saved game: it cannot be replayed under the rules",
     cliSavedOver: "{game} for {n}, seed {seed}, {moves} moves. Over: won by {players}.",
     cliSavedGoing: "{game} for {n}, seed {seed}, {moves} moves. Not over: {player} to play.",
     cliPlayed: "{game} for {n}, seed {seed}: {moves} moves. Won by {players}.",
@@ -156,7 +156,7 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
       "A deck of playing cards and twelve card games, each with a computer player. Pick a game and play a hand.",
     pageName: "Toranpu is the everyday Japanese word for a deck of playing cards.",
     pageNameLink: "About the name",
-    pageFoot: "Every deal here comes from its seed, so a seed can be shared. Nothing leaves this device.",
+    pageFoot: "Every deal comes from its seed, so you can share a seed. Nothing leaves this device.",
     pageChoose: "Choose a game",
     pagePlayers: "Players",
     pageSeed: "Seed",
@@ -205,7 +205,7 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
     pageLeft: "Left over: {n}",
     pageKeep: "Keep this game, and read one back",
     pageKeepNote:
-      "A game is its table, its seed and its moves, and nothing else. Read back, every move is played through the rules again, so a changed save is refused.",
+      "A saved game contains only the setup, the seed and the moves. Loading it replays every move under the rules, so a save with an illegal move is rejected.",
     pageAsCode: "Code",
     pageAsJson: "JSON",
     pageAsText: "Text",
@@ -216,17 +216,17 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
     pagePaste: "Read a game back",
     pagePasteHint: "Paste a game's code or its JSON",
     pageRead: "Read",
-    pageReadBad: "That is not a saved game: the rules cannot play it out.",
+    pageReadBad: "That is not a valid saved game: it cannot be replayed under the rules.",
     pageApi: "API",
     pageApiIntro:
-      "Every export of every entry point, with its signature and its doc comment. Made from the source when the site is built.",
+      "Every export of every entry point, with its signature and doc comment. Generated from the source when the site is built.",
     pageBack: "Back to the table",
     pageDeckSeed: "Deck seed",
     pageToPlay: "{player} to play.",
     pageSound: "Sound",
     pageSounds: "Card sounds",
     pageSoundsNote:
-      "Recordings of real cards, made only when a table asks for one. Tap a sound to hear it. Sound, by the Deal button, plays them at the table as the game goes.",
+      "Recordings of real cards, played only when you turn them on. Tap a sound to hear it. The Sound button next to Deal plays them at the table during the game.",
     pageSoundShuffle: "Shuffle",
     pageSoundDeal: "Deal",
     pageSoundFlip: "Turn over",
@@ -255,10 +255,10 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
       "Bid the tricks you will take\nFollow suit if you can\nSpades are always trumps\nMake your bid: 10 a trick\nFall short: lose your bid",
     pageBranding: "Your own branding",
     pageBrandingNote:
-      "A site's own card backs, faces for the standard cards, and cards no deck has, all drawn and turned over by Toranpu. These are invented for this demo: a game of territories, each card a place with a soldier, a horse or a cannon. Every picture is ours.",
+      "Your own card backs, your own faces for the standard cards, and cards that no deck has, all drawn and turned over by Toranpu. The examples were made for this demo: a territory game in which each card shows a place with a soldier, a horse or a cannon. All the artwork was drawn for this demo.",
     pageBrandingTurn: "Turn them over",
     pageBrandingTerritories: "Cards no deck has, from a design the page registered",
-    pageBrandingKings: "Faces for the standard cards: only the kings are ours, and the rest are drawn plain",
+    pageBrandingKings: "Faces for the standard cards: only the kings use custom art; the rest are plain",
     pageBrandingBacks: "Backs: colours and a logo, art of your own, a picture, or the page's colours and words",
     pageBrandingSlot: "A face and a back put into the card, and a face drawn by a function",
     pageDesigns: "Card designs",
@@ -272,7 +272,7 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
     cardMarked: "{card}, marked",
     pageOneCard: "One card on any page",
     pageOneCardNote:
-      "A card as an element, in the design and back chosen above: tap it to turn it over. Or as a picture, by its address on this site or as a data URL.",
+      "A single card element, with the design and back chosen above. Tap it to turn it over. You can also show a card as an image, from its URL on this site or a data URL.",
     pageCardPick: "Card",
     pageAsElement: "As an element",
     pageAsPicture: "As a picture",
@@ -282,7 +282,7 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
     handSquared: "a hand of cards, squared up, {card} on top",
     pageHide: "Hand controls",
     pageHideNote:
-      "Everything a hand can do where it lies. Turn it face down, all at once or one card after another, or turn chosen cards over. Gather it into a bundle that never says how many, or part it at one card to bring that card out. Sort it, group it, mix it up, toss a card or swap one, and mark a card to follow it while it is face down.",
+      "Everything you can do with a hand on the page. Turn it face down, all at once or one card at a time, or turn over selected cards. Gather it into a bundle that hides the number of cards, or part it to pull one card out. Sort, group or shuffle it, remove or replace a card, and mark a card so you can follow it while it is face down.",
     pageHideAll: "Face down",
     pageHideOneByOne: "One by one",
     pageShowHand: "Face up",
@@ -317,18 +317,18 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
     pageAnticlockwise: "anticlockwise",
     pageReveal: "A closed hand that opens with a tap",
     pageRevealNote:
-      "The hand lies squared up, only its top card showing and the rest partly hidden. Tap it to open it into a fan, and again to close it.",
+      "The hand starts closed, showing the top card, with the others mostly hidden. Tap it to open it into a fan, and tap again to close it.",
     pageClosed: "How closed",
     pileFaceDown: "a pile face down, cards: {n}",
     pileFaceUp: "a pile, {card} on top, cards: {n}",
     pileEmpty: "an empty pile",
     pagePiles: "Messy piles",
     pagePilesNote:
-      "A stock to draw from and a discard pile, the cards under the top one showing as a stack, from neatly squared to very messy. The seed keeps a pile looking the same; draw a card and watch only the top change.",
+      "A stock and a discard pile. The cards under the top card show as a stack, from neat to very messy. The seed keeps the layout the same, so when you draw a card, only the top changes.",
     pageMessiness: "Messiness",
     pageTablePanel: "A whole table on your page",
     pageTablePanelNote:
-      "Any of the games, ready to play, in one tag: the seats, your hand, the moves you may make, the stock and the discard, and computers in the other seats. Its cloth follows the patches above, and its cards and its messiness the choices on this page.",
+      "Any of the games, ready to play, in one tag: the seats, your hand, your legal moves, the stock and discard piles, and computers in the other seats. The table colour follows the swatches above, and the cards and messiness follow your choices on this page.",
     pageTableGame: "Game",
     pagePileSeed: "Pile seed",
     pageDrawCard: "Draw a card",
@@ -338,7 +338,7 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
       "Those are not cards. Write them as AS KH 10D (and JOKER, RULES or BLANK), or in the deck's one-letter codes. A hand holds at most four jokers, two rules cards and two blanks.",
     pageEmbed: "Embed a hand",
     pageEmbedNote:
-      "Any hand of cards on any web page: write it in the card codes, choose a size, and copy one of the two. The iframe needs no script on your page; the tag needs one script line.",
+      "Put a hand of cards on any web page: enter the card ids, choose a size and copy one of the two snippets. The iframe needs no script on your page; the tag needs one script line.",
     pageEmbedCards: "Cards",
     pageEmbedSize: "Size",
     pageSizeSmall: "Small",
@@ -543,7 +543,7 @@ be repeated. Exit codes: 0 done, 1 what was asked for could not be done
     pageLeft: "残り {n}枚",
     pageKeep: "このゲームを保存する、読み込む",
     pageKeepNote:
-      "ゲームは、卓とシードと手の記録だけでできています。読み込むときは、すべての手をもう一度ルールどおりに進めるので、書き換えられたデータは受け付けません。",
+      "保存データに入っているのは、卓の設定とシードと手の記録だけです。読み込むときはすべての手をルールどおりに進め直すので、ルール上できない手を含むデータは受け付けません。",
     pageAsCode: "コード",
     pageAsJson: "JSON",
     pageAsText: "テキスト",

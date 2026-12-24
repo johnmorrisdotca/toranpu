@@ -65,9 +65,9 @@ export type EuchrePlay = { seat: number; card: CardId };
 export type EuchreHandScore = { makers: 0 | 1; trump: CardSuit; tricks: number; points: [number, number] };
 
 /**
- * A GAME OF EUCHRE: its table and moves (what is kept, `KeptCardGame`), and
- * everything the moves make. Four seats in two partnerships across the table,
- * seats 0 and 2 against 1 and 3. `size` is the score that wins: 5 or 10.
+ * A game of Euchre: the saved setup and moves (`KeptCardGame`), and the state that they produce.
+ * Four seats in two partnerships: seats 0 and 2 against seats 1 and 3. `size` is the winning score:
+ * 5 or 10.
  *
  * @example
  * ```ts

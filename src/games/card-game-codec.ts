@@ -11,7 +11,8 @@
 /** The version of what is written, so a later shape can refuse an older one rather than misread it. */
 const KEPT_VERSION = 1;
 
-/** What every card game's state carries for its keeping.
+/**
+ * The fields that every card game state has so that it can be saved.
  *
  * @example
  * ```ts
@@ -47,15 +48,15 @@ export type CardGameCodec<S> = {
 };
 
 /**
- * The keeping for one game: `game` names it, so one game's text is never read
- * as another's; `start` and `play` are its rules; `isMove` checks a move's
- * shape before the rules are asked about it.
+ * Creates the encoder and decoder for one game. `game` is its name in saved text, so that text from
+ * one game is never read as another. `start` and `play` are the game's rules. `isMove` checks the
+ * shape of a move before the rules see it.
  *
  * @param game - The short game name recorded in the saved format.
  * @param start - The native function that starts a game from size, names, seed and computer flags.
  * @param play - The native function that applies one legal move and returns the next game.
  * @param isMove - The game-specific structural validator for a move.
- * @returns The keeping for one game: `game` names it, so one game's text is never read as another's; `start` and `play` are its rules; `isMove` checks a move's shape before the rules are asked about it.
+ * @returns The codec.
  *
  * @example
  * ```ts
@@ -126,11 +127,13 @@ export function cardGameCodec<S extends KeptCardGame<M>, M>(
   };
 }
 
-/** The seats a computer plays, one a seat, from what the set-up said: a seat it said nothing about is a person's.
+/**
+ * One flag for each seat, true for a computer. A seat that the setup does not mention belongs to a
+ * person.
  *
  * @param count - The requested number of cards, sounds or layout positions.
  * @param computers - Flags by seat: true where a computer controls that seat.
- * @returns The seats a computer plays, one a seat, from what the set-up said: a seat it said nothing about is a person's.
+ * @returns The flags.
  *
  * @example
  * ```ts
@@ -143,7 +146,9 @@ export function computerSeats(count: number, computers?: readonly boolean[]): bo
   return Array.from({ length: count }, (_, seat) => computers?.[seat] === true);
 }
 
-/** A list of card names, checked for shape only: whether they are cards the game holds is the rules' to say.
+/**
+ * Checks that a value is a list of card names. It checks only the shape: the rules decide whether
+ * the game has those cards.
  *
  * @param value - The unknown value to validate.
  * @returns A list of card names, checked for shape only: whether they are cards the game holds is the rules' to say.

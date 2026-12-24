@@ -2,12 +2,12 @@
 title: Embed cards or use React
 section: how-to
 order: 6
-description: Register the card tags, use the builder, and drive a table from React hooks.
+description: Register the card elements, use the builder, and run a game from a React hook.
 ---
 
-## Register the native tags
+## Register the elements
 
-The element definition entry registers card, hand and pile tags. The table definition is separate. Importing a pure game engine does not register either.
+Importing `element/define` registers the card, hand and pile elements. The table has a separate entry point. Importing a game engine registers nothing.
 
 ```ts no-run
 import "@johnmorrisdotca/toranpu/element/define";
@@ -22,11 +22,11 @@ console.log(hand.getAttribute("cards"));
 
 ## Use the builder
 
-Choose a card, hand or pile, preview the native element and copy the code. The shared builder supplies module, element, iframe, framework and plain-HTML formats. Its URL contains setup; the standard frame validates parameters. Host-only callbacks and custom renderers belong in host code. [Elements and events](../ELEMENTS.md) document reflected settings and JSON-safe messages.
+Choose a card, hand or pile, preview it and copy the code, as a module, element, iframe, framework component or plain HTML. The builder stores the setup in its URL, and the iframe pages validate their parameters. Callbacks and custom renderers must be written in your own code. [Elements and events](../ELEMENTS.md) describes the properties and messages.
 
 ## Use the state hook
 
-The React hook holds the game and computer-turn timing; drawing is the component’s job. Give it actual setup and render its native legal moves. Restart explicitly for changed setup.
+The React hook holds the game and times the computer turns; your component draws it. Pass it the game setup and render the legal moves that it returns. To apply a new setup, restart the game.
 
 ```ts no-run
 import { createElement } from "react";
@@ -43,4 +43,4 @@ export function Table() {
 
 ## Sound and disposal
 
-Sound loads lazily after it is requested and may stay off. Removing native elements disposes their work; React removes its scheduled computer turn on unmount. A directly owned sound handle should be closed.
+Sounds are loaded only when first requested. Removed elements clean up after themselves, and the hook cancels a pending computer turn on unmount. If you create a sound player yourself, call `close()` when you are done.
