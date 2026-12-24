@@ -124,7 +124,7 @@ test("the chooser switches every word, the device remembers, and the address win
   s = await state(page);
   expect(s).toMatchObject({
     lang: "ja",
-    pitch: "カードゲームを選んで、コンピュータと1回遊べます。",
+    pitch: "カードゲームを選んで、コンピュータと勝負してみましょう。",
     unreviewed: true,
     status: "あなたの番です。",
     blurb: STRINGS.ja.saysGoFish,

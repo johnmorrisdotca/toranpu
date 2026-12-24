@@ -65,17 +65,15 @@ const PAGE = {
     embedShow: "Show",
     embedFaceDown: "Face down",
     embedFlip: "Tap to turn over",
-    pageApi: "API",
   },
   ja: {
-    pitch: "カードゲームを選んで、コンピュータと1回遊べます。",
+    pitch: "カードゲームを選んで、コンピュータと勝負してみましょう。",
     pageEmbed: "自分のページに入れる",
     pageEmbedNote:
-      "カードの記号で手札を入力して、ページに入れるコードをコピーします。script タグ、自分のコード、iframe から選べます。絵柄と裏面は、上で選んだものを使います。",
+      "カードの記号で手札を入力すると、ページに入れるコードをコピーできます。script タグ、自分のコード、iframe から選べます。デザインと裏面は、上で選んだものを使います。",
     embedShow: "表示",
     embedFaceDown: "裏向き",
     embedFlip: "タップで裏返す",
-    pageApi: "API",
   },
 };
 const words = (lang) => ({

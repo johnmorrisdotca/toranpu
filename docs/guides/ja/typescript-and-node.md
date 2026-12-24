@@ -5,7 +5,7 @@ order: 22
 description: パッケージの型を使い、DOM のないサーバーでルールを動かします。
 ---
 
-TypeScript の型定義はパッケージに含まれています。ルールは純粋な関数なので、Node、Deno、Bun、Worker、ブラウザーのどこでも同じ結果になります。
+TypeScript の型定義はパッケージに含まれています。ルールは純粋関数なので、Node、Deno、Bun、ワーカー、ブラウザーのどこでも同じ結果になります。
 
 ```ts
 import { type GameOf, newGame, rulesFor } from "@johnmorrisdotca/toranpu";

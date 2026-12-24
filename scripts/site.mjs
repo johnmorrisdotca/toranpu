@@ -52,7 +52,7 @@ const credits = () =>
     {
       en: ["The cards are drawn for Toranpu (MIT) or come from public domain decks. The sounds are Kenney's (CC0)."],
       ja: [
-        "カードの絵は、Toranpu のために描いたもの（MIT）と、パブリックドメインのデッキです。音は Kenney の作品（CC0）です。",
+        "カードの絵は、Toranpu のために描いたもの（MIT）か、パブリックドメインのデッキのものです。音は Kenney の作品（CC0）です。",
       ],
     },
     { href: "https://github.com/johnmorrisdotca/toranpu/blob/main/docs/credits.md" },

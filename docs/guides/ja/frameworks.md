@@ -5,7 +5,7 @@ order: 21
 description: React、Vue、Svelte、Angular で、パッケージの要素を使って手札を表示します。
 ---
 
-`<toranpu-hand>` は通常のカスタム要素なので、どのフレームワークでも表示できます。`element/define` を読み込むと登録されます。React の状態でゲームを遊ぶ方法は、[カードの埋め込み・React](embed-and-react.md) を読んでください。
+`<toranpu-hand>` は普通のカスタム要素なので、どのフレームワークでも表示できます。`element/define` を読み込むと登録されます。React の状態管理を使ってゲームを遊ぶ方法は、[カードの埋め込み・React](embed-and-react.md)をご覧ください。
 
 ## React
 
@@ -24,7 +24,7 @@ export function Hand() {
 }
 ```
 
-いつもどおりに載せます。
+いつもどおりマウントします。
 
 ```tsx
 import { createRoot } from "react-dom/client";
@@ -60,7 +60,7 @@ import Hand from "./Hand.vue";
 createApp(Hand).mount("#app");
 ```
 
-このタグが Vue のコンポーネントではないことを設定します。
+このタグが Vue のコンポーネントではないことを、設定で Vue に伝えます。
 
 ```js no-check
 import vue from "@vitejs/plugin-vue";

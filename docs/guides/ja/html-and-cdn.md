@@ -1,11 +1,11 @@
 ---
-title: 通常の HTML と CDN
+title: HTML と CDN
 section: how-to
 order: 18
 description: jsDelivr か unpkg の script タグ1つで、ページに手札を表示します。
 ---
 
-ビルドは要りません。CDN のモジュールの script 1つで `<toranpu-hand>` 要素が登録され、要素は属性に書いたカードを描きます。
+ビルドは要りません。CDN からモジュールの script タグを1つ読み込むと `<toranpu-hand>` 要素が登録され、属性に書いたカードが描かれます。
 
 ## jsDelivr
 
@@ -52,5 +52,5 @@ description: jsDelivr か unpkg の script タグ1つで、ページに手札を
 ## 注意
 
 - `<script type="module">` を使います。この要素は ES モジュールです。
-- アドレスにはメジャーバージョン（`@2`）を入れます。使い方が変わるリリースは、自分で選んだときだけ入ります。
+- アドレスにはメジャーバージョン（`@2`）を入れます。こうすると、使い方が変わる新しいメジャーバージョンは、番号を自分で変えるまで読み込まれません。
 - カードは `AS KH 10D` のような記号で書きます（`TS` はスペードの10です）。

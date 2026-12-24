@@ -516,9 +516,9 @@ The longer sections are in these guides.
 | [Words, saving and the command line](docs/guides/words-export-and-command-line.md)<br>[表示する言葉、保存、コマンドライン](docs/guides/ja/words-export-and-command-line.md) | The words shown, writing a game out and reading it back, and the command line.<br>表示する言葉、ゲームの書き出しと読み込み、コマンドラインの使い方です。 |
 | [Features and API overview](docs/guides/features-and-api.md)<br>[特長と API の概要](docs/guides/ja/features-and-api.md) | Every feature, what a developer gets, the entry points and the calls to learn first.<br>すべての特長、開発に使えるもの、エントリーポイント、最初に覚える呼び出しです。 |
 | [More examples](docs/guides/more-examples.md)<br>[その他の使用例](docs/guides/ja/more-examples.md) | More short examples to copy, from a single page to a look of your own.<br>最小限のページから見た目の変更まで、コピーして使える短い例です。 |
-| [Plain HTML and CDNs](docs/guides/html-and-cdn.md)<br>[通常の HTML と CDN](docs/guides/ja/html-and-cdn.md) | One script tag from jsDelivr or unpkg.<br>jsDelivr か unpkg の script タグ1つで使います。 |
+| [Plain HTML and CDNs](docs/guides/html-and-cdn.md)<br>[HTML と CDN](docs/guides/ja/html-and-cdn.md) | One script tag from jsDelivr or unpkg.<br>jsDelivr か unpkg の script タグ1つで使います。 |
 | [Vite and webpack](docs/guides/bundlers.md)<br>[Vite と webpack](docs/guides/ja/bundlers.md) | Install it and show a hand in a project with a bundler.<br>インストールして、バンドラーを使うプロジェクトで手札を表示します。 |
-| [Embed in an iframe](docs/guides/embed-in-an-iframe.md)<br>[iframe で埋め込む](docs/guides/ja/embed-in-an-iframe.md) | Put a hand on a page without writing code.<br>コードを書かずに、手札を置きます。 |
+| [Embed in an iframe](docs/guides/embed-in-an-iframe.md)<br>[iframe で埋め込む](docs/guides/ja/embed-in-an-iframe.md) | Put a hand on a page without writing code.<br>コードを書かずに、ページに手札を置きます。 |
 | [React, Vue, Svelte and Angular](docs/guides/frameworks.md)<br>[React、Vue、Svelte、Angular](docs/guides/ja/frameworks.md) | The hand's element in each framework.<br>各フレームワークで手札の要素を使います。 |
 | [TypeScript and Node](docs/guides/typescript-and-node.md)<br>[TypeScript と Node](docs/guides/ja/typescript-and-node.md) | The types, and the rules on a server.<br>型定義と、サーバーでのルールの使い方です。 |
 | [Theming, support and development](docs/guides/support-and-development.md)<br>[テーマ、対応状況、開発](docs/guides/ja/support-and-development.md) | Theming, accessibility, the browsers and runtimes supported, languages, plans and development.<br>テーマの設定、アクセシビリティ、対応ブラウザーと実行環境、対応言語、今後の予定、開発の方法です。 |

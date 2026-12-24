@@ -13,7 +13,7 @@ npm install @johnmorrisdotca/toranpu
 
 ## Vite
 
-ページです。
+HTML のページです。
 
 ```html
 <!doctype html>
@@ -30,7 +30,7 @@ npm install @johnmorrisdotca/toranpu
 </html>
 ```
 
-スクリプトです。Vite は設定なしでこの入口をビルドできます。
+スクリプトです。Vite は設定なしでこのファイルをビルドできます。
 
 ```ts no-check
 import "@johnmorrisdotca/toranpu/element/define";
@@ -47,7 +47,7 @@ document.querySelector("#toranpu")!.append(hand);
 
 ## webpack
 
-入口のファイルです。要素は DOM で作るので、HTML は要りません。
+エントリーファイルです。要素は DOM で作るので、HTML は要りません。
 
 ```js no-check
 import "@johnmorrisdotca/toranpu/element/define";
