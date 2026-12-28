@@ -1,4 +1,4 @@
-// Builds the static demo for GitHub Pages into ./site: the table's page and the API reference,
+// Builds the static demo for GitHub Pages into ./site: the table's page and the builder,
 // each put together from the family's shared header and footer and this package's own body,
 // the two stylesheets, and the compiled library.
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -13,28 +13,16 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 
-import { apiBody } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "toranpu";
 const ALT = "Toranpu: a fanned hand of the package's own playing cards, from a red back to the ace of spades.";
 const icon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='6' width='72' height='88' rx='12' fill='%23fffdf8' stroke='%232f5d4a' stroke-width='8'/%3E%3Cpath d='M50 26 C 66 44, 74 52, 74 62 C 74 74, 58 76, 54 66 L 58 80 L 42 80 L 46 66 C 42 76, 26 74, 26 62 C 26 52, 34 44, 50 26 Z' fill='%231f2320'/%3E%3C/svg%3E`;
-const HEADER = {
-  en: {
-    name: "Toranpu トランプ",
-    what: "Card games",
-    description: "A deck of cards and twelve card games, each with a computer player.",
-  },
-  ja: {
-    name: "トランプ Toranpu",
-    what: "カードゲーム",
-    description: "トランプ1組と、コンピューターと遊べる12種類のカードゲームです。",
-  },
-};
 const BUILDER_HEADER = {
   en: {
     name: "Toranpu トランプ",
@@ -47,58 +35,19 @@ const BUILDER_HEADER = {
     description: "手札、カード、山札を選んで表示を確認し、ページに埋め込むコードをコピーできます。",
   },
 };
-const API_HEADER = {
-  en: {
-    name: "Toranpu トランプ",
-    what: "API reference",
-    description: "Every export of the Toranpu package, with its signature and its documentation.",
-  },
-  ja: {
-    name: "トランプ Toranpu",
-    what: "API リファレンス（英語）",
-    description: "Toranpu パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。",
-  },
-};
-const credits = () =>
-  pageCreditsHtml(
-    {
-      en: ["The cards are drawn for Toranpu (MIT) or come from public domain decks. The sounds are Kenney's (CC0)."],
-      ja: [
-        "カードの絵は、Toranpu のために描いたもの（MIT）か、パブリックドメインのデッキのものです。音は Kenney の作品（CC0）です。",
-      ],
-    },
-    { href: "https://github.com/johnmorrisdotca/toranpu/blob/main/docs/credits.md" },
-  );
-const frame = ({ title, description, links, body, scripts }) => `<!doctype html>
-<html lang="en">
-  <head>
-    ${familyHead({ id, title, description, ogTitle: "Toranpu トランプ — Playing cards, card games and solitaire", ogDescription: "A deck of playing cards and twelve card games, each with a computer player." })}
-    <link rel="icon" href="${icon}" />
-    <link rel="stylesheet" href="family.css" />
-    <link rel="stylesheet" href="toranpu.css" />
-  </head>
-  <body>
-    <main>
-      ${familyHeader({ id, links })}
-      ${pageHeaderHtml(API_HEADER)}
-${body}
-      ${credits()}
-      ${familyFooter({ id })}
-    </main>
-    <script>${FAMILY_SCRIPT}</script>
-    <script type="module" src="kazoku-parts.js"></script>
-    <script type="module" src="page-frame.js"></script>
-    ${scripts}
-  </body>
-</html>
-`;
+const { credits: said } = JSON.parse(readFileSync("docs/site.json", "utf8"));
+const credits = pageCreditsHtml({ en: said.en, ja: said.ja }, { href: said.href });
+const footer = familyFooter({ id, credits: said.en, creditsJa: said.ja, creditsHref: said.href });
+const links = [
+  { href: "docs/index.html", say: "pageDocs" },
+  { href: "api.html", say: "pageApi" },
+];
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 for (const file of readdirSync("demo").filter((name) => /\.(css|js)$/.test(name)))
   cpSync(`demo/${file}`, `site/${file}`);
-// The table, builder and docs share this copy. Keep small text above 4.5:1 against the light page.
-writeFileSync("site/family.css", `${readFileSync(familyCssPath(), "utf8").trimEnd()}\n\n:root { --muted: #61655e; }\n`);
+cpSync(familyCssPath(), "site/family.css");
 // The page another site frames: a hand of cards and nothing else, at embed/?hand=AS+KH+10D.
 mkdirSync("site/embed", { recursive: true });
 cpSync("demo/embed.html", "site/embed/index.html");
@@ -108,8 +57,8 @@ cpSync("dist", "site/dist", { recursive: true });
 // in them is replaced by the text below.
 const filled = (file, parts, frameParts) =>
   readFileSync(`demo/${file}`, "utf8")
-    .replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => parts[key])
-    .replace(/<!--frame:([a-z]+)-->/g, (_match, key) => frameParts[key]);
+    .replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (match, key) => parts[key] ?? match)
+    .replace(/<!--frame:([a-z]+)-->/g, (match, key) => frameParts[key] ?? match);
 const parts = {
   head: familyHead({
     id,
@@ -121,37 +70,22 @@ const parts = {
   }),
   thumbnail: thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT }),
   icon,
-  header: familyHeader({
-    id,
-    links: [
-      { href: "docs/index.html", say: "pageDocs" },
-      { href: "api.html", say: "pageApi" },
-    ],
-  }),
+  header: familyHeader({ id, links }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: `<script>${FAMILY_SCRIPT}</script>
     <script type="module" src="kazoku-parts.js"></script>
     <script type="module" src="page-frame.js"></script>`,
 };
-writeFileSync("site/index.html", filled("index.html", parts, { header: pageHeaderHtml(HEADER), credits: credits() }));
-
-const api = apiBody();
 writeFileSync(
-  "site/api.html",
-  frame({
-    title: "Toranpu トランプ — Playing cards, card games and solitaire",
-    description:
-      "The API reference of the Toranpu card game package: every export of every entry point, with its signature and its documentation, made from the source.",
-    links: [{ href: "./", say: "pageBack" }],
-    body: `      ${api.html}\n      ${familyUnreviewed({ id })}`,
-    scripts: `<script type="module">
-      import { STRINGS } from "./dist/index.js";
-      const words = (lang) => ({ pitch: STRINGS[lang].pageApiIntro, name: STRINGS[lang].pageName, nameLink: STRINGS[lang].pageNameLink, foot: STRINGS[lang].pageFoot, pageBack: STRINGS[lang].pageBack });
-      familyLanguage({ id: "toranpu", words: { en: words("en"), ja: words("ja") } });
-    </script>`,
+  "site/index.html",
+  withFamilyTabs(filled("index.html", parts, {}), {
+    id,
+    own: [{ id: "cards", en: "Cards", ja: "カード" }],
+    api: "api.html",
   }),
 );
+
 // Every card and back as a picture of its own, for an <img> on any page: cards/<design>/<id>.svg and backs/<name>.svg.
 const faces = await import("../dist/card-faces.js");
 const backs = await import("../dist/card-backs.js");
@@ -172,7 +106,7 @@ for (const name of backs.CARD_BACKS) {
   pictures += 1;
 }
 console.log(
-  `site/ is ready (${api.total} exports in api.html, ${pictures} pictures of cards and backs): serve it, or let the Pages workflow publish it.`,
+  `site/ is ready (${pictures} pictures of cards and backs): serve it, or let the Pages workflow publish it.`,
 );
 
 cpSync("demo/embed", "site/embed", { recursive: true });
@@ -189,23 +123,16 @@ const builderParts = {
     title: "Toranpu トランプ — Playing cards, card games and solitaire",
     description: "Arrange cards, preview them and copy the embed code.",
   }),
-  builderHeader: familyHeader({
-    id,
-    links: [
-      { href: "./", say: "toGallery" },
-      { href: "docs/index.html", say: "pageDocs" },
-      { href: "api.html", say: "pageApi" },
-    ],
-  }),
+  builderHeader: familyHeader({ id, links }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: `<script>${FAMILY_SCRIPT}</script>
     <script type="module" src="kazoku-parts.js"></script>
     <script type="module" src="page-frame.js"></script>`,
 };
 writeFileSync(
   "site/builder.html",
-  filled("builder.html", builderParts, { header: pageHeaderHtml(BUILDER_HEADER), credits: credits() }),
+  filled("builder.html", builderParts, { header: pageHeaderHtml(BUILDER_HEADER), credits }),
 );
 
 // Each embed page carries the small credit line.

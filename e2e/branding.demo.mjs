@@ -116,7 +116,7 @@ test("backs of a page's own by attribute: a picture, a logo, colours and words; 
 test("the demo's branding panel shows territory cards, three kinds of back and a card put in as a slot, in both languages", async ({
   page,
 }) => {
-  const errors = await open(page, "");
+  const errors = await open(page, "#brand-panel");
   const row = page.locator('[data-testid="brand-hand"] toranpu-card');
   await expect(row).toHaveCount(7);
   await expect(row.first()).toHaveAttribute("aria-label", "Ridgeway (soldier)");

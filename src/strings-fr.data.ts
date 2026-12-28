@@ -337,7 +337,7 @@ demandé n'a pu être fait (une partie sauvegardée invalide), 2 commande erron�
   pageMessiness: "Désordre",
   pageTablePanel: "Une table complète sur votre page",
   pageTablePanelNote:
-    "N'importe quel jeu, prêt à jouer, dans une seule balise : les places, votre main, les coups possibles, la pioche et la défausse, et des ordinateurs aux autres places. Son tapis suit les échantillons ci-dessus, et ses cartes et son désordre suivent les choix de cette page.",
+    "N'importe quel jeu, prêt à jouer, dans une seule balise : les places, votre main, les coups possibles, la pioche et la défausse, et des ordinateurs aux autres places. Son tapis prend la couleur choisie dans le menu, et ses cartes et son désordre suivent les choix de cette page.",
   pageTableGame: "Jeu",
   pagePileSeed: "Graine de la pile",
   pageDrawCard: "Piocher une carte",

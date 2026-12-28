@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [2.20.1] - 2026-12-28
+
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
+
 ## [2.20.0] - 2026-12-24
 
 ### Added
@@ -619,7 +623,8 @@ as it did, and a game saved by 1.1.0 is read by 1.2.0.
 - A demo where a hand of any game can be played against the computer,
   published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/toranpu/compare/v2.20.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/toranpu/compare/v2.20.1...HEAD
+[2.20.1]: https://github.com/johnmorrisdotca/toranpu/compare/v2.20.0...v2.20.1
 [2.20.0]: https://github.com/johnmorrisdotca/toranpu/compare/v2.19.0...v2.20.0
 [2.18.0]: https://github.com/johnmorrisdotca/toranpu/compare/v2.17.0...v2.18.0
 [2.17.0]: https://github.com/johnmorrisdotca/toranpu/compare/v2.16.0...v2.17.0

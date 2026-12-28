@@ -227,7 +227,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `cardFaceDown` | a card, face down | 伏せたカード |
 | `cardMarked` | {card}, marked | {card}（印つき） |
 | `pageOneCard` | One card on any page | どのページにもカードを1枚 |
-| `pageOneCardNote` | A single card element, with the design and back chosen above. Tap it to turn it over. You can also show a card as an image, from its URL on this site or a data URL. | 上で選んだデザインと裏面のカードを、要素として置けます。タップすると裏返ります。このサイト上のアドレスやデータ URL で、画像としても使えます。 |
+| `pageOneCardNote` | A single card element, with the design and back you chose. Tap it to turn it over. You can also show a card as an image, from its URL on this site or a data URL. | 選んだデザインと裏面のカードを、要素として置けます。タップすると裏返ります。このサイト上のアドレスやデータ URL で、画像としても使えます。 |
 | `pageCardPick` | Card | カード |
 | `pageAsElement` | As an element | 要素として |
 | `pageAsPicture` | As a picture | 画像として |
@@ -279,7 +279,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `pagePilesNote` | A stock and a discard pile. The cards under the top card show as a stack, from neat to very messy. The seed keeps the layout the same, so when you draw a card, only the top changes. | 引くための山札と捨て札です。いちばん上の下にあるカードが重なって見え、きれいにそろった状態からひどく乱れた状態まで選べます。シードが同じなら山はいつも同じ見た目です。1枚引くと、変わるのはいちばん上だけです。 |
 | `pageMessiness` | Messiness | 乱れ具合 |
 | `pageTablePanel` | A whole table on your page | テーブルごとページに |
-| `pageTablePanelNote` | Any of the games, ready to play, in one tag: the seats, your hand, your legal moves, the stock and discard piles, and computers in the other seats. The table colour follows the swatches above, and the cards and messiness follow your choices on this page. | どのゲームもタグ1つで、遊べる状態で置けます。席、手札、選べる手、山札と捨て札、残りの席はコンピューター。テーブルの色は上の見本、カードと乱れ具合は上の選択に従います。 |
+| `pageTablePanelNote` | Any of the games, ready to play, in one tag: the seats, your hand, your legal moves, the stock and discard piles, and computers in the other seats. The table colour is the one chosen in the Menu, and the cards and messiness follow your choices on this page. | どのゲームもタグ1つで、遊べる状態で置けます。席、手札、選べる手、山札と捨て札、残りの席はコンピューター。テーブルの色はメニューで選んだもの、カードと乱れ具合はこのページで選んだものになります。 |
 | `pageTableGame` | Game | ゲーム |
 | `pagePileSeed` | Pile seed | 山のシード |
 | `pageDrawCard` | Draw a card | 1枚引く |

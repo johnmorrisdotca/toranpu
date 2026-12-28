@@ -53,9 +53,10 @@ const section = (subject, target, prepare) => ({
   subject,
   views: ["desk"],
   scale: 1,
-  url: url("hearts", 4),
+  // A panel's address opens the tab that holds it.
+  url: `${url("hearts", 4)}${target.startsWith("#") ? target : ""}`,
   init,
-  ready: STATUS,
+  ready: target.startsWith("#") ? target : STATUS,
   target,
   prepare,
 });

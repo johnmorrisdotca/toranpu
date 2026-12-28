@@ -1028,7 +1028,9 @@ describe("the family's look", () => {
     const site = readFileSync("scripts/site.mjs", "utf8");
     for (const part of ["familyHead(", "familyHeader(", "familyUnreviewed(", "familyFooter(", "FAMILY_SCRIPT"])
       expect(site).toContain(part);
-    expect(site.indexOf('href="family.css"')).toBeLessThan(site.indexOf('href="toranpu.css"'));
+    const page = readFileSync("demo/index.html", "utf8");
+    expect(page.indexOf('href="family.css"')).toBeGreaterThan(0);
+    expect(page.indexOf('href="toranpu.css"')).toBeGreaterThan(page.indexOf('href="family.css"'));
   });
 
   it("the README's theming table gives the stylesheets' own values", () => {

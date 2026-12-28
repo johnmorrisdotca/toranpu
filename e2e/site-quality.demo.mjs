@@ -19,7 +19,22 @@ test.beforeEach(async ({ page, baseURL }) => {
   });
 });
 
-for (const view of pages) {
+const tabs = [
+  { name: "how to play", path: "/?lang=en#how", ready: '[data-testid="rule-name"]' },
+  ...[
+    "designs",
+    "backs",
+    "one-card-panel",
+    "hide-panel",
+    "piles-panel",
+    "table-panel",
+    "deck-panel",
+    "brand-panel",
+  ].map((panel) => ({ name: `cards: ${panel}`, path: `/?lang=en#${panel}`, ready: `#${panel} h2` })),
+  { name: "use it", path: "/?lang=en#embed", ready: "#embed-title" },
+];
+
+for (const view of [...pages, ...tabs]) {
   test(`${view.name} meets the automated WCAG A and AA checks`, async ({ page }) => {
     await page.goto(view.path);
     await expect(page.locator(view.ready)).not.toBeEmpty();
@@ -44,7 +59,9 @@ for (const view of pages) {
     );
     expect(failures).toEqual([]);
   });
+}
 
+for (const view of pages) {
   test(`${view.name} matches its screenshot`, async ({ page }, { project }) => {
     test.skip(
       project.name !== "chromium-desk" || process.platform !== "linux" || process.arch !== "arm64",

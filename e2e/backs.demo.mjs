@@ -9,7 +9,7 @@ import { at, open, sound, speak, tap } from "./demo.mjs";
 const shown = (page) => page.locator(`${at("back-show")} svg`).evaluate((svg) => svg.outerHTML);
 
 test("every back is SVG a browser reads without complaint", async ({ page }) => {
-  await open(page, "?seed=1");
+  await open(page, "?seed=1#backs");
   const read = await page.evaluate(
     (all) =>
       all.map((svg) => {
@@ -27,7 +27,7 @@ test("every back is SVG a browser reads without complaint", async ({ page }) => 
 test("choose a back, colour it and write in its middle: the drawing, the code and the address follow", async ({
   page,
 }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#backs");
   await expect(page.locator(`${at("back-picks")} button`)).toHaveCount(3);
   await expect(page.locator(at("back-classic-red"))).toHaveAttribute("aria-pressed", "true");
   expect(await shown(page)).toContain("var(--toranpu-back,#b3262d)");
@@ -57,14 +57,14 @@ test("choose a back, colour it and write in its middle: the drawing, the code an
   expect(new URL(page.url()).search).not.toContain("mark=");
 
   // A link carries the look.
-  await page.goto("http://toranpu.test/?back=ink-dots&mark=%E4%B8%80%E3%81%A4");
+  await page.goto("http://toranpu.test/?back=ink-dots&mark=%E4%B8%80%E3%81%A4#backs");
   await expect(page.locator(at("back-ink-dots"))).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(`${at("back-show")} text`)).toHaveText("一つ");
   await sound(page, errors);
 });
 
 test("the backs' words in Japanese", async ({ page }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#backs");
   await speak(page, "ja");
   await expect(page.locator(`${at("back-ink-dots")} span`)).toHaveText(STRINGS.ja.pageBackInkDots);
   await expect(page.locator("#backs-title")).toHaveText(STRINGS.ja.pageBacks);

@@ -33,6 +33,7 @@ import { wire as wireHands } from "./hands.js";
 import { look, lookQuery, onLook, wear } from "./look.js";
 import { wire as wireOneCard } from "./onecard.js";
 import { wire as wirePiles } from "./piles.js";
+import { RULES as SHORT_RULES } from "./rules.js";
 import { dealt, moved, table as soundTable, wire as wireSound } from "./sound.js";
 import { wire as wireTable } from "./table.js";
 
@@ -51,6 +52,7 @@ const ANCHORS = {
   president: "president",
   ginRummy: "gin-rummy",
   war: "war",
+  stackUp: "stack-up",
 };
 const SEED_MOST = 2147483647;
 
@@ -61,7 +63,24 @@ const PAGE = {
     pitch: "Pick a card game and play a hand against the computer.",
     pageEmbed: "Put it in your page",
     pageEmbedNote:
-      "Write a hand in the card codes and take the code for your page: a script tag, your own code, or an iframe. It uses the design and back chosen above.",
+      "Write a hand in the card codes and take the code for your page: a script tag, your own code, or an iframe. It uses the design and back chosen under Cards.",
+    pageBuilder: "Build an embed",
+    panelsLabel: "What to show",
+    panelDesigns: "Designs",
+    panelBacks: "Backs",
+    panelOneCard: "One card",
+    panelHand: "A hand",
+    panelClosed: "Closed hand",
+    panelPiles: "Piles",
+    panelTable: "Table",
+    panelDeck: "The deck",
+    panelSounds: "Sounds",
+    panelOwn: "Your own cards",
+    ruleAim: "Aim",
+    ruleTurn: "On your turn",
+    ruleKnow: "Good to know",
+    ruleEnd: "Score and end",
+    ruleFull: "The full rules",
     embedShow: "Show",
     embedFaceDown: "Face down",
     embedFlip: "Tap to turn over",
@@ -71,7 +90,24 @@ const PAGE = {
     pitch: "カードゲームを選んで、コンピューターと勝負してみましょう。",
     pageEmbed: "自分のページに入れる",
     pageEmbedNote:
-      "カードの記号で手札を入力すると、ページに入れるコードをコピーできます。script タグ、自分のコード、iframe から選べます。デザインと裏面は、上で選んだものを使います。",
+      "カードの記号で手札を入力すると、ページに入れるコードをコピーできます。script タグ、自分のコード、iframe から選べます。デザインと裏面は、「カード」で選んだものを使います。",
+    pageBuilder: "埋め込みコードの作成",
+    panelsLabel: "表示するもの",
+    panelDesigns: "デザイン",
+    panelBacks: "裏面",
+    panelOneCard: "1枚のカード",
+    panelHand: "手札",
+    panelClosed: "閉じた手札",
+    panelPiles: "山",
+    panelTable: "テーブル",
+    panelDeck: "1組のカード",
+    panelSounds: "音",
+    panelOwn: "独自のカード",
+    ruleAim: "目的",
+    ruleTurn: "自分の番にすること",
+    ruleKnow: "知っておくこと",
+    ruleEnd: "点数と終わり方",
+    ruleFull: "くわしいルール（英語）",
     embedShow: "表示",
     embedFaceDown: "裏向き",
     embedFlip: "タップで裏返す",
@@ -108,6 +144,8 @@ const [hashKind, hashCount, hashSeed] = location.hash.slice(1).split("/");
 const inAddress = (kind) => kind.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 const fromAddress = (text) => CARD_GAME_LIST.find((one) => inAddress(one) === text) ?? null;
 let kind = fromAddress(asked.get("game")) ?? fromAddress(hashKind) ?? "hearts";
+/** The game whose rules are read under How to play: the one on the table, until another is chosen there. */
+let read = kind;
 let game = null;
 let picked = [];
 let timer = null;
@@ -461,6 +499,30 @@ function drawChooser() {
   $("rules-link").href = `${RULES}#${ANCHORS[kind]}`;
 }
 
+/** How to play: the chosen game's rules in short, and the way to the full ones. */
+function drawRules() {
+  $("rule-games").replaceChildren(
+    ...CARD_GAME_LIST.map((one) => {
+      const button = el("button", gameName(one, language.lang), {
+        type: "button",
+        class: "fam-button",
+        "aria-pressed": String(one === read),
+        "data-testid": `rules-${one}`,
+      });
+      button.addEventListener("click", () => {
+        read = one;
+        drawRules();
+        $("rule-games").querySelector('[aria-pressed="true"]').focus();
+      });
+      return button;
+    }),
+  );
+  $("rule-name").textContent = gameName(read, language.lang);
+  for (const said of document.querySelectorAll("[data-rule]"))
+    said.textContent = SHORT_RULES[language.lang][read][said.dataset.rule];
+  $("rule-full").href = `${RULES}#${ANCHORS[read]}`;
+}
+
 function drawDeck() {
   const cards = shuffledDeck(deck.seed).map(cardId);
   deck.each = Math.min(deck.each, Math.floor(52 / deck.hands));
@@ -514,10 +576,10 @@ function drawDeck() {
 }
 
 function drawAll() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
   drawChooser();
+  drawRules();
   drawTable();
   drawLog();
   drawKeep();
@@ -534,7 +596,9 @@ function writeAddress() {
   query.set("seed", String(game.seed));
   if (deck.seed !== 42) query.set("deck", String(deck.seed));
   lookQuery(query);
-  history.replaceState(null, "", `?${query}`);
+  // The tab or panel being read stays in the address; an older link's game after the hash does not.
+  const at = document.getElementById(location.hash.slice(1)) === null ? "" : location.hash;
+  history.replaceState(null, "", `?${query}${at}`);
 }
 
 /** A new game: the kind given (or the one on the table), the players chosen, and the seed typed or a new one. */
@@ -546,12 +610,33 @@ function deal(next = kind, { count, seed } = {}) {
     table.defaultPlayers;
   const players = NAMES.slice(0, chosen);
   kind = next;
+  read = next;
   game = newGame(kind, { players, seed: seed ?? randomSeed(), computers: players.map((_, seat) => seat > 0) });
   picked = [];
   log = [];
   drawAll();
   dealt(game);
 }
+
+/** Cards: one panel at a time, chosen by its button or by an address inside it. */
+function showPanel(name) {
+  for (const button of document.querySelectorAll("[data-panel]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.panel === name));
+    $(button.dataset.panel).hidden = button.dataset.panel !== name;
+  }
+}
+const panelAsked = () => {
+  const asked = document.getElementById(location.hash.slice(1))?.closest(".under.one > section");
+  if (asked) showPanel(asked.id);
+};
+for (const button of document.querySelectorAll("[data-panel]"))
+  button.addEventListener("click", () => {
+    showPanel(button.dataset.panel);
+    history.replaceState(null, "", `${location.search}#${button.dataset.panel}`);
+  });
+showPanel("designs");
+panelAsked();
+window.addEventListener("hashchange", panelAsked);
 
 $("deal").addEventListener("click", () => deal());
 wireSound((key) => t()[key]);
@@ -592,13 +677,14 @@ $("copy").addEventListener("click", async () => {
   $("copy").textContent = said;
   setTimeout(() => ($("copy").textContent = t().pageCopy), 1500);
 });
-const read = () => {
+const readBack = () => {
   const back = fromJSON($("paste").value);
   $("read-error").textContent = back === null ? t().pageReadBad : "";
   $("paste").setAttribute("aria-invalid", String(back === null));
   if (back === null) return;
   clearTimeout(timer);
   kind = back.kind;
+  read = kind;
   game = back.game;
   picked = [];
   // The moves read back are shown as the table saw them: a computer's hidden cards stay hidden.
@@ -613,8 +699,8 @@ const read = () => {
   $("paste").value = "";
   drawAll();
 };
-$("read").addEventListener("click", read);
-$("paste").addEventListener("keydown", (event) => event.key === "Enter" && read());
+$("read").addEventListener("click", readBack);
+$("paste").addEventListener("keydown", (event) => event.key === "Enter" && readBack());
 $("shuffle").addEventListener("click", () => {
   deck.seed = randomSeed();
   drawAll();

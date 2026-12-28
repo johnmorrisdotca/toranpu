@@ -2,7 +2,7 @@
 // look chosen on the page, with the tag that puts the same table elsewhere.
 import { expect, test } from "@playwright/test";
 
-import { at, inMenu, open, sound } from "./demo.mjs";
+import { at, inMenu, open, show, sound } from "./demo.mjs";
 
 const table = (page) => page.locator(at("table-demo"));
 const inside = (page, id) => table(page).locator(`[data-testid="${id}"]`);
@@ -10,7 +10,7 @@ const inside = (page, id) => table(page).locator(`[data-testid="${id}"]`);
 test("a game of Crazy Eights, played: a card picked and laid, or one drawn, and the computers answer", async ({
   page,
 }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#table-panel");
   await expect(table(page)).toHaveAttribute("data-game", "crazyEights");
   await expect(inside(page, "table-seat")).toHaveCount(3);
   await expect(inside(page, "table-stock")).toHaveAttribute("face-down", "");
@@ -29,7 +29,7 @@ test("a game of Crazy Eights, played: a card picked and laid, or one drawn, and 
 });
 
 test("another game and table chosen: the table deals it, and the tag says so", async ({ page }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#table-panel");
   await page.locator(at("table-game")).selectOption("hearts");
   await expect(table(page)).toHaveAttribute("data-game", "hearts");
   await expect(inside(page, "table-seat")).toHaveCount(4);
@@ -42,13 +42,14 @@ test("another game and table chosen: the table deals it, and the tag says so", a
 });
 
 test("the table wears the cloth of the header's patches, and its piles the messiness of the page", async ({ page }) => {
-  const errors = await open(page, "?seed=1&cloth=red");
+  const errors = await open(page, "?seed=1&cloth=red#table-panel");
   await expect(table(page)).toHaveAttribute("cloth", "red");
   const felt = table(page).locator(".felt");
   expect(await felt.evaluate((element) => getComputedStyle(element).getPropertyValue("--felt").trim())).toBe("#a3342e");
   await inMenu(page, '[data-cloth="wood"]');
   await expect(table(page)).toHaveAttribute("cloth", "wood");
   await expect(page.locator(at("table-code"))).toContainText('cloth="wood"');
+  await show(page, page.locator(at("messiness")));
   await page.locator(at("messiness")).fill("1");
   await expect(inside(page, "table-stock")).toHaveAttribute("messiness", "1");
   await inMenu(page, '[data-cloth="green"]');
@@ -59,7 +60,7 @@ test("the table wears the cloth of the header's patches, and its piles the messi
 test("War on the table element: two piles face down, the turn the game is at, and a button that turns the cards over", async ({
   page,
 }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#table-panel");
   await page.locator(at("table-game")).selectOption("war");
   await expect(table(page)).toHaveAttribute("data-game", "war");
   await expect(inside(page, "table-seat")).toHaveCount(2);
