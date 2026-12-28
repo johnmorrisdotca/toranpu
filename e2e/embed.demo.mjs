@@ -95,7 +95,7 @@ test("framed by another site, the page tells it its height and each change", asy
 test("Put it in your page: the hand typed and the choices reach the code, the picture and the embed page", async ({
   page,
 }) => {
-  const errors = await open(page, "?seed=1&back=classic-blue");
+  const errors = await open(page, "?seed=1&back=classic-blue#embed");
   const panel = page.locator(at("embed-code"));
   const code = panel.locator('[part="code"]');
   await panel.scrollIntoViewIfNeeded();
@@ -139,7 +139,7 @@ test("Put it in your page: the hand typed and the choices reach the code, the pi
 
 test("the page and its embed page carry a credit line", async ({ page }) => {
   await open(page, "?seed=1");
-  await expect(page.locator("kazoku-page-credits")).toContainText("drawn for Toranpu");
+  await expect(page.locator("footer")).toContainText("drawn for Toranpu");
   await page.goto("http://toranpu.test/embed/?hand=AS+KH&lang=en");
   await expect(page.locator("kazoku-page-credits")).toContainText("Cards from the Toranpu package");
 });

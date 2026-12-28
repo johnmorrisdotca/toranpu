@@ -1,10 +1,10 @@
-// The API reference (made by scripts/api.mjs, published as api.html) checked against the source it is made from.
+// The API reference (read by scripts/api.mjs) checked against the source it is made from.
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { apiBody, apiOf } from "../scripts/api.mjs";
+import { apiOf } from "../scripts/api.mjs";
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const entries = Object.entries(pkg.exports).filter(([key, entry]) => !key.includes("*") && String(entry.default).startsWith("./dist/"));
@@ -30,12 +30,6 @@ describe("the API reference", () => {
       expect(["function", "type", "const", "namespace"], `${entry.entry} ${one.name}`).toContain(one.kind);
       expect(one.signature.length, `${entry.entry} ${one.name}`).toBeGreaterThan(0);
     }
-  });
-
-  it("is one page with a heading for each export, which is what api.html serves", () => {
-    const { total, html } = apiBody(api);
-    expect(total).toBe(api.reduce((sum, entry) => sum + entry.exports.length, 0));
-    expect((html.match(/<article /g) ?? []).length).toBe(total);
   });
 
   it("is linked from the README", () => {

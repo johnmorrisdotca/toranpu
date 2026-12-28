@@ -24,7 +24,7 @@ const read = (page, id) =>
 test("the stock lies face down and the discard face up, each laid out from its seed as messy as asked", async ({
   page,
 }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#piles-panel");
   const deck = shuffledDeck(7).map(cardId);
   let stock = await read(page, "stock-demo");
   let discard = await read(page, "discard-demo");
@@ -72,7 +72,7 @@ test("the stock lies face down and the discard face up, each laid out from its s
 test("a pile is one box whatever its messiness: squared up or scattered, the piles and the table round them keep their size", async ({
   page,
 }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#piles-panel");
   const box = (selector) =>
     page.locator(selector).evaluate((element) => {
       const r = element.getBoundingClientRect();
@@ -99,7 +99,7 @@ test("a pile is one box whatever its messiness: squared up or scattered, the pil
 });
 
 test("a pile keeps its size as cards come and go, and says so in Japanese", async ({ page }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#piles-panel");
   const width = (await read(page, "discard-demo")).width;
   for (let draws = 0; draws < 4; draws++) await tap(page, at("draw-card"));
   expect((await read(page, "discard-demo")).width).toBe(width);
@@ -120,7 +120,7 @@ test("the table's stock and discard are piles too, in the look chosen", async ({
 });
 
 test("the deck's rest lies beside its seats, face down and a little untidy, as many as are left", async ({ page }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#deck-panel");
   const rest = page.locator(at("deck-stock"));
   await expect(rest).toHaveAttribute("count", "32");
   await expect(rest).toHaveAttribute("face-down", "");

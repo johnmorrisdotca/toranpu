@@ -25,7 +25,7 @@ Every colour and size in both is a CSS custom property on `:root`:
 | `--font`, `--mono` | the system fonts: proportional and monospace | | |
 | `--card`, `--card-ink`, `--card-red` | a card's face, its black suits and its red | `#fffdf8`, `#1b1b1b`, `#c2272d` | the same |
 | `--card-w`, `--card-h` | a card's size (46px by 68px on a phone) | `58px`, `84px` | |
-| `--intro-room`, `--intro-room-wide` | space reserved for the header text, so that changing the language does not move the page | `8rem`, `5.25rem` | |
+| `--intro-room`, `--intro-room-wide` | space reserved for the header text, so that changing the language does not move the page | `15rem`, `9.5rem` | |
 
 The page follows the device's light or dark setting. To force one, set
 `data-theme="light"` or `"dark"` on `<html>`. To restyle a copy of the table, set

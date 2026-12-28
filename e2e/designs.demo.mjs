@@ -15,7 +15,7 @@ const spread = (page) =>
   }));
 
 test("every face of every design is SVG a browser reads without complaint", async ({ page }) => {
-  await open(page, "?seed=1");
+  await open(page, "?seed=1#designs");
   const all = [...FULL_DECK, ...JOKERS].flatMap((card) => [
     cardFaceSvg(card),
     cardFaceSvg(card, { design: "four-colour" }),
@@ -36,7 +36,7 @@ test("choose a design: the spread and its code follow, and the English pattern i
 }) => {
   const fetched = [];
   page.on("request", (request) => fetched.push(new URL(request.url()).pathname));
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#designs");
   await expect(page.locator(at("design-plain"))).toHaveAttribute("aria-pressed", "true");
   let s = await spread(page);
   expect(s).toMatchObject({
@@ -71,7 +71,7 @@ test("choose a design: the spread and its code follow, and the English pattern i
 });
 
 test("in Japanese the cards are named in Japanese, and the jokers say ジョーカー", async ({ page }) => {
-  const errors = await open(page, "?seed=1&design=english");
+  const errors = await open(page, "?seed=1&design=english#designs");
   await expect(page.locator(at("design-spread"))).toHaveAttribute("data-design", "english");
   await speak(page, "ja");
   await expect(page.locator(`${at("design-spread")} [data-card="KS"] svg`)).toHaveAttribute(
@@ -92,7 +92,7 @@ test("the realistic design: chosen by a press or by the address, Knoll's cards w
 }) => {
   const fetched = [];
   page.on("request", (request) => fetched.push(new URL(request.url()).pathname));
-  const errors = await open(page, "?seed=1&design=realistic");
+  const errors = await open(page, "?seed=1&design=realistic#designs");
   await expect(page.locator(at("design-realistic"))).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(at("design-spread"))).toHaveAttribute("data-design", "realistic");
   expect(fetched.some((path) => path.endsWith("designs/realistic.js"))).toBe(true);

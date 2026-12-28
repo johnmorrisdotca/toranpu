@@ -9,6 +9,11 @@
     "ja": "「トランプ」は、日本語で playing cards を指す言葉です。"
   },
   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='6' width='72' height='88' rx='12' fill='%23fffdf8' stroke='%232f5d4a' stroke-width='8'/%3E%3Cpath d='M50 26 C 66 44, 74 52, 74 62 C 74 74, 58 76, 54 66 L 58 80 L 42 80 L 46 66 C 42 76, 26 74, 26 62 C 26 52, 34 44, 50 26 Z' fill='%231f2320'/%3E%3C/svg%3E",
+  "credits": {
+    "en": "The cards are drawn for Toranpu (MIT) or come from public domain decks. The sounds are Kenney's (CC0).",
+    "ja": "カードの絵は、Toranpu のために描いたもの（MIT）か、パブリックドメインのデッキのものです。音は Kenney の作品（CC0）です。",
+    "href": "https://github.com/johnmorrisdotca/toranpu/blob/main/docs/credits.md"
+  },
   "entries": {
     ".": {
       "en": "Games and state",

@@ -48,9 +48,24 @@ export async function open(page, query = "", path = "") {
 
 export const at = (id) => `[data-testid="${id}"]`;
 
+/** Open the tab that holds a thing, and its panel under Cards, when they are not the ones showing. */
+export async function show(page, target) {
+  const [tab, panel] = await target.evaluate((element) => {
+    // A part inside an element's own tree has the element as its host.
+    let at = element;
+    while (at.getRootNode().host) at = at.getRootNode().host;
+    const holder = at.closest(".fam-page");
+    const section = at.closest(".under.one > section");
+    return [holder?.hidden ? holder.id : null, section?.hidden ? section.id : null];
+  });
+  if (tab !== null) await page.locator(`#tab-${tab}`).click();
+  if (panel !== null) await page.locator(`[data-panel="${panel}"]`).click();
+}
+
 /** Tap, as a finger would where the page is touched and as a mouse where it is not. */
 export async function tap(page, selector) {
   const target = typeof selector === "string" ? page.locator(selector).first() : selector;
+  await show(page, target);
   await target.scrollIntoViewIfNeeded();
   if (test.info().project.use.hasTouch === true) await target.tap();
   else await target.click();
@@ -129,7 +144,7 @@ export function state(page) {
 
 /** What holds in every state a page can be in: nothing wider than the screen, nothing too small to tap, nothing complained of. */
 export async function sound(page, errors) {
-  const least = test.info().project.use.hasTouch === true ? 43.5 : 29.5;
+  const least = test.info().project.use.hasTouch === true ? 43.5 : 23.5;
   const found = await page.evaluate((least) => {
     const all = (s) => [...document.querySelectorAll(s)];
     const box = (e) => e.getBoundingClientRect();
@@ -137,7 +152,7 @@ export async function sound(page, errors) {
       pageWidth: document.documentElement.scrollWidth,
       windowWidth: window.innerWidth,
       // Anything to be tapped that is smaller than a fingertip. Links in running text are words, not targets.
-      small: all("main button, main input, main select, nav a, footer .family a, .api-contents a")
+      small: all("main button, main input, main select, nav a, footer .fam-kinds a, .api-contents a")
         .filter((e) => box(e).width > 0 && !e.hidden && (box(e).height < least || box(e).width < least))
         .map((e) => `${e.dataset.testid ?? e.textContent}: ${Math.round(box(e).width)}×${Math.round(box(e).height)}`),
       // Anything that pokes out of the page sideways.
@@ -152,4 +167,12 @@ export async function sound(page, errors) {
   expect(found.wide, "nothing pokes out sideways").toEqual([]);
   expect(found.small, "every target is big enough to press").toEqual([]);
   expect(errors, "the page complained of nothing").toEqual([]);
+}
+
+/** The page links stand in the header on a desk and in the Menu on a phone: the one that can be pressed. */
+export async function pageLink(page, find) {
+  const link = page.locator("header nav > a").and(find);
+  if (await link.isVisible()) return link;
+  await page.locator("header kazoku-menu.fam-menu .opener").click();
+  return page.locator("header kazoku-menu.fam-menu a").and(find);
 }

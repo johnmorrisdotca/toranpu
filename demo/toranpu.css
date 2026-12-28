@@ -1,7 +1,7 @@
 /* Toranpu's own: the card table, the cards, the deck and the API reference. Everything shared is in family.css, loaded before this. */
+/* 15rem holds the header words of both languages on a phone, so switching moves nothing. */
 :root {
-  --intro-room: 8rem;
-  --intro-room-wide: 5.25rem;
+  --intro-room: 15rem;
   --card: #fffdf8;
   --card-ink: #1b1b1b;
   --card-red: #c2272d;
@@ -34,20 +34,6 @@ body {
     --card-w: 46px;
     --card-h: 68px;
   }
-}
-
-/* On a narrow window the links take a row of their own in both languages, whichever sentence is longer. */
-@media (max-width: 999px) {
-  header .intro {
-    flex-basis: 100%;
-  }
-}
-kazoku-page-header {
-  margin-bottom: 12px;
-}
-kazoku-page-credits {
-  display: block;
-  margin-top: 24px;
 }
 
 /* Choosing a game. */
@@ -289,11 +275,11 @@ button.card[aria-pressed="true"] {
   .under {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .under .wide {
-    grid-column: 1 / -1;
+  .under.one {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
-.under section {
+.under section:not([hidden]) {
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: var(--surface);
@@ -505,7 +491,20 @@ input[type="range"] {
   font-size: 0.8rem;
 }
 
+/* How to play. */
+.rule-name {
+  margin: 16px 0 0;
+  font-size: 1.2rem;
+}
 /* Embedding a hand. */
+.embed-own {
+  display: grid;
+  gap: 12px;
+}
+.embed-own > * {
+  min-width: 0;
+  margin-block: 0;
+}
 /* "Put it in your page": the panel's choices. */
 .embed-options {
   display: grid;
@@ -562,85 +561,6 @@ input[type="range"] {
   font-size: 0.8rem;
 }
 
-/* The API reference. */
-.api-contents ul {
-  list-style: none;
-  margin: 8px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
-  gap: 0 12px;
-  font-size: 0.9rem;
-}
-.api-contents li a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  overflow-wrap: anywhere;
-}
-.api-contents p {
-  margin: 0 0 4px;
-}
-.api-entry {
-  margin-top: 28px;
-  min-width: 0;
-}
-.api-entry h2 {
-  font-size: 1.15rem;
-  margin: 0 0 6px;
-  overflow-wrap: anywhere;
-}
-.api-names {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 12px;
-  margin: 0 0 12px;
-  font-size: 0.85rem;
-}
-.api-names a {
-  font-family: var(--mono);
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-}
-.api-entry article {
-  border-top: 1px solid var(--rule);
-  padding: 12px 0;
-  display: grid;
-  gap: 8px;
-  min-width: 0;
-}
-.api-entry article > * {
-  min-width: 0;
-  max-width: 100%;
-}
-.api-entry h3 {
-  margin: 0;
-  font-size: 1rem;
-  font-family: var(--mono);
-  overflow-wrap: anywhere;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-.api-entry h3 .fam-badge {
-  font-family: var(--font);
-  font-weight: 600;
-}
-.api-entry p {
-  margin: 0;
-  line-height: 1.5;
-  max-width: 72ch;
-  overflow-wrap: anywhere;
-}
-.api-entry p.api-names {
-  max-width: none;
-}
-.api-entry pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
 .deck-rest {
   display: flex;
   align-items: center;

@@ -227,7 +227,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `cardFaceDown` | a card, face down | une carte, face cachée |
 | `cardMarked` | {card}, marked | {card}, avec une marque |
 | `pageOneCard` | One card on any page | Une carte sur n'importe quelle page |
-| `pageOneCardNote` | A single card element, with the design and back chosen above. Tap it to turn it over. You can also show a card as an image, from its URL on this site or a data URL. | Une carte sous forme d'élément, dans le modèle et le dos choisis plus haut : touchez-la pour la retourner. Ou sous forme d'image, par son adresse sur ce site ou en URL de données. |
+| `pageOneCardNote` | A single card element, with the design and back you chose. Tap it to turn it over. You can also show a card as an image, from its URL on this site or a data URL. | Une carte sous forme d'élément, dans le modèle et le dos choisis plus haut : touchez-la pour la retourner. Ou sous forme d'image, par son adresse sur ce site ou en URL de données. |
 | `pageCardPick` | Card | Carte |
 | `pageAsElement` | As an element | En élément |
 | `pageAsPicture` | As a picture | En image |
@@ -279,7 +279,7 @@ a game; `cli` is the command line; `page` is the demo.
 | `pagePilesNote` | A stock and a discard pile. The cards under the top card show as a stack, from neat to very messy. The seed keeps the layout the same, so when you draw a card, only the top changes. | Une pioche et une défausse, les cartes sous celle du dessus formant une pile, de bien rangée à très désordonnée. La graine conserve la disposition : quand vous piochez une carte, seul le dessus change. |
 | `pageMessiness` | Messiness | Désordre |
 | `pageTablePanel` | A whole table on your page | Une table complète sur votre page |
-| `pageTablePanelNote` | Any of the games, ready to play, in one tag: the seats, your hand, your legal moves, the stock and discard piles, and computers in the other seats. The table colour follows the swatches above, and the cards and messiness follow your choices on this page. | N'importe quel jeu, prêt à jouer, dans une seule balise : les places, votre main, les coups possibles, la pioche et la défausse, et des ordinateurs aux autres places. Son tapis suit les échantillons ci-dessus, et ses cartes et son désordre suivent les choix de cette page. |
+| `pageTablePanelNote` | Any of the games, ready to play, in one tag: the seats, your hand, your legal moves, the stock and discard piles, and computers in the other seats. The table colour is the one chosen in the Menu, and the cards and messiness follow your choices on this page. | N'importe quel jeu, prêt à jouer, dans une seule balise : les places, votre main, les coups possibles, la pioche et la défausse, et des ordinateurs aux autres places. Son tapis prend la couleur choisie dans le menu, et ses cartes et son désordre suivent les choix de cette page. |
 | `pageTableGame` | Game | Jeu |
 | `pagePileSeed` | Pile seed | Graine de la pile |
 | `pageDrawCard` | Draw a card | Piocher une carte |

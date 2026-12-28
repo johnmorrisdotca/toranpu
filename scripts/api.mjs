@@ -1,6 +1,6 @@
 // The API reference, made from the source: every export of every entry point in package.json,
 // with its signature and its doc comment, read with the TypeScript compiler the package is
-// built with. `apiOf()` is the data; `apiPage()` is the page the demo site serves as api.html.
+// built with. `apiOf()` is the data.
 // A dev-only tool: the package itself depends on nothing.
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -58,38 +58,4 @@ export function apiOf() {
     exports.sort((a, b) => a.name.localeCompare(b.name, "en"));
     return { entry: key, name, exports };
   });
-}
-
-const escape = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-/** A doc comment as HTML: paragraphs, and `code` in backticks. Nothing else is read as markup. */
-const prose = (doc) =>
-  doc
-    .replace(/```\w*\n([\s\S]*?)```/g, (whole, code) => `\u0000${Buffer.from(code).toString("base64")}\u0000`)
-    .split(/\n\s*\n/)
-    .map((paragraph) => (paragraph.startsWith("\u0000") ? `<pre>${escape(Buffer.from(paragraph.replaceAll("\u0000", ""), "base64").toString()).trimEnd()}</pre>` : `<p>${escape(paragraph.replace(/\n/g, " ")).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`))
-    .join("\n");
-const anchor = (entry, name) => `${entry === "." ? "main" : entry.slice(2)}-${name}`;
-
-/** The reference as one page, between the family's header and footer. `frame` wraps the body in the page. */
-export function apiBody(api = apiOf()) {
-  const total = api.reduce((sum, entry) => sum + entry.exports.length, 0);
-  const contents = api.map((entry) => `<li><a href="#${anchor(entry.entry, "")}"><code>${escape(entry.name)}</code></a> <span class="fam-muted">${entry.exports.length}</span></li>`).join("\n");
-  const sections = api
-    .map(
-      (entry) => `<section class="api-entry" id="${anchor(entry.entry, "")}">
-        <h2><code>${escape(entry.name)}</code></h2>
-        <p class="api-names">${entry.exports.map((one) => `<a href="#${anchor(entry.entry, one.name)}">${escape(one.name)}</a>`).join(" ")}</p>
-        ${entry.exports
-          .map(
-            (one) => `<article id="${anchor(entry.entry, one.name)}" data-kind="${one.kind}">
-          <h3><span class="fam-badge">${one.kind}</span> ${escape(one.name)}</h3>
-          <pre>${escape(one.signature)}</pre>
-          ${one.doc === "" ? "" : prose(one.doc)}
-        </article>`,
-          )
-          .join("\n")}
-      </section>`,
-    )
-    .join("\n");
-  return { total, html: `<section class="api-contents"><p class="fam-fine">${pkg.name} ${pkg.version} · ${api.length} entry points · ${total} exports</p><ul>${contents}</ul></section>\n${sections}` };
 }

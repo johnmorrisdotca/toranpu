@@ -14,7 +14,6 @@ const words = {
     name: "Toranpu is the Japanese word for playing cards.",
     nameLink: "About the name",
     foot: "The setup is in the link. No game or personal data is stored.",
-    toGallery: "The card table",
     makerHand: "A hand",
     makerCard: "One card",
     makerPile: "A pile",
@@ -32,7 +31,6 @@ const words = {
     name: "「トランプ」は、日本語でplaying cardsを指す言葉です。",
     nameLink: "名前について",
     foot: "設定はリンクに入ります。ゲームや個人情報は保存しません。",
-    toGallery: "カードテーブル",
     makerHand: "手札",
     makerCard: "カード1枚",
     makerPile: "カードの山",
@@ -373,8 +371,7 @@ mounted = builder.mount({
 });
 
 function docsLink() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
 }
 docsLink();

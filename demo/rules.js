@@ -1,0 +1,151 @@
+// How to play, in short: each game's rules as Toranpu plays them, taken from docs/games.md, which has them in full.
+export const RULES = {
+  en: {
+    hearts: {
+      aim: "Three or four players, each alone. Take as few points as you can: each heart is one and the queen of spades is thirteen.",
+      turn: "Pass three cards, then the two of clubs leads. Follow suit if you can. The highest card of the suit led takes the trick and leads the next.",
+      know: "There are no trumps. Hearts cannot be led until one has been played. Take all twenty-six points and everyone else scores them instead.",
+      end: "The game ends when a score reaches 50 or 100, whichever you chose. The lowest score wins.",
+    },
+    spades: {
+      aim: "Four players in two partnerships. Together, take at least as many tricks as you bid.",
+      turn: "Each player bids once, from nil to thirteen. Then follow suit if you can. The highest spade takes the trick, or else the highest card of the suit led.",
+      know: "Spades cannot be led until one has been played. Every tenth trick over your bid costs a hundred points.",
+      end: "A bid made scores ten a trick and one for each extra. A bid missed loses ten a trick. The first partnership to 200, 300 or 500 wins.",
+    },
+    euchre: {
+      aim: "Four players in two partnerships, five cards each, from a pack of nines to aces. The side that names trumps must take three tricks.",
+      turn: "Order up the turned card to make its suit trumps, or pass. Then follow suit if you can. The highest trump takes the trick.",
+      know: "The jack of trumps is the highest card, and the other jack of its colour is next. If everyone passes the turned card, each may name another suit, and the dealer must if nobody has.",
+      end: "Three or four tricks score one, and all five score two. Fall short and the other side scores two. The first side to 5 or 10 wins.",
+    },
+    cribbage: {
+      aim: "Two players, six cards each. Score points while you play your cards, and again when the hands are counted.",
+      turn: "Put two cards in the dealer's crib. Then play cards in turn, adding up their values, without passing thirty-one.",
+      know: "Fifteens and pairs score two, and a run scores a point a card. The dealer also counts the crib.",
+      end: "The first to 61 or 121 wins at once, even in the middle of a hand.",
+    },
+    ohHell: {
+      aim: "Three or four players, each alone. Take exactly the number of tricks you bid.",
+      turn: "Bid when it is your turn. Then follow suit if you can. The highest trump takes the trick, or else the highest card of the suit led.",
+      know: "The deals grow from one card to seven, and back down in the long game. The dealer bids last and cannot make the bids add up to the number of tricks.",
+      end: "An exact bid scores ten plus the bid, and any other result scores nothing. The highest score after 7 or 13 deals wins.",
+    },
+    crazyEights: {
+      aim: "Two to seven players. Be the first to play all your cards.",
+      turn: "Play a card that matches the top of the discard pile in suit or rank. If you have none, draw one, and play it if it fits.",
+      know: "An eight can be played on anything, and whoever plays it names the next suit.",
+      end: "The winner of a hand scores the cards the others still hold: fifty for an eight. The first to 50, 100 or 200 wins.",
+    },
+    goFish: {
+      aim: "Two to six players. Collect the most books: four cards of one rank.",
+      turn: "Ask another player for a rank you already hold. If they have any, you get them all and ask again.",
+      know: "If they have none, draw a card from the pond. If it is the rank you asked for, ask again. If not, your turn is over.",
+      end: "The game ends when all thirteen books are down. The most books wins.",
+    },
+    bigTwo: {
+      aim: "Two to four players. Be the first to play all your cards.",
+      turn: "Beat the cards on the table with the same number of higher ones: one, a pair, three of a kind or a five-card hand. Or pass until the next trick.",
+      know: "Twos are the highest and threes the lowest. Equal ranks go by suit: diamonds, clubs, hearts, then spades on top.",
+      end: "Each card left in your hand is a penalty point, doubled from ten cards and trebled from thirteen. The fewest points after 1, 3 or 5 deals wins.",
+    },
+    president: {
+      aim: "Three to eight players. Play all your cards before the others to become President.",
+      turn: "Lead one to four cards of one rank. Each player then plays the same number of a higher rank, or passes until the next trick.",
+      know: "Twos are the highest. From the second round the last player gives the President their best cards and gets others back.",
+      end: "You score a point for every player who goes out after you. The most points after 3, 5 or 7 rounds wins.",
+    },
+    ginRummy: {
+      aim: "Two players, ten cards each. Make sets of one rank and runs in one suit, with as few loose cards as you can.",
+      turn: "Take the top card of the stock or of the discard pile, then throw one card away.",
+      know: "Knock when your loose cards add up to ten or less. The other player may then add cards to your sets and runs.",
+      end: "You score the difference in loose cards, and twenty-five more if you have none. The first to 50, 100 or 150 wins.",
+    },
+    war: {
+      aim: "Two players, twenty-six cards each. Win all the cards. Nobody chooses anything: it is all luck.",
+      turn: "Both turn over their top card, and the higher one takes both. The ace is highest.",
+      know: "Equal cards mean war: each lays three cards face down and turns up one more, and the higher of those takes everything.",
+      end: "The game ends when one player has every card, or when the chosen number of turns is up. Then the most cards wins.",
+    },
+    stackUp: {
+      aim: "Two to six players, with a deck of their own numbered 1 to 12. Be the first to use up your stock pile.",
+      turn: "Draw until you hold five cards. Then build the four piles in the middle from 1 to 12, with cards from your hand, your stock or your discards.",
+      know: "A wild card stands for any number. If you play your whole hand, draw five more and go on.",
+      end: "End your turn by putting a card on one of your four discard piles. The first player with no stock cards left wins.",
+    },
+  },
+  ja: {
+    hearts: {
+      aim: "3人か4人で、それぞれが一人で戦います。点をなるべく取らないゲームです。ハートは1枚1点、スペードのクイーンは13点です。",
+      turn: "札を3枚渡してから、クラブの2を持つ人が始めます。最初に出た札と同じスートがあれば、それを出します。そのスートでいちばん強い札を出した人がトリックを取り、次を始めます。",
+      know: "切り札はありません。ハートは、だれかが一度出すまで最初の札にできません。26点を全部取ると、ほかの全員に26点がつきます。",
+      end: "だれかの点が、選んだ点数（50点か100点）に届くと終わりです。点がいちばん少ない人の勝ちです。",
+    },
+    spades: {
+      aim: "4人が2組に分かれます。2人合わせて、ビッドした数以上のトリックを取ります。",
+      turn: "一人一回、ニル（0）から13までの数をビッドします。そのあと、同じスートがあればそれを出します。いちばん強いスペード、なければ最初のスートでいちばん強い札がトリックを取ります。",
+      know: "スペードは、だれかが一度出すまで最初の札にできません。ビッドより多く取ったトリックが10たまるごとに、100点を失います。",
+      end: "ビッドどおりなら1トリック10点で、多く取った分は1点ずつです。足りないと1トリックにつき10点を失います。先に200点、300点、500点（選んだ点数）に届いた組の勝ちです。",
+    },
+    euchre: {
+      aim: "4人が2組に分かれ、9からエースまでの札を5枚ずつ持ちます。切り札を決めた組は、3トリック以上取る必要があります。",
+      turn: "表になった札のスートを切り札にするか、パスします。そのあと、同じスートがあればそれを出します。いちばん強い切り札がトリックを取ります。",
+      know: "切り札のジャックがいちばん強く、同じ色のもう1枚のジャックが次に強い札です。表の札を全員がパスしたら、ほかのスートを順に選べます。だれも選ばなければ、ディーラーが決めます。",
+      end: "3か4トリックで1点、5トリック全部で2点です。足りないと、相手の組が2点を取ります。先に5点か10点（選んだ点数）に届いた組の勝ちです。",
+    },
+    cribbage: {
+      aim: "2人で、手札は6枚ずつです。札を出しながら点を取り、最後に手札を数えてまた点を取ります。",
+      turn: "2枚をディーラーのクリブに置きます。そのあと交代で札を出して数を足していきます。合計は31を超えられません。",
+      know: "合計15とペアは2点、続き番号のランは1枚1点です。ディーラーはクリブの点も数えます。",
+      end: "先に61点か121点（選んだ点数）に届いた人が、その場で勝ちます。",
+    },
+    ohHell: {
+      aim: "3人か4人で、それぞれが一人で戦います。ビッドした数とぴったり同じ数のトリックを取ります。",
+      turn: "順番にビッドします。そのあと、同じスートがあればそれを出します。いちばん強い切り札、なければ最初のスートでいちばん強い札がトリックを取ります。",
+      know: "手札は1枚から7枚まで、配るたびに増えます。長いゲームでは、そのあと1枚まで減ります。ディーラーは最後にビッドし、全員のビッドの合計がトリックの数と同じになる数は選べません。",
+      end: "ぴったりなら10点とビッドの数、外れると0点です。7回か13回配ったあと、点がいちばん多い人の勝ちです。",
+    },
+    crazyEights: {
+      aim: "2人から7人で遊びます。最初に手札をなくすのが目的です。",
+      turn: "捨て札のいちばん上と同じスートか同じ数字の札を出します。なければ1枚引き、出せる札なら出せます。",
+      know: "8はいつでも出せます。8を出した人が、次のスートを決めます。",
+      end: "勝った人は、ほかの人の手札に残った札の点をもらいます（8は50点）。先に50点、100点、200点（選んだ点数）に届いた人の勝ちです。",
+    },
+    goFish: {
+      aim: "2人から6人で遊びます。同じ数字の札4枚の組を、いちばん多く集めます。",
+      turn: "自分が持っている数字を一つ選び、ほかの人に聞きます。相手が持っていれば全部もらえて、もう一度聞けます。",
+      know: "相手が持っていなければ、山札から1枚引きます。聞いた数字が出れば、もう一度聞けます。出なければ、次の人の番です。",
+      end: "13組が全部そろうと終わりです。組がいちばん多い人の勝ちです。",
+    },
+    bigTwo: {
+      aim: "2人から4人で遊びます。最初に手札をなくすのが目的です。",
+      turn: "場の札と同じ枚数で、もっと強い札を出します。1枚、ペア、スリーカード、5枚の役があります。出さないときは、次のトリックまでパスします。",
+      know: "いちばん強いのは2、いちばん弱いのは3です。同じ数字なら、ダイヤ、クラブ、ハート、スペードの順に強くなります。",
+      end: "手札に残った札は1枚1点の失点です。10枚以上は2倍、13枚以上は3倍になります。1回、3回、5回（選んだ回数）配ったあと、点がいちばん少ない人の勝ちです。",
+    },
+    president: {
+      aim: "3人から8人で遊びます。だれよりも先に手札をなくすと、大富豪になります。",
+      turn: "同じ数字の札を1枚から4枚出します。次の人は、同じ枚数でもっと強い数字を出すか、次のトリックまでパスします。",
+      know: "いちばん強いのは2です。2回目からは、最後だった人が大富豪にいちばん強い札を渡し、代わりに別の札をもらいます。",
+      end: "自分よりあとに上がった人の数だけ点が入ります。3回、5回、7回（選んだ回数）のあと、点がいちばん多い人の勝ちです。",
+    },
+    ginRummy: {
+      aim: "2人で、手札は10枚ずつです。同じ数字のセットや、同じスートの続き番号を作り、余る札を減らします。",
+      turn: "山札か捨て札のいちばん上を1枚取り、1枚捨てます。",
+      know: "余った札の合計が10以下になったら、ノックできます。相手は、あなたのセットやランに札を足せます。",
+      end: "余った札の差が点になります。余りがなければ、さらに25点入ります。先に50点、100点、150点（選んだ点数）に届いた人の勝ちです。",
+    },
+    war: {
+      aim: "2人で、札は26枚ずつです。全部の札を取るのが目的です。選ぶことは何もなく、運だけで決まります。",
+      turn: "2人が同時にいちばん上の札をめくり、強いほうが2枚とも取ります。いちばん強いのはエースです。",
+      know: "同じ数字なら「戦争」です。3枚ずつ伏せて置き、もう1枚めくって、強いほうが全部取ります。",
+      end: "一人が全部の札を取るか、選んだ回数だけめくると終わりです。そのとき札が多い人の勝ちです。",
+    },
+    stackUp: {
+      aim: "2人から6人で、1から12までの専用の札を使います。自分のストックを最初になくすのが目的です。",
+      turn: "手札が5枚になるまで引きます。そのあと、手札、ストック、自分の捨て札から、真ん中の4つの山に1から12まで順に重ねます。",
+      know: "ワイルドの札は、どの数字の代わりにもなります。手札を全部出したら、5枚引いて続けます。",
+      end: "手札を1枚、自分の4つの捨て札の山のどれかに置くと、番が終わります。ストックを最初になくした人の勝ちです。",
+    },
+  },
+};

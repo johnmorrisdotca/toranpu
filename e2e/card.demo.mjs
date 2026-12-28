@@ -89,7 +89,7 @@ test("the English pattern is fetched the first time a card asks for it, and draw
 test("on the demo: the card takes the look chosen above, turns on a tap, and its picture is on the site", async ({
   page,
 }) => {
-  const errors = await open(page, "?seed=1&design=four-colour&back=classic-blue");
+  const errors = await open(page, "?seed=1&design=four-colour&back=classic-blue#one-card-panel");
   await page.locator(at("one-card-pick")).selectOption("JD");
   await expect(page.locator(at("one-card"))).toHaveAttribute("card", "JD");
   await expect(page.locator(at("one-card"))).toHaveAttribute("design", "four-colour");

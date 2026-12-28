@@ -2,8 +2,8 @@
   "measured": "esbuild 0.28.2, bundled with splitting, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 148259,
-      "gzip": 46319
+      "minified": 148768,
+      "gzip": 46416
     },
     "./deck": {
       "minified": 3123,
@@ -32,8 +32,8 @@
       "gzip": 3492
     },
     "./card-faces": {
-      "minified": 75287,
-      "gzip": 22723,
+      "minified": 75796,
+      "gzip": 22819,
       "chunks": {
         "count": 3,
         "minified": 779642,
@@ -50,8 +50,8 @@
       "gzip": 169740
     },
     "./element": {
-      "minified": 116260,
-      "gzip": 35168,
+      "minified": 116769,
+      "gzip": 35269,
       "chunks": {
         "count": 5,
         "minified": 848000,
@@ -60,8 +60,8 @@
       }
     },
     "./element/define": {
-      "minified": 116265,
-      "gzip": 35171,
+      "minified": 116774,
+      "gzip": 35272,
       "chunks": {
         "count": 5,
         "minified": 848000,
@@ -70,8 +70,8 @@
       }
     },
     "./table": {
-      "minified": 188241,
-      "gzip": 58132,
+      "minified": 188750,
+      "gzip": 58227,
       "chunks": {
         "count": 5,
         "minified": 848000,
@@ -80,8 +80,8 @@
       }
     },
     "./table/define": {
-      "minified": 188246,
-      "gzip": 58131,
+      "minified": 188755,
+      "gzip": 58228,
       "chunks": {
         "count": 5,
         "minified": 848000,

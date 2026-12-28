@@ -2,7 +2,7 @@
 import { expect, test } from "@playwright/test";
 import { cardId, shuffledDeck, writeCards } from "../dist/deck.js";
 import { newGame, playComputers, rulesFor, STRINGS, toCode, toCSV, toJSON, toText } from "../dist/index.js";
-import { at, open, settled, sound, speak, state, tap } from "./demo.mjs";
+import { at, open, pageLink, settled, sound, speak, state, tap } from "./demo.mjs";
 
 const finished = (kind, players, seed) =>
   playComputers(kind, newGame(kind, { players, seed, computers: players.map(() => true) })).game;
@@ -76,7 +76,7 @@ test("what is not a game is refused, in words, and the table is left alone", asy
 });
 
 test("the deck on its own: a seeded shuffle, dealt into fans", async ({ page }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#deck-panel");
   const deck = shuffledDeck(42).map(cardId);
   let s = await state(page);
   expect(s.fans).toEqual([0, 1, 2, 3].map((seat) => deck.slice(0, 20).filter((_, i) => i % 4 === seat)));
@@ -218,7 +218,7 @@ test("the existing API index keeps every entry and export anchor and leads back 
   await page.locator('header .lang a[data-lang="ja"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator("h1")).toContainText("newGame");
-  await page.getByRole("link", { name: "デモ", exact: true }).click();
+  await (await pageLink(page, page.getByRole("link", { name: "デモ", exact: true }))).click();
   await settled(page);
   await expect(page.locator(at("status"))).not.toBeEmpty();
   await sound(page, errors);

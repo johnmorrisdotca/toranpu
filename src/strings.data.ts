@@ -272,7 +272,7 @@ an invalid saved game), 2 the command line was wrong.
     cardMarked: "{card}, marked",
     pageOneCard: "One card on any page",
     pageOneCardNote:
-      "A single card element, with the design and back chosen above. Tap it to turn it over. You can also show a card as an image, from its URL on this site or a data URL.",
+      "A single card element, with the design and back you chose. Tap it to turn it over. You can also show a card as an image, from its URL on this site or a data URL.",
     pageCardPick: "Card",
     pageAsElement: "As an element",
     pageAsPicture: "As a picture",
@@ -328,7 +328,7 @@ an invalid saved game), 2 the command line was wrong.
     pageMessiness: "Messiness",
     pageTablePanel: "A whole table on your page",
     pageTablePanelNote:
-      "Any of the games, ready to play, in one tag: the seats, your hand, your legal moves, the stock and discard piles, and computers in the other seats. The table colour follows the swatches above, and the cards and messiness follow your choices on this page.",
+      "Any of the games, ready to play, in one tag: the seats, your hand, your legal moves, the stock and discard piles, and computers in the other seats. The table colour is the one chosen in the Menu, and the cards and messiness follow your choices on this page.",
     pageTableGame: "Game",
     pagePileSeed: "Pile seed",
     pageDrawCard: "Draw a card",
@@ -609,7 +609,7 @@ an invalid saved game), 2 the command line was wrong.
     cardMarked: "{card}（印つき）",
     pageOneCard: "どのページにもカードを1枚",
     pageOneCardNote:
-      "上で選んだデザインと裏面のカードを、要素として置けます。タップすると裏返ります。このサイト上のアドレスやデータ URL で、画像としても使えます。",
+      "選んだデザインと裏面のカードを、要素として置けます。タップすると裏返ります。このサイト上のアドレスやデータ URL で、画像としても使えます。",
     pageCardPick: "カード",
     pageAsElement: "要素として",
     pageAsPicture: "画像として",
@@ -665,7 +665,7 @@ an invalid saved game), 2 the command line was wrong.
     pageMessiness: "乱れ具合",
     pageTablePanel: "テーブルごとページに",
     pageTablePanelNote:
-      "どのゲームもタグ1つで、遊べる状態で置けます。席、手札、選べる手、山札と捨て札、残りの席はコンピューター。テーブルの色は上の見本、カードと乱れ具合は上の選択に従います。",
+      "どのゲームもタグ1つで、遊べる状態で置けます。席、手札、選べる手、山札と捨て札、残りの席はコンピューター。テーブルの色はメニューで選んだもの、カードと乱れ具合はこのページで選んだものになります。",
     pageTableGame: "ゲーム",
     pagePileSeed: "山のシード",
     pageDrawCard: "1枚引く",

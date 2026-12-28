@@ -45,7 +45,7 @@ const settled = (page, id) =>
   );
 
 test("face down all at once and face up again: while down, no face is in the page", async ({ page }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#hide-panel");
   let s = await read(page, "hide-hand");
   expect(s).toMatchObject({ count: 7, faces: 7, down: 0 });
   expect(s.label.startsWith("Hand: ")).toBe(true);
@@ -66,7 +66,7 @@ test("face down all at once and face up again: while down, no face is in the pag
 test("scrunched, the hand is one bundle that says neither its cards nor how many; spread out, it is the hand again", async ({
   page,
 }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#hide-panel");
   const before = await read(page, "hide-hand");
   await tap(page, at("hand-hide"));
   await settled(page, "hide-hand");
@@ -91,7 +91,7 @@ test("scrunched, the hand is one bundle that says neither its cards nor how many
 test("a scrunch only gathers: a hand face up stays face up, its top card showing, and spreads out face up", async ({
   page,
 }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#hide-panel");
   await tap(page, at("hand-scrunch"));
   await settled(page, "hide-hand");
   let s = await read(page, "hide-hand");
@@ -107,7 +107,7 @@ test("a scrunch only gathers: a hand face up stays face up, its top card showing
 test("a card turned over by itself, then every card each to its other side; face down, nothing is left turned", async ({
   page,
 }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#hide-panel");
   const hand = page.locator(at("hide-hand"));
   const cards = (await hand.getAttribute("cards")).split(" ");
   await page.selectOption(at("hand-card"), cards[1]);
@@ -135,7 +135,7 @@ test("a card turned over by itself, then every card each to its other side; face
 test("parted at a card, it lifts clear upright and the cards either side draw away; closed up, it is the fan again", async ({
   page,
 }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#hide-panel");
   const before = await read(page, "hide-hand");
   const cards = (await page.locator(at("hide-hand")).getAttribute("cards")).split(" ");
   await page.selectOption(at("hand-card"), cards[3]);
@@ -162,7 +162,7 @@ test("parted at a card, it lifts clear upright and the cards either side draw aw
 test("a marked card carries a dot face up and face down, and a screen reader hears it; marks clear", async ({
   page,
 }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#hide-panel");
   const hand = page.locator(at("hide-hand"));
   const cards = (await hand.getAttribute("cards")).split(" ");
   const markers = () =>
@@ -189,7 +189,7 @@ test("a marked card carries a dot face up and face down, and a screen reader hea
 });
 
 test("grouped into number cards and face cards", async ({ page }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#hide-panel");
   const hand = page.locator(at("hide-hand"));
   await tap(page, at("hand-group-face"));
   await settled(page, "hide-hand");
@@ -209,7 +209,7 @@ test.describe("with motion", () => {
   test("one by one, each card turns a gap after the one before, and their faces leave once all are down", async ({
     page,
   }) => {
-    const errors = await open(page, "?seed=1");
+    const errors = await open(page, "?seed=1#hide-panel");
     // What the hand looks like the moment it starts to move, caught in the page however slow the machine.
     await page.locator(at("hide-hand")).evaluate((hand) => {
       new MutationObserver((_, watcher) => {
@@ -241,7 +241,7 @@ test.describe("a new deal, with motion", () => {
   test("given new cards, a hand gathers the old ones in and opens on the new, where it lay and the same size", async ({
     page,
   }) => {
-    const errors = await open(page, "?seed=1");
+    const errors = await open(page, "?seed=1#hide-panel");
     const hand = page.locator(at("hide-hand"));
     const before = await read(page, "hide-hand");
     const firstName = () =>
@@ -272,7 +272,7 @@ test.describe("a new deal, with motion", () => {
 test("a closed hand opens into a fan with a tap, and closes with another; the slider sets how closed", async ({
   page,
 }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#reveal-panel");
   let s = await read(page, "reveal-hand");
   expect(s.expanded).toBe("false");
   expect(s.count).toBe(5);
@@ -308,7 +308,7 @@ test("a closed hand opens into a fan with a tap, and closes with another; the sl
 });
 
 test("the hands speak Japanese", async ({ page }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#hide-panel");
   await speak(page, "ja");
   await tap(page, at("hand-hide"));
   await settled(page, "hide-hand");
@@ -326,7 +326,7 @@ test.describe("the deck's seats, dealt again with motion", () => {
   test("shuffled, the seats gather and open in turn, a seat after the one before, each on its new cards", async ({
     page,
   }) => {
-    const errors = await open(page, "?seed=1");
+    const errors = await open(page, "?seed=1#deck-panel");
     const seats = page.locator('[data-testid="fan"]');
     await expect(seats).toHaveCount(4);
     await expect(page.locator(at("deck-gap"))).toHaveValue("150");
@@ -371,7 +371,7 @@ test.describe("the deck's seats, dealt again with motion", () => {
 test("a scrunched hand turned face up stays squared, its top card showing and still no count; spread out, it is face up", async ({
   page,
 }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#hide-panel");
   const before = await read(page, "hide-hand");
   const cards = (await page.locator(at("hide-hand")).getAttribute("cards")).split(" ");
   await tap(page, at("hand-scrunch"));
@@ -400,7 +400,7 @@ test("a scrunched hand turned face up stays squared, its top card showing and st
 });
 
 test("a hand sorted by rank, grouped by suit, and laid out as dealt again", async ({ page }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#hide-panel");
   const hand = page.locator(at("hide-hand"));
   const dealt = (await hand.getAttribute("cards")).split(" ");
   const shownOrder = () =>
@@ -427,7 +427,7 @@ test.describe("a hand sorted, with motion", () => {
   test.use({ reducedMotion: "no-preference" });
 
   test("sorted, each card slides from where it lay to its new place", async ({ page }) => {
-    const errors = await open(page, "?seed=1");
+    const errors = await open(page, "?seed=1#hide-panel");
     const hand = page.locator(at("hide-hand"));
     const before = await read(page, "hide-hand");
     const dealt = (await hand.getAttribute("cards")).split(" ");
@@ -477,7 +477,7 @@ test.describe("a hand sorted, with motion", () => {
 test("mixed up, the hand holds the same cards in another order; a card tossed is gone; a card replaced lands at the front or the end", async ({
   page,
 }) => {
-  const errors = await open(page, "?seed=1");
+  const errors = await open(page, "?seed=1#hide-panel");
   const hand = page.locator(at("hide-hand"));
   const cards = async () => (await hand.getAttribute("cards")).split(" ");
   const shown = () =>
@@ -526,7 +526,7 @@ test.describe("a card tossed, with motion", () => {
   test.use({ reducedMotion: "no-preference" });
 
   test("lifts away before the hand closes up after it", async ({ page }) => {
-    const errors = await open(page, "?seed=1");
+    const errors = await open(page, "?seed=1#hide-panel");
     const hand = page.locator(at("hide-hand"));
     const count = (await hand.getAttribute("cards")).split(" ").length;
     // Watched in the page from before the tap, however slow the machine: the card lifts while the hand still holds it.
@@ -554,7 +554,7 @@ test.describe("a card spun, with motion", () => {
   test.use({ reducedMotion: "no-preference" });
 
   test("spins the way chosen, whole turns, and comes to rest as it lay", async ({ page }) => {
-    const errors = await open(page, "?seed=1");
+    const errors = await open(page, "?seed=1#hide-panel");
     const hand = page.locator(at("hide-hand"));
     const cards = (await hand.getAttribute("cards")).split(" ");
     await page.selectOption(at("hand-card"), cards[4]);
