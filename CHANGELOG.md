@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+- The card builder now uses the shared embed panel. Open the embed page with your card settings or read the docs beside the code. / カードビルダーに共通の埋め込みパネルを使いました。コードのそばから、設定したカードの埋め込みページやドキュメントを開けます。
+
 ## [2.20.1] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。

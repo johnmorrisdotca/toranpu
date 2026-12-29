@@ -32,7 +32,7 @@ async function serve(page) {
   });
 }
 
-const code = (page) => page.locator("#bld-code").textContent();
+const code = (page) => page.locator('#bld-embed [part="code"]').textContent();
 const preview = (page) => page.locator("#bld-stage").evaluate((stage) => stage.innerHTML);
 
 test("changing an option rewrites the code, and the preview follows it", async ({ page }) => {
@@ -41,7 +41,7 @@ test("changing an option rewrites the code, and the preview follows it", async (
   page.on("pageerror", (error) => errors.push(error.message));
   await serve(page);
   await page.goto("http://builder.test/builder.html?lang=en");
-  await expect(page.locator("#bld-code")).not.toHaveText("");
+  await expect(page.locator('#bld-embed [part="code"]')).not.toHaveText("");
 
   // Every button group of choices on the page, whichever options this package offers: press one not yet pressed.
   const groups = page
@@ -84,14 +84,54 @@ test("every format the page offers writes code for the same choices", async ({ p
   test.setTimeout(60000);
   await serve(page);
   await page.goto("http://builder.test/builder.html?lang=en");
-  await expect(page.locator("#bld-code")).not.toHaveText("");
-  const tabs = page.locator("#bld-formats [data-format]");
+  const panel = page.locator("#bld-embed");
+  await expect(panel.locator('[part="code"]')).not.toHaveText("");
+  const tabs = panel.getByRole("tab");
+  await expect(tabs).toHaveCount(9);
   const seen = new Set();
   for (let at = 0; at < (await tabs.count()); at += 1) {
     await tabs.nth(at).click();
+    await expect(tabs.nth(at)).toHaveAttribute("aria-selected", "true");
+    const kind = await tabs.nth(at).getAttribute("data-kind");
+    await expect(page).toHaveURL(new RegExp(`&show=${kind}$`));
     const written = await code(page);
     expect(written.length).toBeGreaterThan(0);
     seen.add(written);
   }
   expect(seen.size).toBeGreaterThan(1);
+});
+
+test("Copy takes the code, the link restores the chosen tab, and Start again resets the cards", async ({ page }) => {
+  await serve(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: (text) => {
+          window.copied = text;
+          return Promise.resolve();
+        },
+      },
+    });
+  });
+  await page.goto("http://builder.test/builder.html?lang=en");
+  const panel = page.locator("#bld-embed");
+  const copy = panel.locator('[part="copy"]');
+  const cards = page.locator("#opt-cards");
+  await cards.fill("??");
+  await expect(page.locator("#bld-note")).toContainText("Use valid card ids");
+  await expect(panel.locator('[part="code"]')).toHaveText("");
+  await expect(copy).toBeDisabled();
+  await cards.fill("QS JD");
+  await panel.getByRole("tab", { name: "React 19" }).click();
+  await expect(panel.locator('[part="code"]')).toContainText("QS JD");
+  await copy.click();
+  await expect.poll(() => page.evaluate(() => window.copied)).toBe(await code(page));
+  await page.locator("#bld-link").click();
+  await expect.poll(() => page.evaluate(() => window.copied)).toBe(page.url());
+  await page.reload();
+  await expect(panel.getByRole("tab", { name: "React 19" })).toHaveAttribute("aria-selected", "true");
+  await expect(cards).toHaveValue("QS JD");
+  await page.locator("#bld-reset").click();
+  await expect(cards).toHaveValue("AS KH 10D");
+  await expect(panel.locator('[part="code"]')).toContainText("AS KH 10D");
 });

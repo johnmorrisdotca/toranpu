@@ -7,21 +7,56 @@ test("the shared builder previews a hand, card and pile and writes host formats"
   await serve(page);
   await page.goto("http://toranpu.test/builder.html?lang=en");
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
+  const panel = page.locator("kazoku-embed-panel#bld-embed");
+  const code = panel.locator('[part="code"]');
+  const tabs = panel.getByRole("tab");
+  const formats = [
+    "Custom element",
+    "iframe",
+    "ES module",
+    "React 19",
+    "Vue",
+    "Svelte",
+    "Angular",
+    "Plain HTML",
+    "iframe URL",
+  ];
+  const options = page.locator("#bld-groups [data-option]");
+  await expect(page.locator("#bld-makers button")).toHaveText(["A hand", "One card", "A pile"]);
+  await expect(tabs).toHaveText(formats);
+  await expect(options).toHaveCount(19);
+  await expect(page.locator('[data-option="size"] button')).toHaveText(["small", "medium", "large"]);
+  await expect(panel.locator('[part="preview"]')).toBeHidden();
+  await expect(panel.locator('[part="size"]')).toBeHidden();
+  await expect(panel.locator('[part="copy"]')).toHaveText("Copy code");
+  await expect(panel.locator('[slot="actions"]')).toHaveText(["Copy a link to these cards", "Start again"]);
+  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /^embed\/\?cards=AS\+KH\+10D/);
+  await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/index.html");
+  await expect(panel.locator('[part="note"]')).toContainText("Only choices that differ from the defaults");
+  await expect(panel.locator('[part="credits"]')).toContainText("MIT licence");
   await expect(page.locator("#bld-stage toranpu-hand")).toHaveAttribute("cards", "AS KH 10D");
-  await expect(page.locator("#bld-code")).toContainText("toranpu-hand");
+  await expect(code).toContainText("toranpu-hand");
+  await expect(code).not.toContainText("size=");
   await page.locator('[data-maker="card"]').click();
   await expect(page.locator("#bld-stage toranpu-card")).toBeVisible();
-  await page.locator('#bld-formats [data-format="image"]').click();
-  await expect(page.locator("#bld-code")).toContainText("/cards/plain/AS.svg");
+  await expect(options).toHaveCount(14);
+  await expect(tabs).toHaveText([...formats, "Image"]);
+  await panel.getByRole("tab", { name: "Image" }).click();
+  await expect(code).toContainText("/cards/plain/AS.svg");
   await page.locator('[data-maker="pile"]').click();
   await expect(page.locator("#bld-stage toranpu-pile")).toBeVisible();
+  await expect(options).toHaveCount(15);
+  await expect(tabs).toHaveText(formats);
   for (const format of ["iframe", "module", "react", "vue", "svelte", "angular", "html", "url"]) {
-    await page.locator(`#bld-formats [data-format="${format}"]`).click();
-    await expect(page.locator("#bld-code")).not.toHaveText("");
+    await panel.locator(`[data-kind="${format}"]`).click();
+    await expect(code).not.toHaveText("");
   }
-  await expect(page.locator("#bld-code")).toContainText("/embed/pile/");
+  await expect(code).toContainText("/embed/pile/");
   await speak(page, "ja");
   await expect(page.locator("#bld-maker-says")).toContainText("山札や捨て札の山");
+  await expect(tabs.first()).toHaveText("カスタム要素");
+  await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/ja/index.html");
+  await expect(panel.locator('[part="credits"]')).toContainText("MIT ライセンス");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });

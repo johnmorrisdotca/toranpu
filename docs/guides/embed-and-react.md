@@ -22,7 +22,11 @@ console.log(hand.getAttribute("cards"));
 
 ## Use the builder
 
-Choose a card, hand or pile, preview it and copy the code, as a module, element, iframe, framework component or plain HTML. The builder stores the setup in its URL, and the iframe pages validate their parameters. Callbacks and custom renderers must be written in your own code. [Elements and events](../ELEMENTS.md) describes the properties and messages.
+In the [card builder](https://johnmorrisdotca.github.io/toranpu/builder.html), choose a hand, one card or a pile. Set the size and design and check the preview. Under **The code**, choose Custom element, iframe, ES module, React 19, Vue, Svelte, Angular, Plain HTML or iframe URL. For one card, **Image** gives you an SVG image tag.
+
+**Copy code** copies the selected example. **Open the embed page** shows the cards with your settings. **Copy a link to these cards** saves the settings and the selected tab in the link. **Start again** resets the settings for the current hand, card or pile.
+
+The iframe pages validate their parameters. Write callbacks and custom renderers in your own code. [Elements and events](../ELEMENTS.md) describes the properties and messages.
 
 ## Use the state hook
 

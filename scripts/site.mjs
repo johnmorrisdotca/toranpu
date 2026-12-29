@@ -112,7 +112,6 @@ console.log(
 cpSync("demo/embed", "site/embed", { recursive: true });
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
-for (const file of ["builder.js", "builder.css"]) cpSync(`demo/${file}`, `site/${file}`);
 writeFileSync(
   "site/family-embed-builder.js",
   `export const FAMILY_EMBED_BUILDER_WORDS = ${JSON.stringify(FAMILY_EMBED_BUILDER_WORDS)};\nexport ${familyEmbedBuilder.toString()};\n`,
@@ -146,6 +145,11 @@ for (const page of ["index.html", "card/index.html", "pile/index.html"]) {
 }
 
 const bundle = (options) => build({ bundle: true, format: "esm", minify: true, logLevel: "silent", ...options });
+await bundle({
+  entryPoints: ["demo/builder.js"],
+  outfile: "site/builder.js",
+  external: ["./dist/*", "./family-embed-builder.js"],
+});
 await bundle({
   stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
   outfile: "site/page-frame.js",

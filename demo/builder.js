@@ -1,3 +1,4 @@
+import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import { CARD_BACKS } from "./dist/card-backs.js";
 import { CARD_DESIGNS, faceName, isCardFace } from "./dist/card-faces.js";
 import { readHand, ToranpuCard, ToranpuHand, ToranpuPile } from "./dist/element.js";
@@ -268,6 +269,10 @@ const builder = familyEmbedBuilder({
   site: "https://johnmorrisdotca.github.io/toranpu/",
   title: "Toranpu · cards",
   titleJa: "カードの埋め込み",
+  credits: ({ lang }) =>
+    lang === "ja"
+      ? "Toranpu は MIT ライセンスのオープンソースです。"
+      : "Toranpu is open source under the MIT licence.",
   options,
   leftOut,
   groups: { cards: { en: "The cards", ja: "カードの設定" } },
@@ -355,6 +360,7 @@ mounted = builder.mount({
       maker === "card"
         ? isCardFace(String(settings.card ?? "AS").toUpperCase())
         : readHand(settings.cards ?? "AS KH 10D") !== null;
+    document.getElementById("bld-embed").shadowRoot.querySelector('[part="copy"]').disabled = !valid;
     if (!valid) {
       note.textContent = say("badCards");
       return { destroy: () => undefined };
@@ -371,7 +377,8 @@ mounted = builder.mount({
 });
 
 function docsLink() {
-  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
-    link.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  const href = page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html";
+  document.getElementById("bld-embed").docsHref = href;
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]')) link.setAttribute("href", href);
 }
 docsLink();

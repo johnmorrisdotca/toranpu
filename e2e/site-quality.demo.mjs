@@ -5,7 +5,7 @@ import { serve, settled } from "./demo.mjs";
 
 const pages = [
   { name: "table", path: "/?game=hearts&players=4&seed=2026&lang=en", ready: '[data-testid="status"]' },
-  { name: "builder", path: "/builder.html?lang=en", ready: "#bld-code" },
+  { name: "builder", path: "/builder.html?lang=en", ready: '#bld-embed [part="code"]' },
   { name: "docs", path: "/docs/index.html", ready: "main h1" },
 ];
 
