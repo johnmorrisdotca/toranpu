@@ -10,7 +10,7 @@ import "../../dist/element-define.js";
 const q = new URLSearchParams(location.search.length > 1 ? location.search : location.hash.slice(1));
 const kind = "pile";
 const element = document.createElement(`toranpu-${kind}`);
-const cards = readHand(q.get("cards") ?? q.get("hand") ?? "AS KH 10D");
+const cards = readHand(q.get("cards") ?? q.get("hand") ?? (q.has("count") ? "" : "AS KH 10D"));
 const card = String(q.get("card") ?? "AS").toUpperCase();
 if ((kind === "card" && !isCardFace(card)) || (kind !== "card" && cards === null)) {
   const status = document.getElementById("status"); status.hidden = false; status.textContent = "Use valid card ids, such as AS KH 10D.";

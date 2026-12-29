@@ -253,6 +253,8 @@ for (const kind of ["card", "hand", "pile"])
 leftOut["hand.receive"] = "Receive controls programmatic replacement, not the initial hand.";
 leftOut["hand.deal-after"] = "Deal delay is for a table dealing hands over time.";
 const formats = ["element", "iframe", "module", "react", "vue", "svelte", "angular", "html", "url"];
+const panel = document.getElementById("bld-embed");
+const copy = panel.shadowRoot.querySelector('[part="copy"]');
 let mounted;
 const page = globalThis.familyLanguage({
   id: "toranpu",
@@ -313,7 +315,12 @@ const builder = familyEmbedBuilder({
       height: 260,
     },
   },
-  code: ({ maker, format, settings, spec }) => {
+  code: ({ maker, format, settings, spec, embedAddress }) => {
+    if (settings.lang === undefined) {
+      const localized = { ...settings, lang: page.lang };
+      panel.openHref = embedAddress(options, localized, maker);
+      if (format === "iframe" || format === "url") return builder.codeFor(maker, format, options, localized);
+    }
     if (
       maker === "card"
         ? !isCardFace(String(settings.card ?? "AS").toUpperCase())
@@ -336,8 +343,6 @@ const builder = familyEmbedBuilder({
           : faceName(settings.card ?? "AS", settings.lang ?? page.lang));
       return `<img src="${escapeHtml(spec.image(settings))}" alt="${escapeHtml(alt)}" />`;
     }
-    if ((format === "iframe" || format === "url") && settings.lang === undefined)
-      return builder.codeFor(maker, format, options, { ...settings, lang: page.lang });
     return undefined;
   },
 });
@@ -360,7 +365,7 @@ mounted = builder.mount({
       maker === "card"
         ? isCardFace(String(settings.card ?? "AS").toUpperCase())
         : readHand(settings.cards ?? "AS KH 10D") !== null;
-    document.getElementById("bld-embed").shadowRoot.querySelector('[part="copy"]').disabled = !valid;
+    copy.disabled = !valid;
     if (!valid) {
       note.textContent = say("badCards");
       return { destroy: () => undefined };
@@ -376,9 +381,18 @@ mounted = builder.mount({
   },
 });
 
+// The builder refreshes pending edits on capture. Disabling Copy then cannot cancel a click already in flight.
+panel.addEventListener(
+  "click",
+  (event) => {
+    if (panel.code === "" && event.composedPath().includes(copy)) event.stopPropagation();
+  },
+  true,
+);
+
 function docsLink() {
   const href = page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html";
-  document.getElementById("bld-embed").docsHref = href;
+  panel.docsHref = href;
   for (const link of document.querySelectorAll('header [data-say="pageDocs"]')) link.setAttribute("href", href);
 }
 docsLink();
