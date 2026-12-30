@@ -272,9 +272,7 @@ const builder = familyEmbedBuilder({
   title: "Toranpu · cards",
   titleJa: "カードの埋め込み",
   credits: ({ lang }) =>
-    lang === "ja"
-      ? "Toranpu は MIT ライセンスのオープンソースです。"
-      : "Toranpu is open source under the MIT licence.",
+    lang === "ja" ? "Toranpu は MIT ライセンスのオープンソースです。" : "Toranpu is open source under the MIT licence.",
   options,
   leftOut,
   groups: { cards: { en: "The cards", ja: "カードの設定" } },
