@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [2.21.0] - 2026-12-29
+
 - The card builder now uses the shared embed panel. Open the embed page with your card settings or read the docs beside the code. / カードビルダーに共通の埋め込みパネルを使いました。コードのそばから、設定したカードの埋め込みページやドキュメントを開けます。
 
 ## [2.20.1] - 2026-12-28
@@ -625,7 +627,8 @@ as it did, and a game saved by 1.1.0 is read by 1.2.0.
 - A demo where a hand of any game can be played against the computer,
   published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/toranpu/compare/v2.20.1...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/toranpu/compare/v2.21.0...HEAD
+[2.21.0]: https://github.com/johnmorrisdotca/toranpu/compare/v2.20.1...v2.21.0
 [2.20.1]: https://github.com/johnmorrisdotca/toranpu/compare/v2.20.0...v2.20.1
 [2.20.0]: https://github.com/johnmorrisdotca/toranpu/compare/v2.19.0...v2.20.0
 [2.18.0]: https://github.com/johnmorrisdotca/toranpu/compare/v2.17.0...v2.18.0

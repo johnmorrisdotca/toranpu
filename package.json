@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/toranpu",
-  "version": "2.20.1",
+  "version": "2.21.0",
   "description": "Toranpu トランプ — Playing cards, card games and solitaire: Hearts, Spades, Euchre, Cribbage, Oh Hell, Crazy Eights, Go Fish, Big Two, President, Gin Rummy, War and Stack Up; solitaires, seeded deals and computer players. Zero dependencies.",
   "keywords": [
     "big-two",
