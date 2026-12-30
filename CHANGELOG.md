@@ -8,7 +8,7 @@ All notable changes to this project are written here. The format follows
 
 ## [2.21.0] - 2026-12-29
 
-- The card builder now uses the shared embed panel. Open the embed page with your card settings or read the docs beside the code. / カードビルダーに共通の埋め込みパネルを使いました。コードのそばから、設定したカードの埋め込みページやドキュメントを開けます。
+- The card builder now uses the shared embed panel. Open the embed page with your card settings or read the docs beside the code. / カードビルダーで共通の埋め込みパネルを使うようにしました。コードの横から、カードの設定を反映した埋め込みページやドキュメントを開けます。
 
 ## [2.20.1] - 2026-12-28
 
