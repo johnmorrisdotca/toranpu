@@ -99,6 +99,13 @@ test("Put it in your page: the hand typed and the choices reach the code, the pi
   const panel = page.locator(at("embed-code"));
   const code = panel.locator('[part="code"]');
   await panel.scrollIntoViewIfNeeded();
+  await expect(panel.getByRole("tab")).toHaveText(["HTML", "ES module", "React", "Vue", "Angular", "Svelte", "iframe"]);
+  await expect(panel.locator("[data-embed-size]")).toHaveCount(3);
+  await expect(panel.locator("[data-embed-toggle]")).toHaveCount(2);
+  await expect(panel.locator('[part="copy"]')).toHaveText("Copy code");
+  await expect(panel.locator('[part="open"]')).toBeVisible();
+  await expect(panel.locator('[part="docs"]')).toBeVisible();
+  await expect(panel.locator('[part="credits"]')).toContainText("MIT licence");
   await page.locator(at("embed-cards")).fill("10h jd qs");
   await tap(page, at("embed-large"));
   await expect(page.locator(at("embed-large"))).toHaveAttribute("aria-pressed", "true");

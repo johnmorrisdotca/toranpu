@@ -30,7 +30,7 @@ The JSON:
 ```json
 {
   "format": 1,
-  "generator": "toranpu 2.20.1",
+  "generator": "toranpu 2.21.0",
   "game": "goFish",
   "size": 1,
   "players": [

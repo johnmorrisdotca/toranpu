@@ -32,7 +32,7 @@ async function serve(page) {
   });
 }
 
-const code = (page) => page.locator("#bld-code").textContent();
+const code = (page) => page.locator('#bld-embed [part="code"]').textContent();
 const preview = (page) => page.locator("#bld-stage").evaluate((stage) => stage.innerHTML);
 
 test("changing an option rewrites the code, and the preview follows it", async ({ page }) => {
@@ -41,7 +41,7 @@ test("changing an option rewrites the code, and the preview follows it", async (
   page.on("pageerror", (error) => errors.push(error.message));
   await serve(page);
   await page.goto("http://builder.test/builder.html?lang=en");
-  await expect(page.locator("#bld-code")).not.toHaveText("");
+  await expect(page.locator('#bld-embed [part="code"]')).not.toHaveText("");
 
   // Every button group of choices on the page, whichever options this package offers: press one not yet pressed.
   const groups = page
@@ -83,15 +83,102 @@ test("changing an option rewrites the code, and the preview follows it", async (
 test("every format the page offers writes code for the same choices", async ({ page }) => {
   test.setTimeout(60000);
   await serve(page);
-  await page.goto("http://builder.test/builder.html?lang=en");
-  await expect(page.locator("#bld-code")).not.toHaveText("");
-  const tabs = page.locator("#bld-formats [data-format]");
-  const seen = new Set();
-  for (let at = 0; at < (await tabs.count()); at += 1) {
-    await tabs.nth(at).click();
-    const written = await code(page);
-    expect(written.length).toBeGreaterThan(0);
-    seen.add(written);
+  await page.goto("http://builder.test/builder.html?lang=en#make=hand&cards=QS+JD");
+  const panel = page.locator("#bld-embed");
+  const output = panel.locator('[part="code"]');
+  await expect(output).toContainText("QS JD");
+  const tabs = panel.getByRole("tab");
+  const markers = {
+    element: '<script type="module"',
+    iframe: "<iframe ",
+    module: 'document.createElement("toranpu-hand")',
+    react: "export function Example()",
+    vue: "<script setup>",
+    svelte: "<script>",
+    angular: "@Component({",
+    html: '<script type="module"',
+    url: /^https:\/\/.*\/embed\//,
+  };
+  await expect(tabs).toHaveCount(Object.keys(markers).length);
+  for (const [kind, marker] of Object.entries(markers)) {
+    const tab = panel.locator(`[data-kind="${kind}"]`);
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+    await expect(page).toHaveURL(new RegExp(`&show=${kind}$`));
+    await expect(output).toContainText(marker);
+    await expect(output).toContainText(kind === "iframe" || kind === "url" ? "cards=QS+JD" : "QS JD");
   }
-  expect(seen.size).toBeGreaterThan(1);
+});
+
+test("a restored hand uses the page language in both embed links", async ({ page }) => {
+  await serve(page);
+  await page.goto("http://builder.test/builder.html?lang=ja#make=hand&cards=QS+JD&show=url");
+  const panel = page.locator("#bld-embed");
+  const address = "embed/?cards=QS+JD&lang=ja";
+  await expect(panel.locator('[part="code"]')).toContainText(address);
+  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", address);
+  await panel.locator('[data-kind="iframe"]').click();
+  await expect(panel.locator('[part="code"]')).toContainText(address.replace("&", "&amp;"));
+});
+
+test("the embed link opens the counted pile and a bare address shows the sample cards", async ({ page }) => {
+  await serve(page);
+  await page.goto("http://builder.test/builder.html?lang=en");
+  await page.locator('[data-maker="pile"]').click();
+  await page.locator("#opt-cards").fill("");
+  await page.locator("#opt-count").fill("12");
+  await expect(page.locator("#bld-stage toranpu-pile")).toHaveJSProperty("count", 12);
+  const open = page.locator('#bld-embed [part="open"]');
+  await expect(open).toHaveAttribute("href", /count=12/);
+  await page.goto(await open.evaluate((link) => link.href));
+  const pile = page.locator("toranpu-pile");
+  await expect(pile).toHaveJSProperty("count", 12);
+  await expect(pile).toHaveAttribute("aria-label", "a pile face down, cards: 12");
+  await page.goto("http://builder.test/embed/pile/");
+  await expect(pile).toHaveAttribute("cards", "AS KH TD");
+});
+
+test("Copy takes the code, the link restores the chosen tab, and Start again resets the cards", async ({ page }) => {
+  await serve(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: (text) => {
+          window.copied = text;
+          return Promise.resolve();
+        },
+      },
+    });
+  });
+  await page.goto("http://builder.test/builder.html?lang=en");
+  const panel = page.locator("#bld-embed");
+  const copy = panel.locator('[part="copy"]');
+  const cards = page.locator("#opt-cards");
+  await cards.fill("??");
+  await expect(page.locator("#bld-note")).toContainText("Use valid card ids");
+  await expect(panel.locator('[part="code"]')).toHaveText("");
+  await expect(copy).toBeDisabled();
+  await cards.fill("QS JD");
+  await panel.getByRole("tab", { name: "React 19" }).click();
+  await expect(panel.locator('[part="code"]')).toContainText("QS JD");
+  await copy.click();
+  await expect.poll(() => page.evaluate(() => window.copied)).toBe(await code(page));
+  const previous = await code(page);
+  await cards.evaluate((field) => {
+    field.value = "??";
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("bld-embed").shadowRoot.querySelector('[part="copy"]').click();
+  });
+  await expect(copy).toBeDisabled();
+  expect(await page.evaluate(() => window.copied)).toBe(previous);
+  await cards.fill("QS JD");
+  await expect(copy).toBeEnabled();
+  await page.locator("#bld-link").click();
+  await expect.poll(() => page.evaluate(() => window.copied)).toBe(page.url());
+  await page.reload();
+  await expect(panel.getByRole("tab", { name: "React 19" })).toHaveAttribute("aria-selected", "true");
+  await expect(cards).toHaveValue("QS JD");
+  await page.locator("#bld-reset").click();
+  await expect(cards).toHaveValue("AS KH 10D");
+  await expect(panel.locator('[part="code"]')).toContainText("AS KH 10D");
 });

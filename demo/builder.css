@@ -27,9 +27,6 @@ kazoku-page-header {
 .family-bld-stage toranpu-pile {
   max-width: 100%;
 }
-.family-bld-preview .fam-actions {
-  margin-top: 12px;
-}
 .family-bld-group {
   margin: 12px 0;
 }
@@ -63,19 +60,18 @@ kazoku-page-header {
 .family-bld-code {
   margin-top: 24px;
 }
-.family-bld-code pre {
+.family-bld-code ::part(code) {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.family-bld-code ::part(tabs) {
+  flex-wrap: wrap;
+}
+.family-bld-code ::part(tab) {
+  min-width: 90px;
 }
 @media (max-width: 700px) {
   .family-bld-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.family-bld-code .fam-tabs {
-  flex-wrap: wrap;
-}
-.family-bld-code .fam-tabs button {
-  min-width: 90px;
 }
